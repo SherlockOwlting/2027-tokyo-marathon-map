@@ -1,0 +1,5 @@
+.DS_Store
+tools/tracks_cache/
+tools/osm_routes.json
+tools/osm_stations.json
+tools/walk_cache.json
