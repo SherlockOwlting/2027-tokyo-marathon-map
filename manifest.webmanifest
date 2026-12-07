@@ -1,0 +1,22 @@
+{
+  "name": "2027 東京馬拉松五天四夜離線實軌地圖",
+  "short_name": "2027東馬地圖",
+  "description": "五天四夜實軌交通路線、站點詳細攻略、採購退稅守則與離線可用隨身行程冊",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#0F2C59",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

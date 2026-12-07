@@ -1,16 +1,26 @@
+"""Generate self-contained offline-capable 2027 Tokyo Marathon interactive itinerary map."""
+
 import json
 
 ROUTES = json.load(open("/Users/sherlock/2027TOKYO/tools/routes_bundle.json", encoding="utf-8"))
+OFFLINE_BASE = json.load(open("/Users/sherlock/2027TOKYO/tools/offline_basemap.json", encoding="utf-8"))
+LEAFLET_CSS = open("/Users/sherlock/2027TOKYO/tools/vendor/leaflet.inline.css", encoding="utf-8").read()
+LEAFLET_JS = open("/Users/sherlock/2027TOKYO/tools/vendor/leaflet.js", encoding="utf-8").read().replace("</script>", "<\\/script>")
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2C59" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>2027 東京馬拉松五天四夜實軌互動行程地圖</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <title>2027 東京馬拉松五天四夜離線實軌地圖</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+__LEAFLET_CSS__
+  </style>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -64,7 +74,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       z-index: 1000;
     }
 
-    .title-group h1 {
+    .title-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .title-text h1 {
       margin: 0;
       font-size: 16px;
       font-weight: 800;
@@ -72,10 +89,36 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       line-height: 1.25;
     }
 
-    .title-group p {
+    .title-text p {
       margin: 2px 0 0;
       font-size: 11.5px;
       color: var(--muted);
+    }
+
+    .top-utility-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .util-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1.5px solid var(--d1);
+      background: #f0f6ff;
+      color: var(--d1);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .util-btn:hover { background: #e0edff; }
+    .util-btn.offline-ready {
+      border-color: #145A32;
+      background: #ecfdf5;
+      color: #145A32;
     }
 
     .controls {
@@ -278,15 +321,38 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     /* 地圖外框 */
     .map-shell {
       position: relative;
-      background: #ffffff;
+      background: #f1f5f9;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       min-height: 160px;
     }
 
-    #map { width: 100%; height: 100%; }
+    #map {
+      width: 100%;
+      height: 100%;
+      background: #f1f5f9;
+    }
+
     .leaflet-tile-pane { filter: saturate(0.78) brightness(1.02); }
+
+    .offline-dist-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 1px 4px;
+      border-radius: 4px;
+      white-space: nowrap;
+      border: 1px solid #cbd5e1;
+      pointer-events: none;
+    }
+
+    .offline-dist-label.sea {
+      color: #1d4ed8;
+      background: rgba(219, 234, 254, 0.85);
+      border-color: #93c5fd;
+    }
 
     .map-hint {
       position: absolute;
@@ -404,9 +470,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         position: absolute;
         bottom: 20px;
         right: 365px;
-        width: 345px;
-        max-width: calc(100% - 730px);
-        max-height: 48%;
+        width: 390px;
+        max-width: calc(100% - 710px);
+        max-height: 55%;
         overflow-y: auto;
       }
     }
@@ -425,6 +491,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: var(--d1);
     }
 
+    .dock-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dock-mini-btn {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--d1);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .dock-close {
       flex: none;
       width: 22px;
@@ -441,25 +524,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       justify-content: center;
     }
 
-    .dock-step {
-      padding: 4px 0;
-    }
-
-    .dock-step + .dock-step {
-      border-top: 1px dashed #e2e8f0;
-    }
+    .dock-step { padding: 4px 0; }
+    .dock-step + .dock-step { border-top: 1px dashed #e2e8f0; }
 
     .dock-step.current {
       background: #f8fafc;
       margin: 2px -6px;
-      padding: 5px 6px;
+      padding: 6px 8px;
       border-radius: 6px;
       border-top: none;
     }
 
     .dock-line {
       font-size: 12.5px;
-      line-height: 1.42;
+      line-height: 1.44;
       color: #111827;
     }
 
@@ -474,11 +552,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .dock-time.out { color: var(--out-color); }
 
     .dock-subline {
-      margin-top: 1px;
+      margin-top: 2px;
       font-size: 12px;
       color: #374151;
-      line-height: 1.4;
+      line-height: 1.45;
     }
+
+    .dock-bullets {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dock-bullets li { line-height: 1.42; }
+    .dock-k { font-weight: 800; color: #0F2C59; }
+    .dock-warn { font-weight: 800; color: #B91C1C; }
 
     .custom-pin {
       display: flex;
@@ -511,6 +601,228 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
+    /* 攻略／採購／退稅／離線手冊 Modal */
+    .guide-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 2000;
+      padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guide-modal.open { display: flex; }
+
+    .guide-sheet {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90dvh;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .guide-header {
+      padding: 11px 14px;
+      background: #0F2C59;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: none;
+    }
+
+    .guide-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .guide-close {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .guide-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex: none;
+    }
+
+    .guide-tab {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .guide-tab.active {
+      background: #0F2C59;
+      color: #ffffff;
+      border-color: #0F2C59;
+    }
+
+    .guide-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .g-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .g-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0F2C59;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .g-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #1e3a8a;
+      white-space: nowrap;
+    }
+
+    .g-tag.warn { background: #fee2e2; color: #991b1b; }
+    .g-tag.ok { background: #dcfce7; color: #166534; }
+
+    .g-list {
+      margin: 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .g-kv {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .g-item-box {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0F2C59;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fafcff;
+    }
+
+    .g-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .g-price {
+      font-size: 12px;
+      color: #145A32;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .g-meta {
+      font-size: 12px;
+      color: #374151;
+      line-height: 1.45;
+    }
+
+    .offline-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .offline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .primary-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: #0F2C59;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .secondary-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #145A32;
+      transition: width 0.2s ease;
+    }
+
     /* 全螢幕放大模式 */
     .app.map-fullscreen .mobile-cards-scroll,
     .app.map-fullscreen .splitter,
@@ -537,7 +849,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       position: static !important;
       width: 100% !important;
       max-width: 100% !important;
-      max-height: 210px !important;
+      max-height: 220px !important;
       overflow-y: auto !important;
       flex: none !important;
     }
@@ -550,14 +862,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       .title-group {
         width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
       }
 
-      .title-group h1 { font-size: 14.5px; white-space: nowrap; }
-      .title-group p { display: none; }
+      .title-text h1 { font-size: 14px; white-space: nowrap; }
+      .title-text p { display: none; }
 
       .controls {
         width: 100%;
@@ -625,7 +933,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .focus-dock {
         flex: none;
         margin-bottom: 6px;
-        max-height: 205px;
+        max-height: 225px;
         overflow-y: auto;
       }
 
@@ -654,8 +962,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="app" id="appRoot">
     <header>
       <div class="title-group">
-        <h1>2027 東京馬拉松實軌地圖</h1>
-        <p>點下方極簡行程開啟詳細對話框；對話框內藍字底線可直接跳轉 Google Maps 地標與導航路線</p>
+        <div class="title-text">
+          <h1>2027 東京馬拉松實軌地圖</h1>
+          <p>點下方行程開啟詳細攻略與導航；點右方「攻略手冊／離線快取」查閱採購退稅與離線安裝</p>
+        </div>
+        <div class="top-utility-btns">
+          <button class="util-btn" id="btnOpenGuide" type="button">攻略手冊</button>
+          <button class="util-btn" id="btnOpenOffline" type="button">離線圖磚</button>
+        </div>
       </div>
       <div class="controls" id="controls">
         <button class="action-btn" id="btnAll" type="button">全顯</button>
@@ -693,17 +1007,38 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </main>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- 完整攻略／採購／退稅／離線管理手冊 -->
+  <div class="guide-modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="guide-sheet">
+      <div class="guide-header">
+        <h2 id="guideModalTitle">2027 東京馬拉松 隨身離線手冊</h2>
+        <button class="guide-close" id="btnCloseGuide" type="button">✕ 關閉</button>
+      </div>
+      <div class="guide-tabs" id="guideTabs">
+        <button class="guide-tab active" data-tab="shopping" type="button">採購與退稅</button>
+        <button class="guide-tab" data-tab="dining" type="button">訂位・住宿・超商</button>
+        <button class="guide-tab" data-tab="schedule" type="button">入境・分流・預算</button>
+        <button class="guide-tab" data-tab="offline" type="button">離線運作與圖磚</button>
+      </div>
+      <div class="guide-body" id="guideBody"></div>
+    </div>
+  </div>
+
+  <script>
+__LEAFLET_JS__
+  </script>
   <script>
     const HOTEL = {
-      name: "淺草橋 Belmont Hotel",
+      name: "淺草橋 Belmont Hotel Tokyo",
       lat: 35.6974,
       lng: 139.7860,
-      desc: "JR 總武線淺草橋東口 2 分、都營淺草線 A1 出口 3 分（直通羽田機場）",
+      addr: "〒111-0052 東京都台東区柳橋 1-2-8",
+      desc: "JR 總武線淺草橋東口步 2 分（秋葉原 2 分／新宿 15 分）、都營淺草線 A1 步 3 分（直通羽田 T3 38 分）；入住 15:00 後／退房 11:00 前，24H 前台且退房後免費寄物",
       query: "Belmont Hotel Tokyo Asakusabashi"
     };
 
     const REAL_ROUTES = __ROUTES_JSON__;
+    const OFFLINE_BASE = __OFFLINE_BASE_JSON__;
 
     function gmapUrl(query) {
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
@@ -730,52 +1065,69 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         color: "#0F2C59",
         stops: [
           {
-            time: "13:00", name: "羽田機場 T3", query: "Haneda Airport Terminal 3",
-            dockTitleHtml: pLink("羽田機場 T3", "Haneda Airport Terminal 3"),
-            desc: "華航 CI 220 抵達",
-            dockDescHtml: `華航 CI 220 抵達，入境前往${pLink("羽田單軌第3航廈站", "Haneda Airport Terminal 3 Station Tokyo Monorail")}`,
+            time: "13:00", name: "羽田機場 T3（華航 CI 220 著陸）", query: "Haneda Airport Terminal 3",
+            dockTitleHtml: pLink("羽田機場第 3 航廈 T3", "Haneda Airport Terminal 3"),
+            desc: "準時落地後預估約 40–50 分完成通關領行李至單軌",
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">時程預估（13:00 準時落地）：</span>下機步行＋入境證照查驗（預備 Visit Japan Web QR 約 15–25 分）＋領托運行李＆電子海關（15–25 分，合計約 35–50 分）＋出 2F 入境大廳步至單軌閘口（2–3 分）→ 實務約 <strong>13:40–13:55</strong> 進單軌。</li>
+              <li><span class="dock-k">買票／刷卡處：</span>出 2F 入境大廳直走到底即抵${pLink("東京單軌 羽田T3站 2F 閘口", "Haneda Airport Terminal 3 Station Tokyo Monorail")}。有 <strong>Apple Pay Suica</strong> 可直接感應進閘免買票；買實體卡／票可於閘口旁<strong>紅色「Welcome Suica 專用發賣機」</strong>（免 ¥500 押金、支援現金／信用卡）、藍色自動售票機或旁側 JR EAST 服務中心辦理。</li>
+              <li><span class="dock-k">月台與轉乘關鍵：</span>過 2F 閘口上 <strong>3F「2番線（濱松町方向）」</strong>。<span class="dock-warn">⚠️ 勿搭「空港快速」（不停天王洲アイル）</span>，請搭<strong>「區間快速」或「普通」</strong>至${pLink("天王洲アイル站", "Tennozu Isle Station")}（14–17 分），由<strong>南口</strong>出閘步行 6–10 分（過平面路口，推大行李抓 10 分）進${pLink("臨海線天王洲アイル站", "Tennozu Isle Station Rinkai Line")} <strong>2番線（新木場方向）</strong>：1 站抵東京電訊港（IC ¥546 / 紙票 ¥550），2 站抵國際展示場（IC ¥660 / 紙票 ¥670）。</li>
+            </ul>`,
             lat: 35.5446, lng: 139.7676
           },
           {
-            time: "13:40", name: "台場 EXPO・DiverCity", query: "Tokyo Big Sight DiverCity Tokyo Plaza",
+            time: "14:20", name: "台場 EXPO・DiverCity", query: "Tokyo Big Sight DiverCity Tokyo Plaza",
             dockTitleHtml: `${pLink("台場 EXPO (Tokyo Big Sight)", "Tokyo Big Sight")}・${pLink("DiverCity", "DiverCity Tokyo Plaza")}`,
-            desc: "馬拉松 EXPO 領物資、獨角獸鋼彈",
-            dockDescHtml: `於 ${pLink("Tokyo Big Sight", "Tokyo Big Sight")} 領物資、順逛 ${pLink("DiverCity 獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}`,
+            desc: "馬拉松 EXPO 領物資、獨角獸鋼彈（15:45 取行李出發）",
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">行李與動線：</span>先將大行李暫寄${pLink("東京電訊港站大型置物櫃", "Tokyo Teleport Station")}（改札內外皆有）轉臨海線 1 站至${pLink("國際展示場站", "Kokusai-Tenjijo Station")}（步 3–7 分）進 ${pLink("Tokyo Big Sight 南展館", "Tokyo Big Sight")} 領物資（週四 10:00–21:00，領物資至 20:30；<strong>務必攜帶實體護照＋報到交換 QR</strong>）。</li>
+              <li><span class="dock-k">順遊與撤離：</span>領完回${pLink("DiverCity", "DiverCity Tokyo Plaza")} 看 2F ${pLink("獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}／7F 鋼彈基地（鄰近另有有明 ${pLink("small worlds EVA 彈射台", "SMALL WORLDS TOKYO")}）。<strong>15:45 準時取行李</strong>步往${pLink("お台場海浜公園站", "Odaiba-kaihinkoen Station")}搭百合海鷗號赴飯店（約 ¥550）。</li>
+            </ul>`,
             lat: 35.6298, lng: 139.7755
           },
           {
             time: "16:35", name: "淺草橋飯店入住", query: "Belmont Hotel Tokyo Asakusabashi",
             dockTitleHtml: pLink("淺草橋 Belmont Hotel 入住", "Belmont Hotel Tokyo Asakusabashi"),
-            desc: "提早辦理入住放行李、輕裝出門",
-            dockDescHtml: `辦理 ${pLink("Belmont Hotel", "Belmont Hotel Tokyo Asakusabashi")} 入住寄放行李、換輕裝出門`,
+            desc: "辦理入住放置大行李與 EXPO 物資袋、輕裝出門",
+            dockDescHtml: `16:35 抵 ${pLink("Belmont Hotel", "Belmont Hotel Tokyo Asakusabashi")}（15:00 後可辦入住），寄放大型行李與 EXPO 物資袋，換輕裝出發搶跑鞋（旁淺草橋站 JR 總武線直達水道橋僅 ¥150）。`,
             lat: 35.6974, lng: 139.7860
           },
           {
             time: "17:05", name: "本鄉 STEP SPORTS", query: "STEP SPORTS TOKYO FLAGSHIP STORE 本郷",
             dockTitleHtml: pLink("本鄉 STEP SPORTS 東京旗艦店", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
-            desc: "先搶跑鞋、Adizero 短褲與能量膠（免稅）",
-            dockDescHtml: `搶購跑鞋、Adizero 短褲（KU8449 / IX8976）與能量膠（近${pLink("水道橋站", "Suidobashi Station")}）`,
+            desc: "搶競速跑鞋、Adizero 短褲與能量膠（店內免稅 0% 費）",
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">交通營業：</span>${pLink("水道橋站", "Suidobashi Station")} A6 出口步 1 分，營業 11:00–20:00；抵日當晚搶黃金尺寸。</li>
+              <li><span class="dock-k">採買鎖定：</span>競速跑鞋、日本版 Adizero 後腰 3 口袋短褲 <strong>KU8449（RUN EVO, ¥12,100）</strong>＆<strong>IX8976（コントロール, ¥15,400）</strong>、能量膠（預計賽中拆封食用不辦退稅，多餘液態膠返台須托運）。</li>
+              <li><span class="dock-k">退稅優惠：</span>店內直結免稅（<strong>0% 手續費</strong>，不經退稅公司抽成）＋觀光客 5%–7% 折價券。</li>
+            </ul>`,
             lat: 35.7042, lng: 139.7568
           },
           {
             time: "18:00", name: "上野 LA COCORICO", query: "LA COCORICO Ueno",
             dockTitleHtml: pLink("上野 LA COCORICO", "LA COCORICO Ueno"),
-            desc: "預約法式旋轉香草烤雞、時蔬沙拉",
-            dockDescHtml: `於${pLink("上野の森さくらテラス", "Ueno no Mori Sakura Terrace")}吃法式旋轉香草烤雞、時蔬沙拉`,
+            desc: "預約 18:00 法式旋轉香草烤雞、鮮魚排與時蔬沙拉",
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">訂位策略：</span>位於${pLink("上野の森さくらテラス", "Ueno no Mori Sakura Terrace")}，透過「一休.com」或官網免費預約 18:00（2 位）。提醒：僅訂座（席のみ）可能收約 ¥410 桌費，建議直接點套餐更單純。</li>
+              <li><span class="dock-k">必點餐費：</span>法式旋轉香草烤雞、香煎鮮魚排、主廚沙拉與溫烤時蔬（非油炸高蛋白，預估 ¥3,800/人・刷卡）。</li>
+            </ul>`,
             lat: 35.7138, lng: 139.7773
           },
           {
             time: "19:05", name: "御徒町泳具藥妝商圈", query: "スポーツジュエン アメ横館 上野",
             dockTitleHtml: pLink("御徒町泳具藥妝商圈", "スポーツジュエン アメ横館 上野"),
             desc: "Sports Juen 泳具(19:30關)、OS Drug(19:45關)、mont-bell、UNIQLO、多慶屋",
-            dockDescHtml: `依打烊順序逛 ${pLink("Sports Juen 泳具", "スポーツジュエン アメ横館 上野")}(19:30關)、${pLink("OS Drug", "OSドラッグ 上野店")}(19:45關)、${pLink("mont-bell 御徒町", "mont-bell 御徒町")}、${pLink("UNIQLO 吉池", "UNIQLO Okachimachi Yoshiike")}、${pLink("多慶屋", "多慶屋 御徒町")}`,
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">衝刺順序 ①（最先關）：</span>${pLink("Sports Juen アメ横館", "スポーツジュエン アメ横館 上野")}（<strong>19:30 關</strong>，買日牌 arena / Mizuno / SWANS 免費 App 9 折＋免稅；旁 ${pLink("BENEX 館", "スポーツジュエン BENEX館 上野")} 3F 可看 Adizero）→ ${pLink("OS Drug 上野店", "OSドラッグ 上野店")}（<strong>19:45 關</strong>，現金含稅常比大店退稅便宜）。</li>
+              <li><span class="dock-k">衝刺順序 ②：</span>${pLink("mont-bell 御徒町", "mont-bell 御徒町")}（PIE VAT 扣約 2.5%–3%，可先裝 App）→ ${pLink("UNIQLO 吉池", "UNIQLO Okachimachi Yoshiike")}（21:00 關，J-TaxRefund 抽退稅額約 10%）→ ${pLink("多慶屋 御徒町", "多慶屋 御徒町")}（22:00+，5–7% 券＋<strong>0% 退稅手續費</strong>）。20:30 搭 JR 回淺草橋（¥160）。</li>
+            </ul>`,
             lat: 35.7074, lng: 139.7747
           },
           {
             time: "20:40", name: "柳橋全家 → 20:50 返房", query: "ファミリーマート 台東柳橋一丁目店",
             dockTitleHtml: `${pLink("柳橋全家", "ファミリーマート 台東柳橋一丁目店")} → 20:50 返${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            desc: "飯店旁 77m 買隔日早餐",
-            dockDescHtml: `${pLink("全家 台東柳橋一丁目店", "ファミリーマート 台東柳橋一丁目店")}（距飯店 77m）買隔日早餐後返房`,
+            desc: "飯店旁 77m 買隔日早餐後早休",
+            dockDescHtml: `${pLink("全家 台東柳橋一丁目店", "ファミリーマート 台東柳橋一丁目店")}（24H，距飯店僅 77m）買隔日早餐與飲品，20:50 前進房休息（四晚四家超商超市皆不同家）。`,
             lat: 35.6971, lng: 139.7868
           }
         ]
@@ -791,56 +1143,59 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             time: "08:30", name: "淺草寺・雷門・隅田公園", query: "Senso-ji Temple Asakusa",
             dockTitleHtml: `${pLink("淺草寺", "Senso-ji Temple Asakusa")}・${pLink("雷門", "Kaminarimon Gate")}・${pLink("隅田公園", "Sumida Park Asakusa")}`,
             desc: "參拜雷門與隅田公園早櫻",
-            dockDescHtml: `參拜${pLink("淺草寺", "Senso-ji Temple Asakusa")}、${pLink("雷門", "Kaminarimon Gate")}與${pLink("隅田公園", "Sumida Park Asakusa")}早櫻`,
+            dockDescHtml: `參拜${pLink("淺草寺", "Senso-ji Temple Asakusa")}、${pLink("雷門", "Kaminarimon Gate")}與${pLink("隅田公園", "Sumida Park Asakusa")}早櫻（香火預算 ¥500）。周邊備忘：寺後 ${pLink("壽壽喜園", "寿々喜園 浅草本店")}（11:00 開，7 階段最濃抹茶冰）、舟和芋羊羹、藥研堀七味粉。`,
             lat: 35.7148, lng: 139.7967
           },
           {
             time: "09:40", name: "龜十銅鑼燒", query: "Kameju Asakusa",
             dockTitleHtml: pLink("龜十銅鑼燒", "Kameju Asakusa"),
             desc: "嚴守 10:00 開門第一梯次搶買", warn: true,
-            dockDescHtml: `嚴守 10:00 開門第一梯次於${pLink("龜十", "Kameju Asakusa")}搶買（${pLink("雷門", "Kaminarimon Gate")}斜對面）`,
+            dockDescHtml: `位於${pLink("雷門", "Kaminarimon Gate")}斜對面的${pLink("龜十", "Kameju Asakusa")}無預約制，10:00 開門；09:40 卡位第一梯次約 10:10–10:20 買完（注意僅此一家、賞味期僅 3 天）。10:30 步行過吾妻橋往晴空塔（約 15–20 分）。`,
             lat: 35.7111, lng: 139.7960
           },
           {
             time: "10:55", name: "千房大阪燒 7F", query: "Chibo Tokyo Solamachi",
             dockTitleHtml: pLink("千房大阪燒（晴空塔城 7F）", "Chibo Tokyo Solamachi"),
             desc: "嚴守 11:00 開門第一波入座免排隊", warn: true,
-            dockDescHtml: `嚴守 11:00 開門第一波於 ${pLink("千房 7F", "Chibo Tokyo Solamachi")} 入座免排隊`,
+            dockDescHtml: `10:55 抵 ${pLink("Solamachi 7F 千房", "Chibo Tokyo Solamachi")} 搶 11:00 開門第一波入座免預約。推薦雞肉起司／海鮮總匯大阪燒＋鐵板溫烤蔬菜拼盤（非油炸、高麗菜充足，約 ¥1,800/人・刷卡）。`,
             lat: 35.7101, lng: 139.8107
           },
           {
             time: "12:15", name: "晴空塔展望台＆Solamachi", query: "Tokyo Skytree",
             dockTitleHtml: `${pLink("晴空塔展望台", "Tokyo Skytree")}＆${pLink("Solamachi", "Tokyo Solamachi")}`,
             desc: "350m+450m 全景、祇園辻利抹茶",
-            dockDescHtml: `登${pLink("東京晴空塔", "Tokyo Skytree")}（350m+450m）、逛 ${pLink("Solamachi", "Tokyo Solamachi")} 與 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")}`,
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">登塔策略：</span>官網提前 30 天預購「日時指定券」（省 ¥500/人，套票約 ¥3,000–¥4,800），4F 掃 QR 免排購票直上 350m+450m（電梯預留 5–15 分）。</li>
+              <li><span class="dock-k">Solamachi 購物：</span>專攻晴空塔限定外盒（晴空戀巧、Tokyo Banana 限定盒、Sugar Butter Tree 聯名）與 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")}（常態伴手禮留 D5 羽田買免稅 95 折更輕便）。</li>
+            </ul>`,
             lat: 35.7101, lng: 139.8107
           },
           {
             time: "15:15", name: "國立新美術館", query: "The National Art Center Tokyo",
             dockTitleHtml: pLink("國立新美術館", "The National Art Center Tokyo"),
             desc: "晚餐前悠閒賞黑川紀章波浪玻璃帷幕",
-            dockDescHtml: `自${pLink("乃木坂站", "Nogizaka Station")} 6 號出口直結進${pLink("國立新美術館", "The National Art Center Tokyo")}`,
+            dockDescHtml: `自${pLink("乃木坂站", "Nogizaka Station")} 6 號出口直結進${pLink("國立新美術館", "The National Art Center Tokyo")}（週五開至 20:00）。大廳與建築免費參觀（若看特展現場購票約 ¥1,800–¥2,200）。`,
             lat: 35.6653, lng: 139.7263
           },
           {
             time: "16:45", name: "だし茶漬け えん", query: "Dashi Chazuke En Roppongi Hills",
             dockTitleHtml: pLink("だし茶漬け えん（六本木之丘）", "Dashi Chazuke En Roppongi Hills"),
             desc: "早鳥離峰茶泡飯免排隊、熱湯暖胃",
-            dockDescHtml: `於 ${pLink("North Tower B1", "Dashi Chazuke En Roppongi Hills")} 早鳥離峰吃高湯茶泡飯`,
+            dockDescHtml: `自美術館步 12–15 分至 ${pLink("六本木之丘 North Tower B1", "Dashi Chazuke En Roppongi Hills")}，買食券免預約・16:45 離峰免排隊。點黃金高湯鯛魚或烤雞茶泡飯（大盛 280g 白飯＋免費續高湯＋蔬菜小鉢，約 ¥1,200/人・刷卡）。`,
             lat: 35.6612, lng: 139.7306
           },
           {
             time: "17:45", name: "六本木之丘＆森美術館 53F", query: "Mori Art Museum Roppongi Hills",
             dockTitleHtml: `${pLink("六本木之丘", "Roppongi Hills")}＆${pLink("森美術館 53F", "Mori Art Museum Roppongi Hills")}`,
             desc: "晚餐後賞現代藝術與東京鐵塔夜景",
-            dockDescHtml: `逛${pLink("六本木之丘", "Roppongi Hills")}並登 ${pLink("森美術館 53F", "Mori Art Museum Roppongi Hills")} 賞現代藝術與東京鐵塔夜景`,
+            dockDescHtml: `晚餐後逛廣場大蜘蛛 Maman、毛利庭園與登 ${pLink("森美術館 53F", "Mori Art Museum Roppongi Hills")} 賞東京鐵塔夜景（週五開至 22:00；官網事前購「分時段指定券」免排隊，約 ¥2,500/人）。`,
             lat: 35.6605, lng: 139.7292
           },
           {
             time: "20:10", name: "柳橋超市 → 20:35 返房", query: "マルエツ プチ 柳橋二丁目店",
             dockTitleHtml: `${pLink("柳橋マルエツ プチ超市", "マルエツ プチ 柳橋二丁目店")} → 20:35 返${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
             desc: "マルエツ プチ買水果優格早休",
-            dockDescHtml: `於${pLink("マルエツ プチ 柳橋二丁目店", "マルエツ プチ 柳橋二丁目店")}買水果優格後返飯店早休`,
+            dockDescHtml: `${pLink("マルエツ プチ 柳橋二丁目店", "マルエツ プチ 柳橋二丁目店")}（08:00–22:00，第 2 晚生鮮超市）買水果優格宵夜，20:35 前步 3 分返飯店早休。`,
             lat: 35.6980, lng: 139.7881
           }
         ]
@@ -855,64 +1210,74 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           {
             time: "07:00", name: "皇居 5K 試跑／太太睡飽", query: "Imperial Palace Running Station Tokyo",
             dockTitleHtml: `${pLink("皇居外苑 & 跑者驛站", "Imperial Palace Running Station Tokyo")}／${pLink("太太飯店休息", "Belmont Hotel Tokyo Asakusabashi")}`,
-            desc: "跑者皇居試跑盥洗；太太飯店休息",
-            dockDescHtml: `跑者赴${pLink("皇居 Raffine 驛站", "Imperial Palace Running Station Tokyo")}試跑 5K 盥洗；太太於${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}睡飽後赴外苑會合`,
+            desc: "跑者皇居試跑盥洗；太太飯店睡飽 08:30 出發",
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">跑者：</span>07:00 出發赴${pLink("皇居 Raffine 驛站", "Imperial Palace Running Station Tokyo")}（¥1,000）試跑 5K 並於 08:35 前沖澡，搭半藏門線轉銀座線赴外苑前。</li>
+              <li><span class="dock-k">太太：</span>於${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}睡飽吃早餐，08:30 搭淺草線至日本橋轉銀座線赴外苑前（¥210），09:00 會合。</li>
+            </ul>`,
             lat: 35.6852, lng: 139.7528
           },
           {
             time: "09:00", name: "外苑＆國立競技場導覽", query: "Japan National Stadium Tokyo",
             dockTitleHtml: `${pLink("明治神宮外苑", "Meiji Jingu Gaien Tokyo")}＆${pLink("國立競技場", "Japan National Stadium Tokyo")}`,
-            desc: "事前預約分時段、09:15 前抵 Gate E 集合",
-            dockDescHtml: `散步${pLink("外苑銀杏並木", "Meiji Jingu Gaien Tokyo")}，09:15 前抵 ${pLink("國立競技場 Gate E", "Japan National Stadium Tokyo")} 參加導覽`,
+            desc: "09:15 前 Gate E 集合・09:30 官方導覽",
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">行程重點：</span>09:00 會合散步${pLink("外苑銀杏並木", "Meiji Jingu Gaien Tokyo")} → <span class="dock-warn">09:15 前須抵 ${pLink("國立競技場 Gate E", "Japan National Stadium Tokyo")} 報到（遲到禁入場）</span>，參加 09:30–11:00 MUFG 官方 90 分鐘導覽（官網預約週末成人 ¥3,500；備案：若無 09:30 場則 11:00 先用餐再參觀）。</li>
+            </ul>`,
             lat: 35.6779, lng: 139.7145
           },
           {
             time: "11:20", name: "澀谷 Miraflores", query: "Miraflores Shibuya Sakuragaoka",
             dockTitleHtml: pLink("澀谷 Miraflores（櫻之丘）", "Miraflores Shibuya Sakuragaoka"),
-            desc: "預約週六午間秘魯炭烤雞肉飯套餐",
-            dockDescHtml: `預約於${pLink("Miraflores 澀谷櫻之丘", "Miraflores Shibuya Sakuragaoka")}吃秘魯炭烤雞肉飯（非油炸高蛋白）`,
+            desc: "預約週六午間秘魯炭烤雞肉飯套餐（超補 1）",
+            dockDescHtml: `賽前肝醣超補第 1 餐；透過「一休.com」或官網免費預約（2 位，保留確認信現場報姓名）。必點${pLink("Miraflores 澀谷櫻之丘", "Miraflores Shibuya Sakuragaoka")} 秘魯炭烤雞肉飯定食＋藜麥溫烤蔬菜（非油炸無生魚，週六午間套餐約 ¥1,400–¥2,000・刷卡）。`,
             lat: 35.6562, lng: 139.7016
           },
           {
             time: "12:15", name: "澀谷 RADIO EVA・原宿運動三店", query: "RADIO EVA STORE Shibuya PARCO",
             dockTitleHtml: `${pLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}・${pLink("原宿運動三店", "PUMA STORE HARAJUKU CAT STREET")}`,
-            desc: "澀谷 PARCO 5F EVA 潮牌、宮下 adidas、Oakley、PUMA",
-            dockDescHtml: `依序逛 ${pLink("澀谷 PARCO 5F RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} → ${pLink("MIYASHITA PARK adidas 旗艦", "adidas Brand Flagship Store MIYASHITA PARK")} → ${pLink("Oakley Store 原宿", "OAKLEY STORE HARAJUKU")} → ${pLink("PUMA 原宿", "PUMA STORE HARAJUKU CAT STREET")}`,
+            desc: "PARCO EVA、宮下 adidas、Oakley、PUMA",
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">① ${pLink("澀谷 PARCO 5F RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}：</span>EVA 官方潮牌（另竹下通口 Kiddyland 可看吉伊卡哇）。</li>
+              <li><span class="dock-k">② ${pLink("MIYASHITA PARK adidas", "adidas Brand Flagship Store MIYASHITA PARK")}：</span>South 2F 辦館內免稅；找 Adizero <strong>KU8449 (¥12,100) / IX8976 (¥15,400)</strong>。</li>
+              <li><span class="dock-k">③ ${pLink("Oakley Store 原宿", "OAKLEY STORE HARAJUKU")}：</span>看 Sutro / Radar EV / Sphaera（鎖定 <strong>Low Bridge Fit 亞洲版</strong>，約 ¥33,000 退稅價 ¥30,000）或 Meta Vanguard ¥96,580 起 / HSTN ¥77,220 起（注意台灣無保固且 AI 限區英文）。結帳問店內免稅。</li>
+              <li><span class="dock-k">④ ${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")}：</span>Fast-R Nitro Elite 4（¥35,200 退稅 ¥32,000，鞋盒可拆留電子憑單）。</li>
+            </ul>`,
             lat: 35.6620, lng: 139.6987
           },
           {
             time: "13:50", name: "羽根木公園賞梅", query: "Hanegi Park Setagaya",
             dockTitleHtml: pLink("羽根木公園賞梅", "Hanegi Park Setagaya"),
-            desc: "梅ヶ丘站步 5 分，賞 650 棵紅白梅花海（免費）",
-            dockDescHtml: `${pLink("梅ヶ丘站", "Umegaoka Station")}步 5 分抵${pLink("羽根木公園", "Hanegi Park Setagaya")}賞 650 棵紅白梅花海（免費）`,
+            desc: "賞 650 棵紅白梅花海（免費輕鬆散步）",
+            dockDescHtml: `從${pLink("明治神宮前站", "Meiji-Jingumae Station")}搭千代田線直通小田急線 8 分直達${pLink("梅ヶ丘站", "Umegaoka Station")}免轉車（步 5 分進${pLink("羽根木公園", "Hanegi Park Setagaya")}，免費賞 650 棵紅白梅花海約 45 分不費腿力）。`,
             lat: 35.6578, lng: 139.6552
           },
           {
             time: "15:00", name: "東京新宿希爾頓活動", query: "Hilton Tokyo Nishi-Shinjuku",
             dockTitleHtml: pLink("東京新宿希爾頓", "Hilton Tokyo Nishi-Shinjuku"),
             desc: "嚴守 10:00–16:00 期間 1 小時跑前活動",
-            dockDescHtml: `從${pLink("西新宿站", "Nishi-Shinjuku Station")} C8 出口直通${pLink("新宿希爾頓", "Hilton Tokyo Nishi-Shinjuku")}參加 10:00–16:00 跑前活動`,
+            dockDescHtml: `從${pLink("西新宿站", "Nishi-Shinjuku Station")} C8 出口直通（或由新宿西口接駁／步行）進入${pLink("新宿希爾頓", "Hilton Tokyo Nishi-Shinjuku")}參加 10:00–16:00 跑前活動，16:00 結束步行 3 分赴都廳。`,
             lat: 35.6924, lng: 139.6911
           },
           {
             time: "16:00", name: "東京都廳 45F（錯峰黃昏景）", query: "Tokyo Metropolitan Government Building Observatories",
             dockTitleHtml: pLink("東京都廳 45F 展望室", "Tokyo Metropolitan Government Building Observatories"),
-            desc: "南＋北雙展望室同時開放，避開 18:00 大排長龍",
-            dockDescHtml: `於${pLink("東京都廳第一本廳舍", "Tokyo Metropolitan Government Building Observatories")} 45F 賞錯峰黃昏夜景（免費）`,
+            desc: "南＋北雙展望室同時開放，避開 18:00 排隊",
+            dockDescHtml: `免費免預約（1F 安檢）。利用 <strong>16:00 南＋北雙展望室同開</strong>（北館 17:30 關）避開 18:00 後單館排隊，在${pLink("東京都廳第一本廳舍", "Tokyo Metropolitan Government Building Observatories")} 45F 賞黃昏景並實勘隔日起點動線。16:45 步 7 分往三國一。`,
             lat: 35.6896, lng: 139.6917
           },
           {
             time: "16:55", name: "三國一烏龍麵（西口店）", query: "三国一 西口店 新宿",
             dockTitleHtml: pLink("三國一烏龍麵（新宿西口店）", "三国一 西口店 新宿"),
             desc: "嚴守 17:00 晚間開門第一波・肝醣超補", warn: true,
-            dockDescHtml: `嚴守 17:00 第一波於${pLink("三國一 西口店", "三国一 西口店 新宿")}吃熱烏龍麵高碳水超補`,
+            dockDescHtml: `無預約名店（週六晚 17:00–21:00），16:55 抵${pLink("西新宿昭和大樓三國一", "三国一 西口店 新宿")}第一波入座；點手打清湯烏龍麵大盛＋沙拉烏龍／溫煮時蔬（全熱低脂高碳水，約 ¥1,500/人・刷卡）。`,
             lat: 35.6901, lng: 139.6976
           },
           {
             time: "17:50", name: "新宿 Alpen・adidas → 19:45 返房", query: "Alpen TOKYO Shinjuku",
             dockTitleHtml: `${pLink("新宿 Alpen TOKYO", "Alpen TOKYO Shinjuku")}・${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")} → 19:45 返${pLink("飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            desc: "飯後順逛 10 層旗艦館免排隊、返淺草橋早休",
-            dockDescHtml: `逛 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")} 與 ${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}，搭 JR 返回${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "逛 10 層旗艦館、補明日早餐後 19:45 早休",
+            dockDescHtml: `飯後逛 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")}（至 22:00，觀光 5% 券＋Smart Detax 約 2% 手續費）與 ${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}，搭 JR 總武線一班車 18 分直達淺草橋（¥210），出 A1 至 ${pLink("まいばすけっと 淺草橋1丁目店", "まいばすけっと 浅草橋1丁目店")}（07:00–23:00）買明日早餐香蕉/飯糰後 19:45 返房整裝。`,
             lat: 35.6908, lng: 139.7024
           }
         ]
@@ -927,50 +1292,59 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           {
             time: "07:00", name: "都廳起跑正賽／太太東京站大丸", query: "Tokyo Metropolitan Government Building",
             dockTitleHtml: `${pLink("都廳起跑正賽", "Tokyo Metropolitan Government Building")}／${pLink("東京車站大丸", "Daimaru Tokyo Department Store")}`,
-            desc: "09:10 東馬開跑；太太逛一番街與大丸",
-            dockDescHtml: `跑者赴${pLink("東京都廳", "Tokyo Metropolitan Government Building")}安檢整列 09:10 起跑；太太逛 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")} 與${pLink("大丸東京", "Daimaru Tokyo Department Store")}`,
+            desc: "08:30 寄物截止・09:10 開跑；太太逛一番街大丸", warn: true,
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">跑者時間表：</span>06:00 完食低纖早餐＋配戴 Insta360 GO Ultra（12 分快充艙放腰包）＋帶透明寄物袋＋防寒舊衣；07:00 搭 JR 赴新宿（¥210）；07:40 進${pLink("都廳起點", "Tokyo Metropolitan Government Building")}安檢 → <span class="dock-warn">08:30 寄物截止（嚴禁逾時）</span> → <strong>08:45 起跑區關門</strong> → <strong>09:10 起跑（目標 Sub-330）</strong>。</li>
+              <li><span class="dock-k">太太行程：</span>08:30 起床帶<strong>實體護照＋行動電源</strong>，09:10 出發（¥170）；09:30 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")}（NEWYORK PERFECT CHEESE / Butter Butler）＆一番街動漫街 → 10:00 ${pLink("大丸東京", "Daimaru Tokyo Department Store")}（Global Blue 扣 2.3%，常態伴手禮留 D5 羽田買）；用追蹤 App 掌握配速，12:30 至行幸通迎衝線。</li>
+            </ul>`,
             lat: 35.6896, lng: 139.6917
           },
           {
             time: "12:45", name: "丸之內會合喝一保堂 → 午休", query: "Tokyo Station Gyoko-dori",
             dockTitleHtml: `${pLink("丸之內行幸通會合", "Tokyo Station Gyoko-dori")}・${pLink("一保堂", "一保堂茶舗 東京丸の内店")} → ${pLink("午休飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            desc: "行幸通終點會合、返飯店冰敷休 1 小時",
-            dockDescHtml: `於${pLink("丸之內行幸通", "Tokyo Station Gyoko-dori")}會合拍衝線、喝${pLink("一保堂丸之內", "一保堂茶舗 東京丸の内店")}後返${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}冰敷`,
+            desc: "終點會合、返飯店冰敷恢復 1 小時",
+            dockDescHtml: `領完賽寄物於${pLink("丸之內行幸通", "Tokyo Station Gyoko-dori")}會合拍衝線，順喝${pLink("一保堂丸之內", "一保堂茶舗 東京丸の内店")}或${pLink("茶寮都路里", "茶寮都路里 大丸東京店")}（¥1,500），搭車回${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")} <strong>14:15–15:15 務必洗熱水澡＋抬腿冰敷 1 小時</strong>（防賽後 2–4H 鐵腿高峰）。`,
             lat: 35.6812, lng: 139.7671
           },
           {
             time: "15:35", name: "新橋 Y's Road 三鐵館", query: "Y's Road Shimbashi Triathlon",
             dockTitleHtml: pLink("新橋 Y's Road 三鐵館", "Y's Road Shimbashi Triathlon"),
-            desc: "226 三鐵褲與北高長程車褲免稅",
-            dockDescHtml: `於 ${pLink("Y's Road 新橋店", "Y's Road Shimbashi Triathlon")} 試穿 2XU / HUUB 三鐵褲與 Pearl Izumi 車褲（免稅）`,
+            desc: "試穿 226 三鐵褲與北高長程車褲（免稅）",
+            dockDescHtml: `淺草線直達新橋（¥220），週日營業 11:00–19:00。於 ${pLink("Y's Road 新橋店", "Y's Road Shimbashi Triathlon")} 試穿比較：<strong>226 三鐵褲</strong>（2XU Aero 9" 約 ¥19,580 排水強壓縮 / HUUB 日本限定 Long Course 約 ¥14,300）＆<strong>北高神褲</strong>（PEARL iZUMi T230MEGA II 3D-MEGA II 約 ¥15,400），全店免稅＋觀光條碼 5%–8% 券（備護照）。`,
             lat: 35.6664, lng: 139.7575
           },
           {
             time: "16:25", name: "NEWoMan 高輪 LUFTBAUM", query: "NEWoMan高輪 LUFTBAUM",
             dockTitleHtml: pLink("NEWoMan 高輪 LUFTBAUM", "NEWoMan高輪 LUFTBAUM"),
-            desc: "免費 28F–29F 展望（若電梯排逾 15 分即停損略過）", warn: true,
-            dockDescHtml: `${pLink("高輪ゲートウェイ站", "Takanawa Gateway Station")}旁免費 28–29F ${pLink("LUFTBAUM 展望", "NEWoMan高輪 LUFTBAUM")}（排隊逾 15 分即略過）`,
+            desc: "免費 28F–29F 展望（若排逾 15 分即停損略過）", warn: true,
+            dockDescHtml: `${pLink("高輪ゲートウェイ站", "Takanawa Gateway Station")} 北改札直結，乘直達電梯登 North 棟 28–29F「翠之庭／山吹之庭」免費展望。<span class="dock-warn">⚠️ 停損規則：1F 電梯隊伍若目測超過 15 分鐘即果斷略過赴秋葉原</span>（或預約 28F 咖啡廳享優先通道）。`,
             lat: 35.6364, lng: 139.7401
           },
           {
             time: "17:15", name: "秋葉原 BicCamera・唐吉・Animate", query: "BicCamera AKIBA Akihabara",
             dockTitleHtml: `秋葉原 ${pLink("BicCamera", "BicCamera AKIBA Akihabara")}・${pLink("唐吉", "ドン・キホーテ 秋葉原店")}・${pLink("Animate", "アニメイト秋葉原")}`,
             desc: "Sony 鏡頭 0% 退稅費、EVA 模型與動漫",
-            dockDescHtml: `依序逛 ${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")}（鏡頭 0% 退稅費）、${pLink("唐吉訶德秋葉原店", "ドン・キホーテ 秋葉原店")}、${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">電器／鏡頭：</span>${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")} 享 <strong>0% 退稅手續費</strong>＋5%–7% 券（鏡頭務必隨身手提登機，勿放託運）。</li>
+              <li><span class="dock-k">藥妝／動漫：</span>${pLink("唐吉訶德秋葉原店", "ドン・キホーテ 秋葉原店")}（24H，8F AKB48 劇場，0% 退稅費＋5/7% 動態券）、${pLink("Animate 秋葉原", "アニメイト秋葉原")}（柯南/EVA/烏薩奇；消耗品離境前嚴禁拆封）。</li>
+            </ul>`,
             lat: 35.6984, lng: 139.7731
           },
           {
             time: "18:00", name: "上野 鳥光國（慶功宴）", query: "鳥光國 上野の森さくらテラス店",
             dockTitleHtml: pLink("上野 鳥光國（慶功宴）", "鳥光國 上野の森さくらテラス店"),
             desc: "預約 18:00 炭火燒鳥高蛋白慶功與時蔬",
-            dockDescHtml: `於${pLink("鳥光國 上野の森さくらテラス店", "鳥光國 上野の森さくらテラス店")}享用預約 18:00 炭火燒鳥慶功`,
+            dockDescHtml: `JR 2 站抵上野不忍口步 1 分（¥150）；於${pLink("鳥光國 上野の森さくらテラス店", "鳥光國 上野の森さくらテラス店")}透過「HotPepper グルメ」或官網免費預約 18:00–18:15（2 位，勿約 19:00 以免趕不上 ROCKZA）。必點手打炭火燒鳥、釜飯、時蔬（非油炸，約 ¥3,800/人・刷卡）。`,
             lat: 35.7124, lng: 139.7745
           },
           {
             time: "19:35", name: "太太 20:20 返房／跑者淺草 ROCKZA", query: "Asakusa Rockza Theater",
             dockTitleHtml: `${pLink("太太 20:20 返飯店", "Belmont Hotel Tokyo Asakusabashi")}／${pLink("跑者淺草 ROCKZA", "Asakusa Rockza Theater")}`,
-            desc: "跑者 20:00 提前 30 分排隊購票搶好位",
-            dockDescHtml: `太太餐後返${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}；跑者赴${pLink("淺草 ROCKZA 劇場", "Asakusa Rockza Theater")} 20:00 排隊購票觀演（須帶實體護照）`,
+            desc: "跑者 20:00 排隊購票（帶實體護照・禁攝影）", warn: true,
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">太太：</span>19:35 餐畢搭 JR 返回淺草橋（¥160），於街角 ${pLink("7-11 台東柳橋1丁目店", "セブン-イレブン 台東柳橋1丁目店")}（150m）買補給後 20:20 前泡澡早休、整理退稅品。</li>
+              <li><span class="dock-k">跑者：</span>19:35 搭銀座線往淺草（¥180），<strong>20:00 前現場排隊購票</strong>（¥6,000，僅現場售票；第 4 回 20:30–22:20 全程坐著觀演）。<span class="dock-warn">⚠️ 務必帶實體護照查驗 18 禁年齡，場內嚴禁任何攝影（含 AI 眼鏡）</span>！散場搭淺草線（¥180）22:50 抵 7-11 買宵夜返房。</li>
+            </ul>`,
             lat: 35.7135, lng: 139.7932
           }
         ]
@@ -986,33 +1360,392 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             time: "09:30", name: "淺草橋退房直達羽田 T3", query: "Asakusabashi Station",
             dockTitleHtml: `${pLink("淺草橋站", "Asakusabashi Station")}退房直達${pLink("羽田 T3", "Haneda Airport Terminal 3")}`,
             desc: "都營淺草線直通京急快特 38 分免換車",
-            dockDescHtml: `自${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}步至${pLink("都營淺草橋站 A1", "Asakusabashi Station")}直通京急快特往羽田`,
+            dockDescHtml: `11:00 前辦妥${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}退房，步至${pLink("都營淺草橋站 A1", "Asakusabashi Station")}搭直通京急機場快特 38 分直達羽田 T3（¥650，全程 45 分），早於華航開櫃 90 分抵機場。`,
             lat: 35.6974, lng: 139.7860
           },
           {
             time: "10:15", name: "羽田 T3 3F 退稅機＆寄行李", query: "Haneda Airport Terminal 3",
             dockTitleHtml: pLink("羽田 T3 3F 退稅機＆寄行李", "Haneda Airport Terminal 3"),
-            desc: "先刷自助退稅機取綠燈再托運",
-            dockDescHtml: `於 ${pLink("羽田 T3 出發大廳 3F", "Haneda Airport Terminal 3")} 先刷自助退稅機取綠燈再暫寄／托運行李`,
+            desc: "必先刷自助退稅機取綠燈再去托運", warn: true,
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">① 先驗退稅（關鍵）：</span>十點離峰先至 ${pLink("羽田 T3 出發大廳 3F", "Haneda Airport Terminal 3")} 側邊退稅確認自助機（24H 約 13 台）刷護照取得<strong>綠燈</strong>（亮紅燈由旁人工海關查驗；<span class="dock-warn">未刷機先託運將喪失全額退稅資格</span>）。</li>
+              <li><span class="dock-k">② 暫寄行李：</span>大行李暫寄 3F 大型寄物櫃（¥600–¥800）或 JAL ABC 櫃檯，兩手空空吃早午餐。</li>
+            </ul>`,
             lat: 35.5446, lng: 139.7676
           },
           {
             time: "10:45", name: "五代目花山烏龍麵", query: "五代目 花山うどん 羽田エアポートガーデン店",
             dockTitleHtml: pLink("五代目花山烏龍麵（羽田機場花園 1F）", "五代目 花山うどん 羽田エアポートガーデン店"),
-            desc: "嚴守 11:00 開門第一波・5cm 寬烏龍麵", warn: true,
-            dockDescHtml: `走 T3 連通道進${pLink("羽田機場花園", "Haneda Airport Garden")} 1F 排 11:00 ${pLink("花山烏龍麵", "五代目 花山うどん 羽田エアポートガーデン店")}第一波`,
+            desc: "嚴守 11:00 開門第一波・5cm 寬烏龍麵",
+            dockDescHtml: `走 T3 室內連通道約 4 分進${pLink("羽田機場花園", "Haneda Airport Garden")} 1F 排 11:00 ${pLink("花山烏龍麵", "五代目 花山うどん 羽田エアポートガーデン店")} 第一波（QR 點餐 10–15 分上菜，5cm 寬鬼ひも川烏龍麵／上州麥豚約 ¥1,300–¥1,800）。備案：10:15 想直吃可選 4F「つるとんたん」（06:00開），想吃和牛選 4F「人形町今半」（11:00開）。`,
             lat: 35.5432, lng: 139.7644
           },
           {
             time: "11:45", name: "TIAT 95折免稅 → 14:15 返台", query: "Haneda Airport Terminal 3",
             dockTitleHtml: `${pLink("羽田 T3 TIAT 免稅店", "Haneda Airport Terminal 3")} → 14:15 返台`,
-            desc: "事前預約提領 ROYCE' 與伴手禮，搭 CI 221",
-            dockDescHtml: `過安檢至 ${pLink("TIAT CENTRAL", "Haneda Airport Terminal 3")} 領 95 折預訂免稅品與保冷袋裝 ROYCE'，搭 CI 221 返台`,
+            desc: "11:45 華航 L 櫃託運・TIAT 提貨與保冷袋規則",
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">託運與免稅 95 折：</span>11:45 至華航 L 櫃檯託運、過安檢正前方 <strong>TIAT DUTY FREE CENTRAL (24H)</strong> 提貨（起飛前 14 天–24H 前於 <a class="gmap-route" href="https://duty-free-japan.jp/haneda/jp/" target="_blank" rel="noopener">TIAT 事前預約官網</a> 預約享 <strong>免稅再 95 折＋0 手續費＋免排 3F 機台</strong>）；兩翼專賣買 N.Y.C.SAND / YOKU MOKU / NEWYORK PERFECT CHEESE，14:15 搭 CI 221 返松山。</li>
+              <li><span class="dock-k">ROYCE' 保冷袋規則：</span>可<strong>「自帶空保冷袋」</strong>過安檢，但<strong>保冷劑／冰磚禁止過隨身安檢</strong>，須於安檢後免稅店購／領保冷劑再直接上機。</li>
+            </ul>`,
             lat: 35.5453, lng: 139.7685
           }
         ]
       }
     ];
+
+    const SHOPPING_ITEMS = [
+      { item: "PUMA Fast-R Nitro Elite 4", price: "¥35,200 → 退稅 ¥32,000 (NT$7,146)", time: "D3 3/6 12:15–13:30 / 17:50",
+        shops: `${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
+        note: "原宿 PUMA 營業至 20:00；一般物品可在日本穿用，鞋盒可拆留電子憑單。" },
+      { item: "adidas Adizero 壓縮短褲 (KU8449 / IX8976)", price: "¥12,100–¥15,400 → 退稅約 ¥14,000", time: "D1 3/4 17:05 / D3 3/6 12:15 & 17:50",
+        shops: `${pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷")} / ${pLink("宮下 adidas", "adidas Brand Flagship Store MIYASHITA PARK")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
+        note: "均具後腰 3 口袋：RUN EVO (KU8449 ¥12,100 含拉鍊袋)、コントロール (IX8976 ¥15,400 RHEON 抑振、台灣未賣)。STEP SPORTS 店內 0% 費免稅＋5–7% 券最優。" },
+      { item: "226 三鐵褲 & 北高長程神褲", price: "¥14,300–¥19,580 → 退稅 ¥13,000–¥17,800", time: "D4 3/7 15:35–16:15",
+        shops: pLink("Y's Road 新橋三鐵館", "Y's Road Shimbashi Triathlon"),
+        note: "226 三鐵：2XU Aero 9\"(約 ¥19,580 排水墊＋強壓縮)／HUUB 日本限定 Long Course(約 ¥14,300)；北高神褲：PEARL iZUMi T230MEGA II(¥15,400 300km+極厚墊)。全店免稅＋5–8% 觀光條碼券。" },
+      { item: "Oakley 運動太陽眼鏡 / Oakley Meta AI", price: "常規 ¥33,000(退稅 ¥30,000) / AI ¥77,220 起", time: "D3 3/6 12:15–13:30",
+        shops: `${pLink("Oakley 原宿直營", "OAKLEY STORE HARAJUKU")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
+        note: "常規鎖定 Low Bridge Fit 亞洲版試戴版型與限定色；AI 款 Vanguard ¥96,580 起 / HSTN ¥77,220 起，台灣無本地保固且 Meta AI 具區域與英文語音限制。" },
+      { item: "Sony FE 全幅鏡頭", price: "參考 ¥88,000 → 退稅 ¥80,000", time: "D4 3/7 17:15–17:55",
+        shops: pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara"),
+        note: "BicCamera 退稅 0% 手續費（Yodobashi 扣 Global Blue 2.3%）；鏡頭務必隨身手提登機。" },
+      { item: "日牌專業泳具 (arena / Mizuno / SWANS)", price: "¥15,400 → 退稅 ¥14,000", time: "D1 3/4 19:05–19:30",
+        shops: `${pLink("上野 Sports Juen アメ横館", "スポーツジュエン アメ横館 上野")} / ${pLink("BENEX 館", "スポーツジュエン BENEX館 上野")}`,
+        note: "19:30 關門需排第一站！免費 App 享 9 折＋免稅；旁 BENEX 館 3F 可看跑服。排除台牌。" },
+      { item: "mont-bell 輕量防風外套／雨衣", price: "¥13,200 → 退稅 ¥12,000", time: "D1 3/4 19:45–20:15",
+        shops: pLink("mont-bell 御徒町", "mont-bell 御徒町"),
+        note: "走 PIE VAT 退稅系統（扣約 2.5%–3%，建議先裝 App）；一般物品旅途可直接穿用。" },
+      { item: "UNIQLO 超極暖發熱衣＆防風衣", price: "¥8,800 → 退稅 ¥8,000", time: "D1 3/4 19:45–20:30",
+        shops: pLink("UNIQLO 吉池本店", "UNIQLO Okachimachi Yoshiike"),
+        note: "營業至 21:00；走 J-TaxRefund（抽退稅額約 10%，須於 180 天內線上登錄）。" },
+      { item: "常備藥妝・合利他命・EVE・貼布", price: "¥5,500 → 退稅 ¥5,000", time: "D1 3/4 19:30–19:45 / D4 3/7 17:15",
+        shops: `${pLink("OS Drug 上野店", "OSドラッグ 上野店")} / ${pLink("多慶屋", "多慶屋 御徒町")} / ${pLink("唐吉秋葉原", "ドン・キホーテ 秋葉原店")}`,
+        note: "OS Drug(19:45關) 現金含稅常更便宜；滿額大宗選多慶屋或唐吉用 5–7% 動態券＋0% 退稅手續費。消耗品離境前不可拆封！" },
+      { item: "一保堂抹茶＆東京車站限定銘菓", price: "¥4,400 → 退稅 ¥4,000", time: "D4 3/7 上午 / D5 3/8 TIAT 提貨",
+        shops: `${pLink("一保堂丸之內", "一保堂茶舗 東京丸の内店")} / ${pLink("大丸東京", "Daimaru Tokyo Department Store")} / 羽田 TIAT`,
+        note: "大丸退稅抽 2.3% 手續費，僅買限定款；N.Y.C.SAND / ROYCE' / YOKU MOKU 等留 D5 羽田 TIAT 事前預約免稅再 95 折。" },
+      { item: "祇園辻利抹茶捲＆晴空塔限定點心", price: "含稅約 ¥2,200（一般直購）", time: "D2 3/5 14:00–14:40",
+        shops: pLink("東京晴空塔 Solamachi", "Tokyo Solamachi"),
+        note: "未滿免稅門檻直接含稅買，專買晴空塔限定外盒款（晴空戀巧、Tokyo Banana 限定、6F 祇園辻利）。" },
+      { item: "動漫周邊與模型 (EVA / 柯南 / 烏薩奇)", price: "¥6,600 → 退稅 ¥6,000", time: "D3 3/6 12:15 / D4 3/7 17:15",
+        shops: `${pLink("澀谷 PARCO RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} / ${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
+        note: "澀谷主攻 RADIO EVA 官方潮牌；秋葉原主攻模型公仔與扭蛋（滿額退稅）。" },
+      { item: "STEP SPORTS 能量膠・鹽錠・BCAA", price: "約 ¥3,000（賽用不退稅）", time: "D1 3/4 17:05–17:45",
+        shops: pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
+        note: "正賽期間即拆封食用故直接結含稅價不退稅；未用完之液態能量膠返台須放托運行李。" }
+    ];
+
+    const guideModal = document.getElementById("guideModal");
+    const guideBody = document.getElementById("guideBody");
+    const btnOpenGuide = document.getElementById("btnOpenGuide");
+    const btnOpenOffline = document.getElementById("btnOpenOffline");
+    const btnCloseGuide = document.getElementById("btnCloseGuide");
+    let currentGuideTab = "shopping";
+    let isPrecaching = false;
+
+    function computeOfflineTileList() {
+      function deg2num(latDeg, lonDeg, zoom) {
+        const latRad = (latDeg * Math.PI) / 180;
+        const n = Math.pow(2, zoom);
+        const x = Math.floor(((lonDeg + 180) / 360) * n);
+        const y = Math.floor(((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n);
+        return [x, y];
+      }
+      const seen = new Set();
+      const out = [];
+      function addTile(z, x, y) {
+        const k = `${z}/${x}/${y}`;
+        if (!seen.has(k)) {
+          seen.add(k);
+          out.push({ z, x, y, url: `https://tile.openstreetmap.org/${k}.png` });
+        }
+      }
+      function addBox(minLat, minLon, maxLat, maxLon, zooms) {
+        zooms.forEach((z) => {
+          const [x0, y1] = deg2num(minLat, minLon, z);
+          const [x1, y0] = deg2num(maxLat, maxLon, z);
+          for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) {
+            for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) {
+              addTile(z, x, y);
+            }
+          }
+        });
+      }
+      // Core Tokyo + Haneda-Odaiba corridors
+      addBox(35.615, 139.648, 35.724, 139.820, [11, 12, 13]);
+      addBox(35.538, 139.738, 35.636, 139.795, [12, 13]);
+      // Z14 along all path points
+      addTile(14, ...deg2num(HOTEL.lat, HOTEL.lng, 14));
+      Object.values(REAL_ROUTES).forEach((legs) => {
+        legs.forEach((leg) => {
+          leg.segments.forEach((seg) => {
+            seg.pts.forEach((pt) => {
+              const [cx, cy] = deg2num(pt[0], pt[1], 14);
+              addTile(14, cx, cy);
+            });
+          });
+        });
+      });
+      // Z15 3x3 around each actual itinerary stop + hotel
+      const pinCoords = [[HOTEL.lat, HOTEL.lng]];
+      ITINERARY.forEach((d) => d.stops.forEach((s) => pinCoords.push([s.lat, s.lng])));
+      pinCoords.forEach(([lat, lng]) => {
+        const [cx, cy] = deg2num(lat, lng, 15);
+        for (let dx = -1; dx <= 1; dx++) {
+          for (let dy = -1; dy <= 1; dy++) {
+            addTile(15, cx + dx, cy + dy);
+          }
+        }
+      });
+      return out;
+    }
+
+    const OFFLINE_TILES = computeOfflineTileList();
+
+    async function getTileCacheCount() {
+      if (!("caches" in window)) return { supported: false, count: 0 };
+      try {
+        const cache = await caches.open("tokyo2027-tiles-v1");
+        const keys = await cache.keys();
+        return { supported: true, count: keys.length };
+      } catch (_) {
+        return { supported: false, count: 0 };
+      }
+    }
+
+    async function refreshOfflineBadge() {
+      const info = await getTileCacheCount();
+      if (info.supported && info.count >= 50) {
+        btnOpenOffline.classList.add("offline-ready");
+        btnOpenOffline.textContent = `離線 ✅ (${info.count})`;
+      } else if (!navigator.onLine) {
+        btnOpenOffline.textContent = "目前離線";
+      } else {
+        btnOpenOffline.classList.remove("offline-ready");
+        btnOpenOffline.textContent = info.count > 0 ? `離線圖磚 (${info.count})` : "離線圖磚";
+      }
+    }
+
+    async function renderGuideTab(tabName) {
+      currentGuideTab = tabName;
+      document.querySelectorAll(".guide-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+
+      if (tabName === "shopping") {
+        guideBody.innerHTML = `
+          <div class="g-card">
+            <h3>日本「先付後退」制度與退稅五大守則 <span class="g-tag warn">D5 必先刷綠燈再託運</span></h3>
+            <ul class="g-list">
+              <li><strong>規則 1｜市區先付含稅價：</strong>結帳先付 10%（食品 8%）含稅價並登記電子退稅資料，同日同店未稅滿 ¥5,000 可退。</li>
+              <li><strong>規則 2｜羽田 T3 先驗貨再託運：</strong>D5 10:15 先至 T3 出發大廳 3F 側邊自助機（24H 約 13 台）刷護照取得<strong>綠燈</strong>再去託運！未刷先託運直接喪失全額退稅。</li>
+              <li><strong>規則 3｜分類打包：</strong>一般物品（跑鞋／鏡頭／泳衣／mont-bell）可穿用拍照，離境帶出即可；消耗品（藥妝／伴手禮）離境前<strong>嚴禁拆封食用</strong>；液體放託運、鏡頭隨身登機。</li>
+              <li><strong>規則 4｜各店退稅實拿手續費：</strong><strong>0% 費：</strong>唐吉訶德、多慶屋、BicCamera（配 5–7% 券）、STEP SPORTS（店內免稅＋5–7% 券）。<strong>會扣費：</strong>Alpen 約 2% (Smart Detax)、大丸／Yodobashi Global Blue 抽 2.3%（市區領現另抽 5% 低消 ¥150）、mont-bell PIE VAT 約 2.5%–3%、UNIQLO 約抽退稅額 10%；小額常備藥在 OS Drug 現金買常更划算。</li>
+              <li><strong>規則 5｜TIAT 95 折＋ROYCE' 保冷袋：</strong>起飛前 14 天–24H 於 <a class="gmap-route" href="https://duty-free-japan.jp/haneda/jp/" target="_blank" rel="noopener">TIAT 事前預約官網</a> 預訂伴手禮，享<strong>免稅再 95 折（0 手續費＋免排 3F 機台）</strong>，過安檢正前方 TIAT CENTRAL 24H 取貨。可自備空保冷袋過安檢，但<strong>保冷劑禁隨身</strong>，須過安檢後在免稅店購買。</li>
+            </ul>
+          </div>
+          <div class="g-card">
+            <h3>推薦採購清單（13 項參考行情＆指定門市）<span class="g-tag">點擊藍字直開 GMAP</span></h3>
+            <div class="g-kv">
+              ${SHOPPING_ITEMS.map((x) => `
+                <div class="g-item-box">
+                  <div class="g-item-head"><span>${x.item}</span><span class="g-price">${x.price}</span></div>
+                  <div class="g-meta"><strong>時段：</strong>${x.time}<br/><strong>門市：</strong>${x.shops}<br/>${x.note}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tabName === "dining") {
+        guideBody.innerHTML = `
+          <div class="g-card">
+            <h3>淺草橋住宿基地｜${pLink("Belmont Hotel Tokyo", HOTEL.query)} <span class="g-tag ok">房費已付清</span></h3>
+            <div class="g-meta">
+              <strong>日文地址：</strong><code id="hotelAddrText">${HOTEL.addr}</code>
+              <button class="secondary-btn" id="btnCopyHotelAddr" type="button" style="padding:2px 8px;font-size:11px;margin-left:6px;">複製地址</button><br/>
+              <strong>雙鐵交通：</strong>JR 總武線淺草橋東口步 2 分（秋葉原 2 分／新宿 15 分直達）；都營淺草線 A1 出口步 3 分（38 分直通羽田 T3）。<br/>
+              <strong>時間規範：</strong>入住 15:00 後／退房 11:00 前，24H 前台且退房後提供當日免費寄放行李。
+            </div>
+          </div>
+          <div class="g-card">
+            <h3>需免費線上訂位餐廳（3 間｜避免扣桌費技巧）<span class="g-tag">2 位・午餐 ≤ NT$500 / 晚餐 ≤ NT$1,000</span></h3>
+            <ul class="g-list">
+              <li><strong>D1 3/4 18:00｜${pLink("LA COCORICO 上野店", "LA COCORICO Ueno")}</strong>（約 ¥3,800/人・刷卡）：上野の森さくらテラス。透過<strong>一休.com 或官網</strong>免費預約（避開 Tabelog ¥440 費）；僅訂位可能收約 ¥410 桌費，建議點套餐（法式旋轉烤雞、鮮魚排、時蔬沙拉）。</li>
+              <li><strong>D3 3/6 11:20｜${pLink("Miraflores 澀谷櫻之丘", "Miraflores Shibuya Sakuragaoka")}</strong>（約 ¥1,400–¥2,000/人・刷卡）：週六午間套餐（秘魯炭烤雞肉飯＋藜麥溫烤蔬菜，非油炸無生魚）。透過<strong>一休.com 或官網</strong>免費預約 2 位，保留確認信報姓名入座。</li>
+              <li><strong>D4 3/7 18:00｜${pLink("鳥光國 上野の森さくらテラス店", "鳥光國 上野の森さくらテラス店")}</strong>（約 ¥3,800/人・刷卡）：透過<strong>HotPepper グルメ 或官網</strong>免費預約 18:00–18:15（勿選 19:00 以免耽誤 20:00 排 ROCKZA）。手打炭火燒鳥、地雞料理、釜飯與時蔬。</li>
+            </ul>
+          </div>
+          <div class="g-card">
+            <h3>免預約卡位名店（4 間）＆ 四晚超商超市清冊</h3>
+            <ul class="g-list">
+              <li><strong>D2 3/5 10:55｜${pLink("千房大阪燒 晴空塔 7F", "Chibo Tokyo Solamachi")}</strong>（¥1,800）：11:00 開門第一波直入免排，吃完接登塔。</li>
+              <li><strong>D2 3/5 16:45｜${pLink("だし茶漬け えん 六本木之丘 North Tower B1", "Dashi Chazuke En Roppongi Hills")}</strong>（¥1,200）：買食券早鳥免排隊，高湯鯛魚/雞肉茶泡飯大盛 280g＋續湯。</li>
+              <li><strong>D3 3/6 16:55｜${pLink("三國一 西口店（西新宿昭和大樓）", "三国一 西口店 新宿")}</strong>（¥1,500）：嚴守 17:00 開門第一波；清湯手打烏龍大盛、沙拉烏龍與溫時蔬（賽前夜肝醣超補）。</li>
+              <li><strong>D5 3/8 10:45｜${pLink("五代目花山烏龍麵 羽田機場花園 1F", "五代目 花山うどん 羽田エアポートガーデン店")}</strong>（¥1,800）：排 11:00 開門第一波；備案：① 10:15 直吃 4F つるとんたん（06:00開）、② 和牛 4F 人形町今半（11:00開）。</li>
+              <li><strong>四晚四家超商超市：</strong>3/4 ${pLink("全家 台東柳橋一丁目店", "ファミリーマート 台東柳橋一丁目店")}（77m 24H）｜3/5 ${pLink("マルエツ プチ 柳橋二丁目店", "マルエツ プチ 柳橋二丁目店")}（08:00–22:00）｜3/6 ${pLink("まいばすけっと 淺草橋1丁目店", "まいばすけっと 浅草橋1丁目店")}（07:00–23:00）｜3/7 ${pLink("7-11 台東柳橋1丁目店", "セブン-イレブン 台東柳橋1丁目店")}（150m 24H）。</li>
+            </ul>
+          </div>
+        `;
+        const copyBtn = document.getElementById("btnCopyHotelAddr");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(HOTEL.addr);
+              copyBtn.textContent = "已複製 ✅";
+              setTimeout(() => { copyBtn.textContent = "複製地址"; }, 1800);
+            } catch (_) {
+              copyBtn.textContent = HOTEL.addr;
+            }
+          });
+        }
+      } else if (tabName === "schedule") {
+        guideBody.innerHTML = `
+          <div class="g-card">
+            <h3>D1 (3/4) 13:00 著陸羽田 T3 → 台場實務時間＆買票攻略 <span class="g-tag ok">估 14:20 抵台場</span></h3>
+            <ul class="g-list">
+              <li><strong>13:00 著陸 → 13:40–13:55 進單軌：</strong>下機入境證照（15–25 分，備妥 Visit Japan Web QR）＋等行李與海關（15–25 分）＋出 2F 入境大廳直行 2–3 分抵單軌 2F 閘口。</li>
+              <li><strong>買票／IC 卡：</strong>有 <strong>Apple Pay Suica</strong> 直接感應進閘。若需購實體票或卡，2F 單軌閘口旁即有<strong>紅色 Welcome Suica 專用發賣機</strong>（免押金，可用現金／信用卡）、一般藍白購票機與 JR EAST 服務中心。</li>
+              <li><strong>乘車月台與警告：</strong>上 <strong>3F「2番線（濱松町方向）」</strong>，<span style="color:#B91C1C;font-weight:800;">千萬勿搭「空港快速」（過站不停天王洲アイル）</span>；搭<strong>區間快速或普通</strong> 14–17 分抵天王洲アイル → <strong>南口</strong>出閘過路口走 6–10 分 → 轉<strong>臨海線 2 番線（新木場行）</strong>：1 站東京電訊港（IC ¥546 / 紙票 ¥550，寄行李、DiverCity）或 2 站國際展示場（IC ¥660 / 紙票 ¥670，步 3–7 分進 Big Sight EXPO；須帶護照＋QR，領至 20:30）。</li>
+              <li><strong>14:20–15:45 停留台場（約 85 分）：</strong>領物資與看鋼彈後，15:45 準時取行李搭百合海鷗號轉淺草線 16:35 抵飯店入住。</li>
+            </ul>
+          </div>
+          <div class="g-card">
+            <h3>Day 3 (3/6) ＆ Day 4 (3/7) 跑者 vs 太太分流與會合點</h3>
+            <ul class="g-list">
+              <li><strong>D3 07:00–09:00：</strong>跑者 07:00 赴皇居試跑 5K＋Raffine 盥洗（¥1,000）；太太於飯店睡飽吃早餐，08:30 搭淺草線→日本橋轉銀座線（¥210），<strong>09:00 於外苑前會合</strong>，09:15 前抵競技場 Gate E。</li>
+              <li><strong>D4 06:00–12:45：</strong>跑者 06:00 吃早餐、07:00 搭 JR 赴新宿都廳、07:40 安檢、<strong>08:30 寄物截止（嚴禁逾時）</strong>、08:45 分區關門、09:10 起跑；太太 09:10 帶實體護照出發，09:30 Gift Palette ＆ 一番街、10:00 大丸東京，<strong>12:30 至丸之內行幸通終點會合</strong>。</li>
+              <li><strong>D4 19:35 鳥光國餐後：</strong>太太搭 JR 回淺草橋（¥160），20:20 前 7-11 買補給早休；跑者搭銀座線赴淺草（¥180），20:00 現場排隊看 ROCKZA 第 4 回（20:30–22:20，<strong>帶實體護照・禁攝影</strong>），22:50 返飯店。</li>
+            </ul>
+          </div>
+          <div class="g-card">
+            <h3>兩人五日核心旅費預算總覽（不含另計採購｜已付清 Belmont 住宿）<span class="g-tag">匯率 0.22・含 1.5% 海外費</span></h3>
+            <ul class="g-list">
+              <li><strong>兩人實質總支出：</strong>日圓合計 <strong>¥71,570</strong>（換算台幣含 1.5% 刷卡費合計 <strong>NT$15,984</strong>）。</li>
+              <li><strong>個人明細基準：</strong>跑者 <strong>¥39,400（含費 NT$8,798）</strong>〔含皇居 ¥1,000 與 ROCKZA ¥6,000〕；太太 <strong>¥32,170（含費 NT$7,184）</strong>。</li>
+              <li><strong>分類明細：</strong>飲食 ¥33,100（兩人含費 NT$7,392，所有午餐 ≤ NT$500、晚餐 ≤ NT$1,000 全合規）／交通 ¥12,070（兩人含費 NT$2,696）／門票與體驗 ¥26,400（兩人含費 NT$5,896）。</li>
+            </ul>
+          </div>
+        `;
+      } else if (tabName === "offline") {
+        const cacheInfo = await getTileCacheCount();
+        const isFileProto = location.protocol === "file:";
+        const swReady = ("serviceWorker" in navigator) && !isFileProto;
+        guideBody.innerHTML = `
+          <div class="offline-panel">
+            <div class="g-card">
+              <h3>離線運作狀態與圖磚快取 <span class="g-tag ${cacheInfo.count >= 50 ? "ok" : ""}">${navigator.onLine ? "目前有網路" : "目前離線中"}</span></h3>
+              <div class="g-meta">
+                <strong>執行環境：</strong>${isFileProto ? "本機單檔 file:// 模式（文字、攻略手冊、實軌線與矢量底圖皆已離線內嵌）" : "網頁託管模式（PWA Service Worker " + (swReady ? "支援" : "不支援") + "）"}<br/>
+                <strong>已快取詳細街道圖磚：</strong><span id="tileCountText">${cacheInfo.supported ? cacheInfo.count + " 張" : "當前協定不支援瀏覽器快取（但內建矢量底圖照樣可看）"}</span>（完整五日路線＋各站周邊 Z11–Z15 共 <strong>${OFFLINE_TILES.length} 張</strong>，約 3–4 MB）
+              </div>
+              <div class="offline-actions" style="margin-top:8px;">
+                <button class="primary-btn" id="btnPrecacheTiles" type="button" ${(!cacheInfo.supported || isPrecaching) ? "disabled" : ""}>預載全五日路線圖磚 (${OFFLINE_TILES.length} 張)</button>
+                <button class="secondary-btn" id="btnClearTiles" type="button" ${!cacheInfo.supported ? "disabled" : ""}>清除圖磚快取</button>
+              </div>
+              <div class="progress-bar" style="margin-top:8px;"><div class="progress-fill" id="tileProgressFill"></div></div>
+              <div class="g-meta" id="tileProgressMsg" style="margin-top:4px;">${cacheInfo.count >= OFFLINE_TILES.length ? "✅ 全路線圖磚已快取完成，可安心離線使用。" : "建議出發前在 Wi-Fi 下按一次「預載全五日路線圖磚」。"}</div>
+            </div>
+
+            <div class="g-card">
+              <h3>這份 HTML 如何保證在日本弱網／斷網都能用？</h3>
+              <ul class="g-list">
+                <li><strong>① 核心程式碼與資料 100% 單檔內嵌（免 CDN）：</strong>地圖引擎（Leaflet 1.9.4）、五天真實鐵道／步行座標軌跡、全部攻略／採購／退稅／餐廳／飯店地址都直接編譯在同一個 HTML 裡，即使完全無網路也能秒開文字與全部路線，不會掛掉。</li>
+                <li><strong>② 內建東京離線矢量底圖（零圖磚備援）：</strong>已預先內嵌東京灣海岸線、隅田川／荒川／神田川／多摩川、皇居與大公園輪廓及區域地名，當網路斷線且未快取到該區街道圖磚時，底圖會自動顯示東京地理相對位置與五天彩色路線，不出現空白灰格。</li>
+                <li><strong>③ PWA「加到主畫面」永久離線啟動（最關鍵步驟）：</strong>
+                  <br/>• <strong>iPhone Safari：</strong>打開 GitHub Pages 網址 → 下方「分享」圖示 → <strong>「加入主畫面」</strong>（務必加到主畫面，切勿只存成檔案；iOS「檔案 App」預覽 HTML 會擋掉 JavaScript，主畫面 PWA 圖示才會啟用完整離線快取＋GPS 定位）。
+                  <br/>• <strong>Android Chrome：</strong>右上角「⋮」→ <strong>「安裝應用程式 / 加到主畫面」</strong>，可離線秒開。</li>
+                <li><strong>④ Google Maps App 雙保險：</strong>出發前在手機 Google Maps App 點右上角頭像 → 「離線地圖 → 選取自己的地圖」下載<strong>東京區域</strong>；這樣從對話框點藍色地點或步行路線跳轉 Google Maps 時，在無網路下也能離線看地圖與步行導航（註：即時電車時刻換乘仍需微弱網路，但車次方向、月台番線與轉乘站在本頁離線手冊已寫齊）。</li>
+              </ul>
+            </div>
+          </div>
+        `;
+
+        const btnPre = document.getElementById("btnPrecacheTiles");
+        const btnClr = document.getElementById("btnClearTiles");
+        const fill = document.getElementById("tileProgressFill");
+        const msg = document.getElementById("tileProgressMsg");
+        const countEl = document.getElementById("tileCountText");
+
+        if (cacheInfo.count > 0 && fill) {
+          fill.style.width = `${Math.min(100, Math.round((cacheInfo.count / OFFLINE_TILES.length) * 100))}%`;
+        }
+
+        if (btnPre && cacheInfo.supported) {
+          btnPre.addEventListener("click", async () => {
+            if (isPrecaching) return;
+            isPrecaching = true;
+            btnPre.disabled = true;
+            const cache = await caches.open("tokyo2027-tiles-v1");
+            let done = 0;
+            let failed = 0;
+            const queue = [...OFFLINE_TILES];
+            async function worker() {
+              while (queue.length > 0) {
+                const t = queue.shift();
+                try {
+                  const hit = await cache.match(t.url);
+                  if (!hit) {
+                    const res = await fetch(t.url, { mode: "cors" });
+                    if (res && res.ok) {
+                      await cache.put(t.url, res);
+                    } else {
+                      failed++;
+                    }
+                    await new Promise((r) => setTimeout(r, 70));
+                  }
+                } catch (_) {
+                  failed++;
+                }
+                done++;
+                if (fill) fill.style.width = `${Math.round((done / OFFLINE_TILES.length) * 100)}%`;
+                if (msg) msg.textContent = `正在快取圖磚 ${done} / ${OFFLINE_TILES.length}${failed ? `（略過 ${failed}）` : ""}…`;
+              }
+            }
+            await Promise.all([worker(), worker()]);
+            const after = await getTileCacheCount();
+            if (countEl) countEl.textContent = `${after.count} 張`;
+            if (msg) msg.textContent = failed === 0
+              ? `✅ 已預載 ${after.count} 張路線圖磚！離線也可瀏覽詳細街道圖。`
+              : `✅ 完成預載（累計快取 ${after.count} 張，失敗 ${failed} 張可再試）。`;
+            btnPre.disabled = false;
+            isPrecaching = false;
+            refreshOfflineBadge();
+          });
+        }
+
+        if (btnClr && cacheInfo.supported) {
+          btnClr.addEventListener("click", async () => {
+            await caches.delete("tokyo2027-tiles-v1");
+            if (countEl) countEl.textContent = "0 張";
+            if (fill) fill.style.width = "0%";
+            if (msg) msg.textContent = "已清除圖磚快取；地圖仍保留內建東京矢量底圖。";
+            refreshOfflineBadge();
+          });
+        }
+      }
+    }
+
+    function openGuideModal(initialTab = "shopping") {
+      guideModal.classList.add("open");
+      renderGuideTab(initialTab);
+    }
+
+    function closeGuideModal() {
+      guideModal.classList.remove("open");
+    }
+
+    btnOpenGuide.addEventListener("click", () => openGuideModal("shopping"));
+    btnOpenOffline.addEventListener("click", () => openGuideModal("offline"));
+    btnCloseGuide.addEventListener("click", closeGuideModal);
+    guideModal.addEventListener("click", (e) => {
+      if (e.target === guideModal) closeGuideModal();
+    });
+    document.getElementById("guideTabs").addEventListener("click", (e) => {
+      const tab = e.target.closest(".guide-tab");
+      if (tab) renderGuideTab(tab.dataset.tab);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && guideModal.classList.contains("open")) closeGuideModal();
+    });
 
     const focusDock = document.getElementById("focusDock");
 
@@ -1026,14 +1759,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (mode === "hotel") {
         focusDock.innerHTML = `
           <div class="dock-top">
-            <span class="dock-role-hint">★ 住宿基地</span>
-            <button class="dock-close" id="btnCloseDock" type="button" aria-label="關閉看板">✕</button>
+            <span class="dock-role-hint">★ 住宿基地｜${HOTEL.addr}</span>
+            <div class="dock-top-actions">
+              <button class="dock-mini-btn" id="btnDockDining" type="button">訂位・超商冊</button>
+              <button class="dock-close" id="btnCloseDock" type="button" aria-label="關閉看板">✕</button>
+            </div>
           </div>
           <div class="dock-step current">
             <div class="dock-line">${pLink(HOTEL.name, HOTEL.query)}</div>
             <div class="dock-subline">${HOTEL.desc}</div>
           </div>
         `;
+        const dd = document.getElementById("btnDockDining");
+        if (dd) dd.addEventListener("click", (e) => { e.stopPropagation(); openGuideModal("dining"); });
       } else if (mode === "leg") {
         const { day, leg, segLabel } = payload;
         focusDock.innerHTML = `
@@ -1054,8 +1792,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         let html = `
           <div class="dock-top">
-            <span class="dock-role-hint" style="color:${day.color};">${day.short}｜站點詳細與來去程導航</span>
-            <button class="dock-close" id="btnCloseDock" type="button" aria-label="關閉看板">✕</button>
+            <span class="dock-role-hint" style="color:${day.color};">${day.short}｜站點攻略與來去程導航</span>
+            <div class="dock-top-actions">
+              <button class="dock-mini-btn" id="btnDockTaxShop" type="button">採購・退稅表</button>
+              <button class="dock-close" id="btnCloseDock" type="button" aria-label="關閉看板">✕</button>
+            </div>
           </div>
         `;
 
@@ -1087,6 +1828,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
 
         focusDock.innerHTML = html;
+        const tsBtn = document.getElementById("btnDockTaxShop");
+        if (tsBtn) tsBtn.addEventListener("click", (e) => { e.stopPropagation(); openGuideModal("shopping"); });
       }
 
       focusDock.classList.add("visible");
@@ -1105,9 +1848,56 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       tap: false
     }).setView([35.685, 139.752], 12);
 
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors",
-      maxZoom: 19
+    // 離線地理矢量底圖層（zIndex 150：位於 tilePane 200 下方；圖磚缺漏或斷網時透明底自然顯露）
+    map.createPane("offlineBase");
+    map.getPane("offlineBase").style.zIndex = 150;
+    map.createPane("offlineLabelPane");
+    map.getPane("offlineLabelPane").style.zIndex = 155;
+    map.getPane("offlineLabelPane").style.pointerEvents = "none";
+
+    const offlineRenderer = L.canvas({ pane: "offlineBase", padding: 0.35 });
+    const offlineGeoLayer = L.layerGroup().addTo(map);
+
+    (OFFLINE_BASE.parks || []).forEach((pts) => {
+      L.polygon(pts, {
+        renderer: offlineRenderer, pane: "offlineBase", interactive: false,
+        color: "#86efac", weight: 1, fillColor: "#dcfce7", fillOpacity: 0.55
+      }).addTo(offlineGeoLayer);
+    });
+    (OFFLINE_BASE.rivers || []).forEach((pts) => {
+      L.polyline(pts, {
+        renderer: offlineRenderer, pane: "offlineBase", interactive: false,
+        color: "#93c5fd", weight: 2.8, opacity: 0.78
+      }).addTo(offlineGeoLayer);
+    });
+    (OFFLINE_BASE.coast || []).forEach((pts) => {
+      L.polyline(pts, {
+        renderer: offlineRenderer, pane: "offlineBase", interactive: false,
+        color: "#60a5fa", weight: 1.8, opacity: 0.85
+      }).addTo(offlineGeoLayer);
+    });
+    (OFFLINE_BASE.rails || []).forEach((pts) => {
+      L.polyline(pts, {
+        renderer: offlineRenderer, pane: "offlineBase", interactive: false,
+        color: "#cbd5e1", weight: 1.2, dashArray: "3, 3", opacity: 0.75
+      }).addTo(offlineGeoLayer);
+    });
+    (OFFLINE_BASE.labels || []).forEach((lb) => {
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="offline-dist-label${lb.sea ? " sea" : ""}">${lb.name}</div>`,
+        iconSize: [0, 0],
+        iconAnchor: [24, 9]
+      });
+      L.marker([lb.lat, lb.lng], { icon, pane: "offlineLabelPane", interactive: false }).addTo(offlineGeoLayer);
+    });
+
+    const TRANSPARENT_TILE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+    const osmTileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap | 含離線矢量備援",
+      maxZoom: 19,
+      crossOrigin: "anonymous",
+      errorTileUrl: TRANSPARENT_TILE
     }).addTo(map);
 
     const hubIcon = L.divIcon({
@@ -1363,23 +2153,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
       });
 
+      const offlineTag = navigator.onLine ? "" : "（離線模式）";
       if (focusedStop) {
         const rowEl = document.querySelector(`.item-row[data-day="${focusedStop.dayId}"][data-idx="${focusedStop.idx}"]`);
         if (rowEl) rowEl.classList.add("focused");
         const pinEl = document.querySelector(`.custom-pin[data-pin-id="${focusedStop.dayId}_${focusedStop.idx}"]`);
         if (pinEl) pinEl.classList.add("pin-selected");
         const stopObj = dayLayers[focusedStop.dayId].day.stops[focusedStop.idx];
-        mapHint.textContent = `${focusedStop.dayId} 第${focusedStop.idx + 1}站：${stopObj.name}`;
+        mapHint.textContent = `${focusedStop.dayId} 第${focusedStop.idx + 1}站：${stopObj.name}${offlineTag}`;
         btnClearFocus.classList.add("show");
         mapLegend.innerHTML = `<span class="lg-in">━━ 怎麼來</span><span class="lg-out">━━ 怎麼去</span><span style="color:#6b7280;">┅ 徒步</span>`;
       } else {
         btnClearFocus.classList.remove("show");
-        mapLegend.innerHTML = `<span>━━ 鐵道／賽道</span><span>┅ 徒步接駁</span>`;
+        mapLegend.innerHTML = `<span>━━ 鐵道／賽道</span><span>┅ 徒步</span>`;
         if (activeDays.size === 0) {
-          mapHint.textContent = "目前僅顯示住宿基地（點上方天數疊加實軌）";
+          mapHint.textContent = `目前僅顯示住宿基地${offlineTag}`;
         } else {
           const names = ITINERARY.filter((d) => activeDays.has(d.id)).map((d) => d.id).join("＋");
-          mapHint.textContent = `地圖實軌顯示：${names}`;
+          mapHint.textContent = `地圖實軌顯示：${names}${offlineTag}`;
         }
       }
 
@@ -1560,14 +2351,29 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     splitter.addEventListener("pointercancel", endDrag);
 
     window.addEventListener("resize", () => applyMobileSplit());
+    window.addEventListener("online", () => { renderState(false); refreshOfflineBadge(); });
+    window.addEventListener("offline", () => { renderState(false); refreshOfflineBadge(); });
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./sw.js").then(() => refreshOfflineBadge()).catch(() => {});
+    }
+
     requestAnimationFrame(() => applyMobileSplit());
     renderState(true);
+    refreshOfflineBadge();
   </script>
 </body>
 </html>
 """
 
 routes_json = json.dumps(ROUTES, ensure_ascii=False, separators=(",", ":"))
-out = HTML_TEMPLATE.replace("__ROUTES_JSON__", routes_json)
+offline_base_json = json.dumps(OFFLINE_BASE, ensure_ascii=False, separators=(",", ":"))
+out = (
+    HTML_TEMPLATE
+    .replace("__LEAFLET_CSS__", LEAFLET_CSS)
+    .replace("__LEAFLET_JS__", LEAFLET_JS)
+    .replace("__ROUTES_JSON__", routes_json)
+    .replace("__OFFLINE_BASE_JSON__", offline_base_json)
+)
 open("/Users/sherlock/2027TOKYO/index.html", "w", encoding="utf-8").write(out)
 print("Generated /Users/sherlock/2027TOKYO/index.html size=", len(out.encode("utf-8")), "bytes")

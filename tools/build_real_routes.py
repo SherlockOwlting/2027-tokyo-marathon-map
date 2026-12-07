@@ -362,11 +362,11 @@ def main():
 
     bundle = {
         "D1": [
-            make_leg("D1", 0, 1, "transit", "東京單軌→天王洲アイル轉臨海線 (約31–35分)", [
-                rail("monorail", "haneda_t3_mono", "tennozu_mono", "東京單軌電車（羽田T3 → 天王洲アイル・約17分）"),
-                walk(st["tennozu_mono"], st["tennozu_rinkai"], "天王洲アイル轉乘步行"),
-                rail("rinkai", "tennozu_rinkai", "tokyo_teleport", "臨海線（天王洲アイル → 東京テレポート・約4分）"),
-                walk(st["tokyo_teleport"], pt("D1", 1), "步進台場 DiverCity / EXPO"),
+            make_leg("D1", 0, 1, "transit", "東京單軌(區間快速/普通)→天王洲アイル轉臨海線 (約31–38分)", [
+                rail("monorail", "haneda_t3_mono", "tennozu_mono", "東京單軌電車（羽田T3 3F 2番線區間快速/普通 → 天王洲アイル・約14–17分，勿搭空港快速）"),
+                walk(st["tennozu_mono"], st["tennozu_rinkai"], "天王洲アイル南口轉乘臨海線步行"),
+                rail("rinkai", "tennozu_rinkai", "tokyo_teleport", "臨海線 2番線新木場行（天王洲アイル → 東京電訊港・約4分／下站國際展示場 EXPO）"),
+                walk(st["tokyo_teleport"], pt("D1", 1), "步進台場 DiverCity / 轉往 Big Sight EXPO"),
             ]),
             make_leg("D1", 1, 2, "transit", "百合海鷗號→新橋轉都營淺草線 (約41–46分)", [
                 walk(pt("D1", 1), st["odaiba_kaihin"], "步至お台場海浜公園站"),
