@@ -135,10 +135,11 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 345px 1fr 345px;
+      grid-template-columns: 330px 1fr 330px;
       gap: 10px;
       padding: 10px;
       overflow: hidden;
+      position: relative;
     }
 
     .mobile-cards-scroll { display: contents; }
@@ -162,7 +163,7 @@
       border: 1.5px solid var(--border);
       border-left: 5px solid var(--c);
       border-radius: 10px;
-      padding: 10px 11px;
+      padding: 10px 12px;
       cursor: pointer;
       transition: box-shadow 0.15s ease, border-color 0.15s ease;
       opacity: 1;
@@ -178,7 +179,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       padding-bottom: 5px;
       border-bottom: 1px solid #e5e7eb;
     }
@@ -206,34 +207,33 @@
       color: #ffffff;
     }
 
+    /* 下方文字行程回復極簡風格：幾點 在哪裡 做什麼 */
     .item-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .item-row {
       display: flex;
-      align-items: flex-start;
+      align-items: baseline;
       gap: 7px;
-      font-size: 13px;
+      font-size: 12.8px;
       line-height: 1.44;
-      padding: 5px 6px;
-      border-radius: 7px;
+      padding: 4px 6px;
+      border-radius: 6px;
       border: 1.5px solid transparent;
-      background: #fafbfc;
       transition: background 0.12s ease, border-color 0.12s ease;
     }
 
-    .item-row:hover { background: #eff4fa; }
+    .item-row:hover { background: #f1f5f9; }
 
     .item-row.focused {
       background: #eef6ff;
       border-color: var(--in-color);
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.14);
     }
 
     .item-time {
@@ -241,15 +241,14 @@
       color: var(--c);
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
-      min-width: 40px;
+      min-width: 39px;
     }
 
-    .item-body { flex: 1; min-width: 0; }
-    .item-name { font-weight: 800; color: #111827; }
+    .item-name { font-weight: 700; color: #111827; }
     .item-desc { color: #374151; }
     .warn-tag { color: var(--warn); font-weight: 700; }
 
-    /* 內文直連 Google Maps：統一護眼深鈷藍底線 */
+    /* 對話框內地點／路線超連結：護眼深鈷藍底線 */
     a.gmap-place {
       color: var(--link);
       font-weight: 800;
@@ -261,63 +260,25 @@
 
     a.gmap-place:hover { color: #063563; }
 
-    /* 路線快捷箭頭按鈕：緊湊清晰、按中間箭頭直接跳轉 Google Maps 導航 */
-    a.route-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 7px;
-      margin: 0 3px;
-      border-radius: 999px;
-      border: 1px solid #93c5fd;
-      background: #e0f2fe;
+    a.gmap-route {
       color: var(--link);
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1.45;
-      text-decoration: none;
-      vertical-align: baseline;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2px;
       cursor: pointer;
     }
 
-    a.route-arrow:hover {
-      background: #0B5394;
-      color: #ffffff;
-      border-color: #0B5394;
-    }
+    a.gmap-route:hover { color: #063563; }
 
-    .transit-chip {
-      margin-top: 4px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: #1e293b;
-      background: #edf2f8;
-    }
-
-    .transit-detail {
-      color: #334155;
-      font-weight: 600;
-    }
-
-    /* 地圖外框：flex column，把 map-canvas 跟固定不擋線的 focus-dock 上下完全分離 */
+    /* 地圖外框 */
     .map-shell {
       position: relative;
       background: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      min-height: 140px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .map-canvas-wrap {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
+      min-height: 160px;
     }
 
     #map { width: 100%; height: 100%; }
@@ -419,14 +380,16 @@
     .lg-in { color: var(--in-color); font-weight: 800; }
     .lg-out { color: var(--out-color); font-weight: 800; }
 
-    /* 無遮擋固定資訊板：桌機浮於右下角落／手機停靠於地圖底部獨立區塊（不蓋任何路線） */
+    /* 詳細對話框看板：手機停靠於分隔線正下方（完全不蓋地圖／不壓縮地圖）、桌機停靠於中間地圖右下角 */
     .focus-dock {
       display: none;
-      background: rgba(255, 255, 255, 0.98);
-      border-top: 1.5px solid var(--border);
-      padding: 7px 10px 8px;
-      font-size: 12px;
-      line-height: 1.38;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      line-height: 1.44;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
       z-index: 700;
     }
 
@@ -435,45 +398,38 @@
     @media (min-width: 1081px) {
       .focus-dock {
         position: absolute;
-        bottom: 10px;
-        right: 10px;
-        width: 330px;
-        max-width: calc(100% - 20px);
-        border: 1.5px solid var(--border);
-        border-radius: 10px;
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+        bottom: 20px;
+        right: 365px;
+        width: 345px;
+        max-width: calc(100% - 730px);
+        max-height: 48%;
+        overflow-y: auto;
       }
     }
 
-    .dock-head {
+    .dock-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 4px;
     }
 
-    .dock-title-wrap { min-width: 0; flex: 1; }
-    .dock-badge {
+    .dock-role-hint {
       font-size: 11px;
       font-weight: 800;
-      margin-right: 5px;
-    }
-    .dock-desc {
-      font-size: 11px;
-      color: #4b5563;
-      margin-top: 1px;
+      color: var(--d1);
     }
 
     .dock-close {
       flex: none;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -481,25 +437,43 @@
       justify-content: center;
     }
 
-    .dock-leg {
-      margin-top: 4px;
-      padding-top: 4px;
-      border-top: 1px dashed #e2e8f0;
-      font-size: 11.5px;
+    .dock-step {
+      padding: 4px 0;
     }
 
-    .dock-leg-tag {
-      display: inline-block;
+    .dock-step + .dock-step {
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .dock-step.current {
+      background: #f8fafc;
+      margin: 2px -6px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      border-top: none;
+    }
+
+    .dock-line {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #111827;
+    }
+
+    .dock-time {
       font-weight: 800;
+      font-variant-numeric: tabular-nums;
       margin-right: 4px;
     }
 
-    .dock-leg-tag.in { color: var(--in-color); }
-    .dock-leg-tag.out { color: var(--out-color); }
-    .dock-leg-mode {
-      font-size: 11px;
-      color: #475569;
+    .dock-time.in { color: var(--in-color); }
+    .dock-time.cur { color: #0F2C59; }
+    .dock-time.out { color: var(--out-color); }
+
+    .dock-subline {
       margin-top: 1px;
+      font-size: 12px;
+      color: #374151;
+      line-height: 1.4;
     }
 
     .custom-pin {
@@ -545,14 +519,23 @@
       display: flex !important;
       flex-direction: column !important;
       padding: 6px !important;
-      gap: 0 !important;
+      gap: 6px !important;
     }
 
     .app.map-fullscreen .map-shell {
       flex: 1 1 auto !important;
       width: 100% !important;
-      height: 100% !important;
+      height: auto !important;
       min-height: 0 !important;
+    }
+
+    .app.map-fullscreen .focus-dock {
+      position: static !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 210px !important;
+      overflow-y: auto !important;
+      flex: none !important;
     }
 
     @media (max-width: 1080px) {
@@ -596,21 +579,15 @@
         flex: none;
         width: 100%;
         height: var(--map-h, 50dvh);
-        min-height: 160px;
+        min-height: 150px;
         border-radius: 10px;
-      }
-
-      .focus-dock {
-        flex: none;
-        max-height: 132px;
-        overflow-y: auto;
       }
 
       .splitter {
         display: flex;
         flex: none;
         width: 100%;
-        height: 22px;
+        height: 20px;
         align-items: center;
         justify-content: center;
         cursor: ns-resize;
@@ -641,16 +618,23 @@
         pointer-events: none;
       }
 
+      .focus-dock {
+        flex: none;
+        margin-bottom: 6px;
+        max-height: 205px;
+        overflow-y: auto;
+      }
+
       .mobile-cards-scroll {
         display: flex;
         flex-direction: column;
         gap: 10px;
         flex: 1;
-        min-height: 120px;
+        min-height: 96px;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
-        padding: 2px 0 calc(16px + env(safe-area-inset-bottom));
+        padding: 0 0 calc(16px + env(safe-area-inset-bottom));
       }
 
       .side-col {
@@ -667,7 +651,7 @@
     <header>
       <div class="title-group">
         <h1>2027 東京馬拉松實軌地圖</h1>
-        <p>點地名直接開啟 Google Maps，按中間「➜」直接導航；路線看板停靠角落不遮路線</p>
+        <p>點下方極簡行程開啟詳細對話框；對話框內藍字底線可直接跳轉 Google Maps 地標與導航路線</p>
       </div>
       <div class="controls" id="controls">
         <button class="action-btn" id="btnAll" type="button">全顯</button>
@@ -678,26 +662,25 @@
 
     <main class="main-grid" id="mainGrid">
       <section class="map-shell" id="mapShell">
-        <div class="map-canvas-wrap">
-          <div class="map-hint" id="mapHint">地圖實軌顯示：D1</div>
-          <div class="map-tools">
-            <button class="map-tool-btn" id="btnFullscreen" type="button" aria-label="放大或還原地圖">⛶ 全螢幕</button>
-            <button class="map-tool-btn" id="btnLocate" type="button" aria-label="取得目前裝置定位">◎ 定位</button>
-            <button class="map-tool-btn clear-focus" id="btnClearFocus" type="button">✕ 恢復全天色</button>
-          </div>
-          <div class="map-legend" id="mapLegend">
-            <span>━━ 鐵道／賽道</span>
-            <span>┅ 徒步</span>
-          </div>
-          <div id="map"></div>
+        <div class="map-hint" id="mapHint">地圖實軌顯示：D1</div>
+        <div class="map-tools">
+          <button class="map-tool-btn" id="btnFullscreen" type="button" aria-label="放大或還原地圖">⛶ 全螢幕</button>
+          <button class="map-tool-btn" id="btnLocate" type="button" aria-label="取得目前裝置定位">◎ 定位</button>
+          <button class="map-tool-btn clear-focus" id="btnClearFocus" type="button">✕ 恢復全天色</button>
         </div>
-        <aside class="focus-dock" id="focusDock" aria-live="polite"></aside>
+        <div class="map-legend" id="mapLegend">
+          <span>━━ 鐵道／賽道</span>
+          <span>┅ 徒步</span>
+        </div>
+        <div id="map"></div>
       </section>
 
       <div class="splitter" id="splitter" role="separator" aria-orientation="horizontal" aria-label="上下拖曳調整地圖與行程比例">
         <div class="splitter-grip"></div>
         <span class="splitter-hint">上下拖曳調比例</span>
       </div>
+
+      <aside class="focus-dock" id="focusDock" aria-live="polite"></aside>
 
       <div class="mobile-cards-scroll" id="cardsScroll">
         <section class="side-col col-left" id="colLeft"></section>
@@ -726,12 +709,12 @@
       return `https://www.google.com/maps/dir/?api=1&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&travelmode=${mode || "transit"}`;
     }
 
-    function placeLink(label, query) {
+    function pLink(label, query) {
       return `<a class="gmap-place" href="${gmapUrl(query)}" target="_blank" rel="noopener">${label}</a>`;
     }
 
-    function arrowLink(fromLat, fromLng, toLat, toLng, mode, tip) {
-      return `<a class="route-arrow" href="${gmapDirUrl(fromLat, fromLng, toLat, toLng, mode)}" target="_blank" rel="noopener" title="${tip || "開啟 Google Maps 路線導航"}" aria-label="${tip || "開啟 Google Maps 路線導航"}">➜</a>`;
+    function rLink(label, fromLat, fromLng, toLat, toLng, mode) {
+      return `<a class="gmap-route" href="${gmapDirUrl(fromLat, fromLng, toLat, toLng, mode)}" target="_blank" rel="noopener">${label}</a>`;
     }
 
     const ITINERARY = [
@@ -744,51 +727,51 @@
         stops: [
           {
             time: "13:00", name: "羽田機場 T3", query: "Haneda Airport Terminal 3",
-            titleHtml: placeLink("羽田機場 T3", "Haneda Airport Terminal 3"),
-            descHtml: "華航 CI 220 抵達",
-            desc: "華航 CI 220 抵達", transit: "入境後前往單軌電車站",
+            dockTitleHtml: pLink("羽田機場 T3", "Haneda Airport Terminal 3"),
+            desc: "華航 CI 220 抵達",
+            dockDescHtml: `華航 CI 220 抵達，入境前往${pLink("羽田單軌第3航廈站", "Haneda Airport Terminal 3 Station Tokyo Monorail")}`,
             lat: 35.5446, lng: 139.7676
           },
           {
             time: "13:40", name: "台場 EXPO・DiverCity", query: "Tokyo Big Sight DiverCity Tokyo Plaza",
-            titleHtml: `${placeLink("台場 EXPO", "Tokyo Big Sight")}・${placeLink("DiverCity", "DiverCity Tokyo Plaza")}`,
-            descHtml: `馬拉松 EXPO 領物資、${placeLink("獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}`,
-            desc: "馬拉松 EXPO 領物資、獨角獸鋼彈", transit: "東京單軌→天王洲アイル轉臨海線 (約31–35分)",
+            dockTitleHtml: `${pLink("台場 EXPO (Tokyo Big Sight)", "Tokyo Big Sight")}・${pLink("DiverCity", "DiverCity Tokyo Plaza")}`,
+            desc: "馬拉松 EXPO 領物資、獨角獸鋼彈",
+            dockDescHtml: `於 ${pLink("Tokyo Big Sight", "Tokyo Big Sight")} 領物資、順逛 ${pLink("DiverCity 獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}`,
             lat: 35.6298, lng: 139.7755
           },
           {
             time: "16:35", name: "淺草橋飯店入住", query: "Belmont Hotel Tokyo Asakusabashi",
-            titleHtml: `${placeLink("淺草橋飯店 (Belmont Hotel)", "Belmont Hotel Tokyo Asakusabashi")}入住`,
-            descHtml: "提早辦理入住放行李、輕裝出門",
-            desc: "提早辦理入住放行李、輕裝出門", transit: "百合海鷗號過彩虹大橋→新橋轉都營淺草線 (約41–46分)",
+            dockTitleHtml: pLink("淺草橋 Belmont Hotel 入住", "Belmont Hotel Tokyo Asakusabashi"),
+            desc: "提早辦理入住放行李、輕裝出門",
+            dockDescHtml: `辦理 ${pLink("Belmont Hotel", "Belmont Hotel Tokyo Asakusabashi")} 入住寄放行李、換輕裝出門`,
             lat: 35.6974, lng: 139.7860
           },
           {
             time: "17:05", name: "本鄉 STEP SPORTS", query: "STEP SPORTS TOKYO FLAGSHIP STORE 本郷",
-            titleHtml: placeLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
-            descHtml: "先搶跑鞋、Adizero 短褲與能量膠（免稅）",
-            desc: "先搶跑鞋、Adizero 短褲與能量膠（免稅）", transit: "JR 中央・總武線直達水道橋 (車程7–8分)",
+            dockTitleHtml: pLink("本鄉 STEP SPORTS 東京旗艦店", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
+            desc: "先搶跑鞋、Adizero 短褲與能量膠（免稅）",
+            dockDescHtml: `搶購跑鞋、Adizero 短褲（KU8449 / IX8976）與能量膠（近${pLink("水道橋站", "Suidobashi Station")}）`,
             lat: 35.7042, lng: 139.7568
           },
           {
             time: "18:00", name: "上野 LA COCORICO", query: "LA COCORICO Ueno",
-            titleHtml: placeLink("上野 LA COCORICO", "LA COCORICO Ueno"),
-            descHtml: "預約法式旋轉香草烤雞、時蔬沙拉",
-            desc: "預約法式旋轉香草烤雞、時蔬沙拉", transit: "JR 總武線→秋葉原轉山手/京濱東北線至上野 (約15分)",
+            dockTitleHtml: pLink("上野 LA COCORICO", "LA COCORICO Ueno"),
+            desc: "預約法式旋轉香草烤雞、時蔬沙拉",
+            dockDescHtml: `於${pLink("上野の森さくらテラス", "Ueno no Mori Sakura Terrace")}吃法式旋轉香草烤雞、時蔬沙拉`,
             lat: 35.7138, lng: 139.7773
           },
           {
             time: "19:05", name: "御徒町泳具藥妝商圈", query: "スポーツジュエン アメ横館 上野",
-            titleHtml: placeLink("御徒町泳具藥妝商圈", "スポーツジュエン アメ横館 上野"),
-            descHtml: `${placeLink("Sports Juen", "スポーツジュエン アメ横館 上野")} 泳具(19:30關)、${placeLink("OS Drug", "OSドラッグ 上野店")}(19:45關)、${placeLink("mont-bell", "mont-bell 御徒町")}、${placeLink("UNIQLO", "UNIQLO Okachimachi Yoshiike")}、${placeLink("多慶屋", "多慶屋 御徒町")}`,
-            desc: "Sports Juen、OS Drug、mont-bell、UNIQLO、多慶屋", transit: "阿美橫丁南下徒步 (約8分)",
+            dockTitleHtml: pLink("御徒町泳具藥妝商圈", "スポーツジュエン アメ横館 上野"),
+            desc: "Sports Juen 泳具(19:30關)、OS Drug(19:45關)、mont-bell、UNIQLO、多慶屋",
+            dockDescHtml: `依打烊順序逛 ${pLink("Sports Juen 泳具", "スポーツジュエン アメ横館 上野")}(19:30關)、${pLink("OS Drug", "OSドラッグ 上野店")}(19:45關)、${pLink("mont-bell 御徒町", "mont-bell 御徒町")}、${pLink("UNIQLO 吉池", "UNIQLO Okachimachi Yoshiike")}、${pLink("多慶屋", "多慶屋 御徒町")}`,
             lat: 35.7074, lng: 139.7747
           },
           {
             time: "20:40", name: "柳橋全家 → 20:50 返房", query: "ファミリーマート 台東柳橋一丁目店",
-            titleHtml: `${placeLink("柳橋全家", "ファミリーマート 台東柳橋一丁目店")} → ${placeLink("返飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            descHtml: "飯店旁 77m 買隔日早餐",
-            desc: "飯店旁 77m 買隔日早餐", transit: "JR 御徒町→秋葉原轉總武線至淺草橋 (約12分)",
+            dockTitleHtml: `${pLink("柳橋全家", "ファミリーマート 台東柳橋一丁目店")} → 20:50 返${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "飯店旁 77m 買隔日早餐",
+            dockDescHtml: `${pLink("全家 台東柳橋一丁目店", "ファミリーマート 台東柳橋一丁目店")}（距飯店 77m）買隔日早餐後返房`,
             lat: 35.6971, lng: 139.7868
           }
         ]
@@ -802,58 +785,58 @@
         stops: [
           {
             time: "08:30", name: "淺草寺・雷門・隅田公園", query: "Senso-ji Temple Asakusa",
-            titleHtml: `${placeLink("淺草寺", "Senso-ji Temple Asakusa")}・${placeLink("雷門", "Kaminarimon Gate")}・${placeLink("隅田公園", "Sumida Park Asakusa")}`,
-            descHtml: "參拜雷門與隅田公園早櫻",
-            desc: "參拜雷門與隅田公園早櫻", transit: "都營淺草線直達淺草 (車程5分)",
+            dockTitleHtml: `${pLink("淺草寺", "Senso-ji Temple Asakusa")}・${pLink("雷門", "Kaminarimon Gate")}・${pLink("隅田公園", "Sumida Park Asakusa")}`,
+            desc: "參拜雷門與隅田公園早櫻",
+            dockDescHtml: `參拜${pLink("淺草寺", "Senso-ji Temple Asakusa")}、${pLink("雷門", "Kaminarimon Gate")}與${pLink("隅田公園", "Sumida Park Asakusa")}早櫻`,
             lat: 35.7148, lng: 139.7967
           },
           {
             time: "09:40", name: "龜十銅鑼燒", query: "Kameju Asakusa",
-            titleHtml: placeLink("龜十銅鑼燒", "Kameju Asakusa"),
-            descHtml: "嚴守 10:00 開門第一梯次搶買", warn: true,
-            desc: "嚴守 10:00 開門第一梯次搶買", transit: "仲見世通徒步至雷門對面 (約4分)",
+            dockTitleHtml: pLink("龜十銅鑼燒", "Kameju Asakusa"),
+            desc: "嚴守 10:00 開門第一梯次搶買", warn: true,
+            dockDescHtml: `嚴守 10:00 開門第一梯次於${pLink("龜十", "Kameju Asakusa")}搶買（${pLink("雷門", "Kaminarimon Gate")}斜對面）`,
             lat: 35.7111, lng: 139.7960
           },
           {
             time: "10:55", name: "千房大阪燒 7F", query: "Chibo Tokyo Solamachi",
-            titleHtml: placeLink("千房大阪燒 7F", "Chibo Tokyo Solamachi"),
-            descHtml: "嚴守 11:00 開門第一波入座免排隊", warn: true,
-            desc: "嚴守 11:00 開門第一波入座免排隊", transit: "徒步過吾妻橋直抵晴空塔 (約18分)",
+            dockTitleHtml: pLink("千房大阪燒（晴空塔城 7F）", "Chibo Tokyo Solamachi"),
+            desc: "嚴守 11:00 開門第一波入座免排隊", warn: true,
+            dockDescHtml: `嚴守 11:00 開門第一波於 ${pLink("千房 7F", "Chibo Tokyo Solamachi")} 入座免排隊`,
             lat: 35.7101, lng: 139.8107
           },
           {
             time: "12:15", name: "晴空塔展望台＆Solamachi", query: "Tokyo Skytree",
-            titleHtml: `${placeLink("晴空塔展望台", "Tokyo Skytree")}＆${placeLink("Solamachi", "Tokyo Solamachi")}`,
-            descHtml: `350m+450m 全景、${placeLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")}`,
-            desc: "350m+450m 全景、祇園辻利抹茶", transit: "晴空塔城館內直達",
+            dockTitleHtml: `${pLink("晴空塔展望台", "Tokyo Skytree")}＆${pLink("Solamachi", "Tokyo Solamachi")}`,
+            desc: "350m+450m 全景、祇園辻利抹茶",
+            dockDescHtml: `登${pLink("東京晴空塔", "Tokyo Skytree")}（350m+450m）、逛 ${pLink("Solamachi", "Tokyo Solamachi")} 與 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")}`,
             lat: 35.7101, lng: 139.8107
           },
           {
             time: "15:15", name: "國立新美術館", query: "The National Art Center Tokyo",
-            titleHtml: placeLink("國立新美術館", "The National Art Center Tokyo"),
-            descHtml: "晚餐前悠閒賞黑川紀章波浪玻璃帷幕",
-            desc: "晚餐前悠閒賞黑川紀章波浪玻璃帷幕", transit: "押上半藏門線→表參道同月台轉千代田線→乃木坂直結 (約40–44分)",
+            dockTitleHtml: pLink("國立新美術館", "The National Art Center Tokyo"),
+            desc: "晚餐前悠閒賞黑川紀章波浪玻璃帷幕",
+            dockDescHtml: `自${pLink("乃木坂站", "Nogizaka Station")} 6 號出口直結進${pLink("國立新美術館", "The National Art Center Tokyo")}`,
             lat: 35.6653, lng: 139.7263
           },
           {
             time: "16:45", name: "だし茶漬け えん", query: "Dashi Chazuke En Roppongi Hills",
-            titleHtml: placeLink("だし茶漬け えん", "Dashi Chazuke En Roppongi Hills"),
-            descHtml: "早鳥離峰茶泡飯免排隊、熱湯暖胃",
-            desc: "早鳥離峰茶泡飯免排隊、熱湯暖胃", transit: "六本木街區徒步 (約8分)",
+            dockTitleHtml: pLink("だし茶漬け えん（六本木之丘）", "Dashi Chazuke En Roppongi Hills"),
+            desc: "早鳥離峰茶泡飯免排隊、熱湯暖胃",
+            dockDescHtml: `於 ${pLink("North Tower B1", "Dashi Chazuke En Roppongi Hills")} 早鳥離峰吃高湯茶泡飯`,
             lat: 35.6612, lng: 139.7306
           },
           {
             time: "17:45", name: "六本木之丘＆森美術館 53F", query: "Mori Art Museum Roppongi Hills",
-            titleHtml: `${placeLink("六本木之丘", "Roppongi Hills")}＆${placeLink("森美術館 53F", "Mori Art Museum Roppongi Hills")}`,
-            descHtml: "晚餐後賞現代藝術與東京鐵塔夜景",
-            desc: "晚餐後賞現代藝術與東京鐵塔夜景", transit: "六本木之丘連通道徒步 (約3分)",
+            dockTitleHtml: `${pLink("六本木之丘", "Roppongi Hills")}＆${pLink("森美術館 53F", "Mori Art Museum Roppongi Hills")}`,
+            desc: "晚餐後賞現代藝術與東京鐵塔夜景",
+            dockDescHtml: `逛${pLink("六本木之丘", "Roppongi Hills")}並登 ${pLink("森美術館 53F", "Mori Art Museum Roppongi Hills")} 賞現代藝術與東京鐵塔夜景`,
             lat: 35.6605, lng: 139.7292
           },
           {
             time: "20:10", name: "柳橋超市 → 20:35 返房", query: "マルエツ プチ 柳橋二丁目店",
-            titleHtml: `${placeLink("柳橋超市", "マルエツ プチ 柳橋二丁目店")} → ${placeLink("返飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            descHtml: "マルエツ プチ買水果優格早休",
-            desc: "マルエツ プチ買水果優格早休", transit: "都營大江戶線→大門轉淺草線至淺草橋 (約23–25分)",
+            dockTitleHtml: `${pLink("柳橋マルエツ プチ超市", "マルエツ プチ 柳橋二丁目店")} → 20:35 返${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "マルエツ プチ買水果優格早休",
+            dockDescHtml: `於${pLink("マルエツ プチ 柳橋二丁目店", "マルエツ プチ 柳橋二丁目店")}買水果優格後返飯店早休`,
             lat: 35.6980, lng: 139.7881
           }
         ]
@@ -867,65 +850,65 @@
         stops: [
           {
             time: "07:00", name: "皇居 5K 試跑／太太睡飽", query: "Imperial Palace Running Station Tokyo",
-            titleHtml: `${placeLink("皇居 5K 跑者驛站", "Imperial Palace Running Station Tokyo")}／${placeLink("太太飯店休息", "Belmont Hotel Tokyo Asakusabashi")}`,
-            descHtml: "跑者皇居試跑盥洗；太太飯店休息",
-            desc: "跑者皇居試跑盥洗；太太飯店休息", transit: "淺草橋淺草線→日本橋/三越前轉半藏門線 (約20分)",
+            dockTitleHtml: `${pLink("皇居外苑 & 跑者驛站", "Imperial Palace Running Station Tokyo")}／${pLink("太太飯店休息", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "跑者皇居試跑盥洗；太太飯店休息",
+            dockDescHtml: `跑者赴${pLink("皇居 Raffine 驛站", "Imperial Palace Running Station Tokyo")}試跑 5K 盥洗；太太於${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}睡飽後赴外苑會合`,
             lat: 35.6852, lng: 139.7528
           },
           {
             time: "09:00", name: "外苑＆國立競技場導覽", query: "Japan National Stadium Tokyo",
-            titleHtml: `${placeLink("明治神宮外苑", "Meiji Jingu Gaien Tokyo")}＆${placeLink("國立競技場", "Japan National Stadium Tokyo")}`,
-            descHtml: "事前預約分時段、09:15 前抵 Gate E 集合",
-            desc: "事前預約分時段、09:15 前抵 Gate E 集合", transit: "半藏門線→青山一丁目轉大江戶線至國立競技場 (約15分)",
+            dockTitleHtml: `${pLink("明治神宮外苑", "Meiji Jingu Gaien Tokyo")}＆${pLink("國立競技場", "Japan National Stadium Tokyo")}`,
+            desc: "事前預約分時段、09:15 前抵 Gate E 集合",
+            dockDescHtml: `散步${pLink("外苑銀杏並木", "Meiji Jingu Gaien Tokyo")}，09:15 前抵 ${pLink("國立競技場 Gate E", "Japan National Stadium Tokyo")} 參加導覽`,
             lat: 35.6779, lng: 139.7145
           },
           {
             time: "11:20", name: "澀谷 Miraflores", query: "Miraflores Shibuya Sakuragaoka",
-            titleHtml: placeLink("澀谷 Miraflores", "Miraflores Shibuya Sakuragaoka"),
-            descHtml: "預約週六午間秘魯炭烤雞肉飯套餐",
-            desc: "預約週六午間秘魯炭烤雞肉飯套餐", transit: "大江戶線→青山一丁目轉半藏門線至澀谷 (約13–15分)",
+            dockTitleHtml: pLink("澀谷 Miraflores（櫻之丘）", "Miraflores Shibuya Sakuragaoka"),
+            desc: "預約週六午間秘魯炭烤雞肉飯套餐",
+            dockDescHtml: `預約於${pLink("Miraflores 澀谷櫻之丘", "Miraflores Shibuya Sakuragaoka")}吃秘魯炭烤雞肉飯（非油炸高蛋白）`,
             lat: 35.6562, lng: 139.7016
           },
           {
             time: "12:15", name: "澀谷 RADIO EVA・原宿運動三店", query: "RADIO EVA STORE Shibuya PARCO",
-            titleHtml: `${placeLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}・${placeLink("宮下 adidas", "adidas Brand Flagship Store MIYASHITA PARK")}・${placeLink("Oakley", "OAKLEY STORE HARAJUKU")}・${placeLink("PUMA", "PUMA STORE HARAJUKU CAT STREET")}`,
-            descHtml: "澀谷 PARCO 5F EVA 潮牌接力逛原宿運動三旗艦店",
-            desc: "澀谷 PARCO 5F EVA 潮牌、宮下 adidas、Oakley、PUMA", transit: "澀谷PARCO→宮下→Cat Street 串聯徒步 (約18分)",
+            dockTitleHtml: `${pLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}・${pLink("原宿運動三店", "PUMA STORE HARAJUKU CAT STREET")}`,
+            desc: "澀谷 PARCO 5F EVA 潮牌、宮下 adidas、Oakley、PUMA",
+            dockDescHtml: `依序逛 ${pLink("澀谷 PARCO 5F RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} → ${pLink("MIYASHITA PARK adidas 旗艦", "adidas Brand Flagship Store MIYASHITA PARK")} → ${pLink("Oakley Store 原宿", "OAKLEY STORE HARAJUKU")} → ${pLink("PUMA 原宿", "PUMA STORE HARAJUKU CAT STREET")}`,
             lat: 35.6620, lng: 139.6987
           },
           {
             time: "13:50", name: "羽根木公園賞梅", query: "Hanegi Park Setagaya",
-            titleHtml: placeLink("羽根木公園賞梅", "Hanegi Park Setagaya"),
-            descHtml: "梅ヶ丘站步 5 分，賞 650 棵紅白梅花海（免費）",
-            desc: "梅ヶ丘站步 5 分，賞 650 棵紅白梅花海（免費）", transit: "返澀谷搭京王井之頭線至東松原 (約18分)",
+            dockTitleHtml: pLink("羽根木公園賞梅", "Hanegi Park Setagaya"),
+            desc: "梅ヶ丘站步 5 分，賞 650 棵紅白梅花海（免費）",
+            dockDescHtml: `${pLink("梅ヶ丘站", "Umegaoka Station")}步 5 分抵${pLink("羽根木公園", "Hanegi Park Setagaya")}賞 650 棵紅白梅花海（免費）`,
             lat: 35.6578, lng: 139.6552
           },
           {
             time: "15:00", name: "東京新宿希爾頓活動", query: "Hilton Tokyo Nishi-Shinjuku",
-            titleHtml: placeLink("東京新宿希爾頓活動", "Hilton Tokyo Nishi-Shinjuku"),
-            descHtml: "嚴守 10:00–16:00 期間 1 小時跑前活動",
-            desc: "嚴守 10:00–16:00 期間 1 小時跑前活動", transit: "步行至梅ヶ丘搭小田急線→新宿走西口地下道 C8 (約22–25分)",
+            dockTitleHtml: pLink("東京新宿希爾頓", "Hilton Tokyo Nishi-Shinjuku"),
+            desc: "嚴守 10:00–16:00 期間 1 小時跑前活動",
+            dockDescHtml: `從${pLink("西新宿站", "Nishi-Shinjuku Station")} C8 出口直通${pLink("新宿希爾頓", "Hilton Tokyo Nishi-Shinjuku")}參加 10:00–16:00 跑前活動`,
             lat: 35.6924, lng: 139.6911
           },
           {
             time: "16:00", name: "東京都廳 45F（錯峰黃昏景）", query: "Tokyo Metropolitan Government Building Observatories",
-            titleHtml: placeLink("東京都廳 45F 展望室", "Tokyo Metropolitan Government Building Observatories"),
-            descHtml: "南＋北雙展望室同時開放，避開 18:00 大排長龍",
-            desc: "南＋北雙展望室同時開放，避開 18:00 大排長龍", transit: "新宿中央公園旁徒步 (約5分)",
+            dockTitleHtml: pLink("東京都廳 45F 展望室", "Tokyo Metropolitan Government Building Observatories"),
+            desc: "南＋北雙展望室同時開放，避開 18:00 大排長龍",
+            dockDescHtml: `於${pLink("東京都廳第一本廳舍", "Tokyo Metropolitan Government Building Observatories")} 45F 賞錯峰黃昏夜景（免費）`,
             lat: 35.6896, lng: 139.6917
           },
           {
             time: "16:55", name: "三國一烏龍麵（西口店）", query: "三国一 西口店 新宿",
-            titleHtml: placeLink("三國一烏龍麵（西口店）", "三国一 西口店 新宿"),
-            descHtml: "嚴守 17:00 晚間開門第一波・肝醣超補", warn: true,
-            desc: "嚴守 17:00 晚間開門第一波・肝醣超補", transit: "中央通往新宿西口徒步 (約8分)",
+            dockTitleHtml: pLink("三國一烏龍麵（新宿西口店）", "三国一 西口店 新宿"),
+            desc: "嚴守 17:00 晚間開門第一波・肝醣超補", warn: true,
+            dockDescHtml: `嚴守 17:00 第一波於${pLink("三國一 西口店", "三国一 西口店 新宿")}吃熱烏龍麵高碳水超補`,
             lat: 35.6901, lng: 139.6976
           },
           {
             time: "17:50", name: "新宿 Alpen・adidas → 19:45 返房", query: "Alpen TOKYO Shinjuku",
-            titleHtml: `${placeLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}・${placeLink("adidas 新宿", "adidas Brand Core Store Shinjuku")} → ${placeLink("返飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            descHtml: "飯後順逛 10 層旗艦館免排隊、返淺草橋早休",
-            desc: "飯後順逛 10 層旗艦館免排隊、返淺草橋早休", transit: "穿過新宿東口徒步後搭 JR 總武線直達淺草橋 (車程22分)",
+            dockTitleHtml: `${pLink("新宿 Alpen TOKYO", "Alpen TOKYO Shinjuku")}・${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")} → 19:45 返${pLink("飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "飯後順逛 10 層旗艦館免排隊、返淺草橋早休",
+            dockDescHtml: `逛 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")} 與 ${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}，搭 JR 返回${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
             lat: 35.6908, lng: 139.7024
           }
         ]
@@ -939,51 +922,51 @@
         stops: [
           {
             time: "07:00", name: "都廳起跑正賽／太太東京站大丸", query: "Tokyo Metropolitan Government Building",
-            titleHtml: `${placeLink("都廳起跑正賽", "Tokyo Metropolitan Government Building")}／${placeLink("東京車站一番街", "Tokyo Station Tokyo Gift Palette")}・${placeLink("大丸", "Daimaru Tokyo Department Store")}`,
-            descHtml: "09:10 東馬開跑；太太逛一番街與大丸",
-            desc: "09:10 東馬開跑；太太逛一番街與大丸", transit: "淺草橋搭 JR 總武線直達新宿/都廳 (車程22分)",
+            dockTitleHtml: `${pLink("都廳起跑正賽", "Tokyo Metropolitan Government Building")}／${pLink("東京車站大丸", "Daimaru Tokyo Department Store")}`,
+            desc: "09:10 東馬開跑；太太逛一番街與大丸",
+            dockDescHtml: `跑者赴${pLink("東京都廳", "Tokyo Metropolitan Government Building")}安檢整列 09:10 起跑；太太逛 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")} 與${pLink("大丸東京", "Daimaru Tokyo Department Store")}`,
             lat: 35.6896, lng: 139.6917
           },
           {
             time: "12:45", name: "丸之內會合喝一保堂 → 午休", query: "Tokyo Station Gyoko-dori",
-            titleHtml: `${placeLink("丸之內會合", "Tokyo Station Gyoko-dori")}喝${placeLink("一保堂", "一保堂茶舗 東京丸の内店")} → ${placeLink("午休飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            descHtml: "行幸通終點會合、返飯店冰敷休 1 小時",
-            desc: "行幸通終點會合、返飯店冰敷休 1 小時", transit: "東京馬拉松主賽道實線 → 會合後 JR 回淺草橋",
+            dockTitleHtml: `${pLink("丸之內行幸通會合", "Tokyo Station Gyoko-dori")}・${pLink("一保堂", "一保堂茶舗 東京丸の内店")} → ${pLink("午休飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "行幸通終點會合、返飯店冰敷休 1 小時",
+            dockDescHtml: `於${pLink("丸之內行幸通", "Tokyo Station Gyoko-dori")}會合拍衝線、喝${pLink("一保堂丸之內", "一保堂茶舗 東京丸の内店")}後返${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}冰敷`,
             lat: 35.6812, lng: 139.7671
           },
           {
             time: "15:35", name: "新橋 Y's Road 三鐵館", query: "Y's Road Shimbashi Triathlon",
-            titleHtml: placeLink("新橋 Y's Road 三鐵館", "Y's Road Shimbashi Triathlon"),
-            descHtml: "226 三鐵褲與北高長程車褲免稅",
-            desc: "226 三鐵褲與北高長程車褲免稅", transit: "都營淺草線直達新橋 (車程11分)",
+            dockTitleHtml: pLink("新橋 Y's Road 三鐵館", "Y's Road Shimbashi Triathlon"),
+            desc: "226 三鐵褲與北高長程車褲免稅",
+            dockDescHtml: `於 ${pLink("Y's Road 新橋店", "Y's Road Shimbashi Triathlon")} 試穿 2XU / HUUB 三鐵褲與 Pearl Izumi 車褲（免稅）`,
             lat: 35.6664, lng: 139.7575
           },
           {
             time: "16:25", name: "NEWoMan 高輪 LUFTBAUM", query: "NEWoMan高輪 LUFTBAUM",
-            titleHtml: placeLink("NEWoMan 高輪 LUFTBAUM", "NEWoMan高輪 LUFTBAUM"),
-            descHtml: "免費 28F–29F 展望（若電梯排逾 15 分即停損略過）", warn: true,
-            desc: "免費 28F–29F 展望（若電梯排逾 15 分即停損略過）", transit: "JR 山手／京濱東北線至高輪ゲートウェイ (車程7分)",
+            dockTitleHtml: pLink("NEWoMan 高輪 LUFTBAUM", "NEWoMan高輪 LUFTBAUM"),
+            desc: "免費 28F–29F 展望（若電梯排逾 15 分即停損略過）", warn: true,
+            dockDescHtml: `${pLink("高輪ゲートウェイ站", "Takanawa Gateway Station")}旁免費 28–29F ${pLink("LUFTBAUM 展望", "NEWoMan高輪 LUFTBAUM")}（排隊逾 15 分即略過）`,
             lat: 35.6364, lng: 139.7401
           },
           {
             time: "17:15", name: "秋葉原 BicCamera・唐吉・Animate", query: "BicCamera AKIBA Akihabara",
-            titleHtml: `秋葉原 ${placeLink("BicCamera", "BicCamera AKIBA Akihabara")}・${placeLink("唐吉", "ドン・キホーテ 秋葉原店")}・${placeLink("Animate", "アニメイト秋葉原")}`,
-            descHtml: "Sony 鏡頭 0% 退稅費、EVA 模型與動漫",
-            desc: "Sony 鏡頭 0% 退稅費、EVA 模型與動漫", transit: "JR 山手／京濱東北線直達秋葉原 (約15分)",
+            dockTitleHtml: `秋葉原 ${pLink("BicCamera", "BicCamera AKIBA Akihabara")}・${pLink("唐吉", "ドン・キホーテ 秋葉原店")}・${pLink("Animate", "アニメイト秋葉原")}`,
+            desc: "Sony 鏡頭 0% 退稅費、EVA 模型與動漫",
+            dockDescHtml: `依序逛 ${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")}（鏡頭 0% 退稅費）、${pLink("唐吉訶德秋葉原店", "ドン・キホーテ 秋葉原店")}、${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
             lat: 35.6984, lng: 139.7731
           },
           {
             time: "18:00", name: "上野 鳥光國（慶功宴）", query: "鳥光國 上野の森さくらテラス店",
-            titleHtml: placeLink("上野 鳥光國（慶功宴）", "鳥光國 上野の森さくらテラス店"),
-            descHtml: "預約 18:00 炭火燒鳥高蛋白慶功與時蔬",
-            desc: "預約 18:00 炭火燒鳥高蛋白慶功與時蔬", transit: "JR 山手／京濱東北線至上野 (車程3分)",
+            dockTitleHtml: pLink("上野 鳥光國（慶功宴）", "鳥光國 上野の森さくらテラス店"),
+            desc: "預約 18:00 炭火燒鳥高蛋白慶功與時蔬",
+            dockDescHtml: `於${pLink("鳥光國 上野の森さくらテラス店", "鳥光國 上野の森さくらテラス店")}享用預約 18:00 炭火燒鳥慶功`,
             lat: 35.7124, lng: 139.7745
           },
           {
             time: "19:35", name: "太太 20:20 返房／跑者淺草 ROCKZA", query: "Asakusa Rockza Theater",
-            titleHtml: `${placeLink("太太返飯店", "Belmont Hotel Tokyo Asakusabashi")}／${placeLink("跑者淺草 ROCKZA", "Asakusa Rockza Theater")}`,
-            descHtml: "跑者 20:00 提前 30 分排隊購票搶好位",
-            desc: "跑者 20:00 提前 30 分排隊購票搶好位", transit: "跑者銀座線往田原町 / 散場淺草線返淺草橋",
+            dockTitleHtml: `${pLink("太太 20:20 返飯店", "Belmont Hotel Tokyo Asakusabashi")}／${pLink("跑者淺草 ROCKZA", "Asakusa Rockza Theater")}`,
+            desc: "跑者 20:00 提前 30 分排隊購票搶好位",
+            dockDescHtml: `太太餐後返${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}；跑者赴${pLink("淺草 ROCKZA 劇場", "Asakusa Rockza Theater")} 20:00 排隊購票觀演（須帶實體護照）`,
             lat: 35.7135, lng: 139.7932
           }
         ]
@@ -997,39 +980,35 @@
         stops: [
           {
             time: "09:30", name: "淺草橋退房直達羽田 T3", query: "Asakusabashi Station",
-            titleHtml: `${placeLink("淺草橋站", "Asakusabashi Station")}退房直達羽田 T3`,
-            descHtml: "都營淺草線直通京急快特 38 分免換車",
-            desc: "都營淺草線直通京急快特 38 分免換車", transit: "淺草橋 A1 → 都營淺草線直通京急機場快特",
+            dockTitleHtml: `${pLink("淺草橋站", "Asakusabashi Station")}退房直達${pLink("羽田 T3", "Haneda Airport Terminal 3")}`,
+            desc: "都營淺草線直通京急快特 38 分免換車",
+            dockDescHtml: `自${pLink("淺草橋飯店", "Belmont Hotel Tokyo Asakusabashi")}步至${pLink("都營淺草橋站 A1", "Asakusabashi Station")}直通京急快特往羽田`,
             lat: 35.6974, lng: 139.7860
           },
           {
             time: "10:15", name: "羽田 T3 3F 退稅機＆寄行李", query: "Haneda Airport Terminal 3",
-            titleHtml: placeLink("羽田 T3 3F 退稅機＆寄行李", "Haneda Airport Terminal 3"),
-            descHtml: "先刷自助退稅機取綠燈再托運",
-            desc: "先刷自助退稅機取綠燈再托運", transit: "淺草線直通京急快特直達羽田 T3 (約38分免換車)",
+            dockTitleHtml: pLink("羽田 T3 3F 退稅機＆寄行李", "Haneda Airport Terminal 3"),
+            desc: "先刷自助退稅機取綠燈再托運",
+            dockDescHtml: `於 ${pLink("羽田 T3 出發大廳 3F", "Haneda Airport Terminal 3")} 先刷自助退稅機取綠燈再暫寄／托運行李`,
             lat: 35.5446, lng: 139.7676
           },
           {
             time: "10:45", name: "五代目花山烏龍麵", query: "五代目 花山うどん 羽田エアポートガーデン店",
-            titleHtml: placeLink("五代目花山烏龍麵", "五代目 花山うどん 羽田エアポートガーデン店"),
-            descHtml: "嚴守 11:00 開門第一波・5cm 寬烏龍麵", warn: true,
-            desc: "嚴守 11:00 開門第一波・5cm 寬烏龍麵", transit: "T3 室內連通道徒步至羽田機場花園 1F (約4分)",
+            dockTitleHtml: pLink("五代目花山烏龍麵（羽田機場花園 1F）", "五代目 花山うどん 羽田エアポートガーデン店"),
+            desc: "嚴守 11:00 開門第一波・5cm 寬烏龍麵", warn: true,
+            dockDescHtml: `走 T3 連通道進${pLink("羽田機場花園", "Haneda Airport Garden")} 1F 排 11:00 ${pLink("花山烏龍麵", "五代目 花山うどん 羽田エアポートガーデン店")}第一波`,
             lat: 35.5432, lng: 139.7644
           },
           {
             time: "11:45", name: "TIAT 95折免稅 → 14:15 返台", query: "Haneda Airport Terminal 3",
-            titleHtml: `${placeLink("TIAT 免稅店", "Haneda Airport Terminal 3")} → 14:15 返台`,
-            descHtml: "事前預約提領 ROYCE' 與伴手禮，搭 CI 221",
-            desc: "事前預約提領 ROYCE' 與伴手禮，搭 CI 221", transit: "返回 T3 管制區登機",
+            dockTitleHtml: `${pLink("羽田 T3 TIAT 免稅店", "Haneda Airport Terminal 3")} → 14:15 返台`,
+            desc: "事前預約提領 ROYCE' 與伴手禮，搭 CI 221",
+            dockDescHtml: `過安檢至 ${pLink("TIAT CENTRAL", "Haneda Airport Terminal 3")} 領 95 折預訂免稅品與保冷袋裝 ROYCE'，搭 CI 221 返台`,
             lat: 35.5453, lng: 139.7685
           }
         ]
       }
     ];
-
-    function buildInlineLegNavHtml(leg) {
-      return `${placeLink(leg.fromName, leg.fromQuery)}${arrowLink(leg.fromLat, leg.fromLng, leg.toLat, leg.toLng, leg.travelMode, `${leg.fromName} ➜ ${leg.toName}（開啟 Google Maps 路線）`)}${placeLink(leg.toName, leg.toQuery)}`;
-    }
 
     const focusDock = document.getElementById("focusDock");
 
@@ -1042,23 +1021,25 @@
 
       if (mode === "hotel") {
         focusDock.innerHTML = `
-          <div class="dock-head">
-            <div class="dock-title-wrap">
-              <div><span class="dock-badge" style="color:#0F2C59;">★ 住宿基地</span>${placeLink(HOTEL.name, HOTEL.query)}</div>
-              <div class="dock-desc">${HOTEL.desc}</div>
-            </div>
+          <div class="dock-top">
+            <span class="dock-role-hint">★ 住宿基地</span>
             <button class="dock-close" id="btnCloseDock" type="button" aria-label="關閉看板">✕</button>
+          </div>
+          <div class="dock-step current">
+            <div class="dock-line">${pLink(HOTEL.name, HOTEL.query)}</div>
+            <div class="dock-subline">${HOTEL.desc}</div>
           </div>
         `;
       } else if (mode === "leg") {
         const { day, leg, segLabel } = payload;
         focusDock.innerHTML = `
-          <div class="dock-head">
-            <div class="dock-title-wrap">
-              <div><span class="dock-badge" style="color:${day.color};">${day.short}｜實軌路段</span>${buildInlineLegNavHtml(leg)}</div>
-              <div class="dock-desc">${segLabel}</div>
-            </div>
+          <div class="dock-top">
+            <span class="dock-role-hint" style="color:${day.color};">${day.short}｜實軌路段資訊</span>
             <button class="dock-close" id="btnCloseDock" type="button" aria-label="關閉看板">✕</button>
+          </div>
+          <div class="dock-step">
+            <div class="dock-line">${pLink(leg.fromName, leg.fromQuery)} → ${pLink(leg.toName, leg.toQuery)}</div>
+            <div class="dock-subline">${rLink(segLabel + "（點此開啟導航路線）", leg.fromLat, leg.fromLng, leg.toLat, leg.toLng, leg.travelMode)}</div>
           </div>
         `;
       } else if (mode === "stop") {
@@ -1067,34 +1048,41 @@
         const incoming = legs.find((l) => l.toIdx === idx);
         const outgoing = legs.find((l) => l.fromIdx === idx);
 
-        let legsHtml = "";
+        let html = `
+          <div class="dock-top">
+            <span class="dock-role-hint" style="color:${day.color};">${day.short}｜站點詳細與來去程導航</span>
+            <button class="dock-close" id="btnCloseDock" type="button" aria-label="關閉看板">✕</button>
+          </div>
+        `;
+
         if (incoming) {
-          legsHtml += `
-            <div class="dock-leg">
-              <div><span class="dock-leg-tag in">● 怎麼來</span>${buildInlineLegNavHtml(incoming)}</div>
-              <div class="dock-leg-mode">${incoming.summary}</div>
-            </div>
-          `;
-        }
-        if (outgoing) {
-          legsHtml += `
-            <div class="dock-leg">
-              <div><span class="dock-leg-tag out">● 怎麼去</span>${buildInlineLegNavHtml(outgoing)}</div>
-              <div class="dock-leg-mode">${outgoing.summary}</div>
+          const fromTime = incoming.fromIdx >= 0 ? day.stops[incoming.fromIdx].time : "飯店出發";
+          html += `
+            <div class="dock-step">
+              <div class="dock-line"><span class="dock-time in">● 來 ${fromTime}</span>${pLink(incoming.fromName, incoming.fromQuery)}</div>
+              <div class="dock-subline">${rLink(incoming.summary, incoming.fromLat, incoming.fromLng, incoming.toLat, incoming.toLng, incoming.travelMode)}</div>
             </div>
           `;
         }
 
-        focusDock.innerHTML = `
-          <div class="dock-head">
-            <div class="dock-title-wrap">
-              <div><span class="dock-badge" style="color:${day.color};">${day.short}｜${stop.time}</span>${idx + 1}. ${placeLink(stop.name, stop.query)}</div>
-              <div class="dock-desc">${stop.desc}</div>
-            </div>
-            <button class="dock-close" id="btnCloseDock" type="button" aria-label="關閉看板">✕</button>
+        html += `
+          <div class="dock-step current">
+            <div class="dock-line"><span class="dock-time cur">${stop.time} ${idx + 1}.</span>${stop.dockTitleHtml}</div>
+            <div class="dock-subline">${stop.dockDescHtml}</div>
           </div>
-          ${legsHtml}
         `;
+
+        if (outgoing) {
+          const toTime = (outgoing.toIdx >= 0 && outgoing.toIdx < day.stops.length) ? day.stops[outgoing.toIdx].time : "返房";
+          html += `
+            <div class="dock-step">
+              <div class="dock-line"><span class="dock-time out">● 去 ${toTime}</span>${pLink(outgoing.toName, outgoing.toQuery)}</div>
+              <div class="dock-subline">${rLink(outgoing.summary, outgoing.fromLat, outgoing.fromLng, outgoing.toLat, outgoing.toLng, outgoing.travelMode)}</div>
+            </div>
+          `;
+        }
+
+        focusDock.innerHTML = html;
       }
 
       focusDock.classList.add("visible");
@@ -1134,7 +1122,7 @@
     const highlightLayer = L.layerGroup().addTo(map);
     const dayLayers = {};
     const activeDays = new Set(["D1"]);
-    let focusedStop = null; // { dayId, idx } | null
+    let focusedStop = null;
 
     ITINERARY.forEach((day) => {
       const group = L.layerGroup();
@@ -1156,7 +1144,7 @@
           poly.on("click", (ev) => {
             L.DomEvent.stopPropagation(ev);
             renderFocusDock("leg", { day, leg, segLabel: seg.label });
-            map.invalidateSize({ animate: false });
+            setTimeout(() => map.invalidateSize({ animate: false }), 20);
           });
           poly.addTo(group);
           lines.push({ poly, isWalk, isMarathon, seg });
@@ -1208,26 +1196,16 @@
       card.dataset.day = day.id;
       card.style.setProperty("--c", day.color);
 
-      const legs = REAL_ROUTES[day.id] || [];
-      const listItems = day.stops.map((s, i) => {
-        const incoming = legs.find((l) => l.toIdx === i);
-        const navHtml = incoming
-          ? `<div>${buildInlineLegNavHtml(incoming)}</div><div class="transit-detail">${s.transit}</div>`
-          : `<div class="transit-detail">${s.transit}</div>`;
-
-        return `
-          <li class="item-row" data-day="${day.id}" data-idx="${i}">
-            <span class="item-time">${s.time}</span>
-            <div class="item-body">
-              <div>
-                <span class="item-name">${i + 1}. ${s.titleHtml}</span>
-                <span class="${s.warn ? "warn-tag" : "item-desc"}">（${s.descHtml}）</span>
-              </div>
-              <div class="transit-chip">${navHtml}</div>
-            </div>
-          </li>
-        `;
-      }).join("");
+      // 下方行程卡片維持極簡「幾點＋在哪裡＋做什麼」呈現
+      const listItems = day.stops.map((s, i) => `
+        <li class="item-row" data-day="${day.id}" data-idx="${i}">
+          <span class="item-time">${s.time}</span>
+          <div>
+            <span class="item-name">${i + 1}. ${s.name}</span>
+            <span class="${s.warn ? "warn-tag" : "item-desc"}">（${s.desc}）</span>
+          </div>
+        </li>
+      `).join("");
 
       card.innerHTML = `
         <div class="day-header">
@@ -1237,12 +1215,7 @@
         <ul class="item-list">${listItems}</ul>
       `;
 
-      // 內文藍底線連結與中間箭頭只開 Google Maps，其餘區域點擊才聚焦地圖路線
       card.addEventListener("click", (e) => {
-        if (e.target.closest("a.gmap-place, a.route-arrow")) {
-          e.stopPropagation();
-          return;
-        }
         const row = e.target.closest(".item-row");
         if (row) {
           e.stopPropagation();
@@ -1267,7 +1240,6 @@
       renderFocusDock("stop", { day: layerInfo.day, stop: stopObj, idx });
       renderState(false);
 
-      // 等看板佔位穩定後，再讓無遮擋上方地圖完整納入來程與去程線段
       requestAnimationFrame(() => {
         map.invalidateSize({ animate: false });
         if (opts.fitView) {
@@ -1378,7 +1350,7 @@
                 hiLine.on("click", (ev) => {
                   L.DomEvent.stopPropagation(ev);
                   renderFocusDock("leg", { day, leg, segLabel: seg.label });
-                  map.invalidateSize({ animate: false });
+                  setTimeout(() => map.invalidateSize({ animate: false }), 20);
                 });
                 hiLine.addTo(highlightLayer);
               }
@@ -1450,7 +1422,6 @@
       }
     });
 
-    // 全螢幕 / 還原切換按鈕
     const appRoot = document.getElementById("appRoot");
     const btnFullscreen = document.getElementById("btnFullscreen");
     btnFullscreen.addEventListener("click", (e) => {
@@ -1461,7 +1432,6 @@
       setTimeout(() => map.invalidateSize(), 60);
     });
 
-    // GPS 裝置定位功能
     const btnLocate = document.getElementById("btnLocate");
     let gpsMarker = null;
     let gpsCircle = null;
@@ -1527,7 +1497,6 @@
       );
     });
 
-    // 手機版初始 50% 高度與手指拖曳分隔界線
     const mainGrid = document.getElementById("mainGrid");
     const mapShell = document.getElementById("mapShell");
     const splitter = document.getElementById("splitter");
@@ -1541,7 +1510,7 @@
       }
       const gridH = mainGrid.clientHeight - splitter.offsetHeight - 6;
       if (gridH > 260) {
-        const targetH = Math.max(160, Math.min(gridH - 130, Math.round(gridH * customMapRatio)));
+        const targetH = Math.max(150, Math.min(gridH - 120, Math.round(gridH * customMapRatio)));
         mapShell.style.setProperty("--map-h", `${targetH}px`);
       }
       map.invalidateSize({ animate: false });
@@ -1564,7 +1533,7 @@
     splitter.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       const gridH = mainGrid.clientHeight - splitter.offsetHeight - 6;
-      const nextH = Math.max(160, Math.min(gridH - 130, Math.round(startMapH + (e.clientY - startY))));
+      const nextH = Math.max(150, Math.min(gridH - 120, Math.round(startMapH + (e.clientY - startY))));
       customMapRatio = nextH / Math.max(1, gridH);
       mapShell.style.setProperty("--map-h", `${nextH}px`);
       if (!rafResize) {
