@@ -8,7 +8,6 @@ import urllib.request
 CACHE_DIR = "/Users/sherlock/2027TOKYO/tools/tracks_cache"
 WALK_CACHE_FILE = "/Users/sherlock/2027TOKYO/tools/walk_cache.json"
 OUT_JSON = "/Users/sherlock/2027TOKYO/tools/routes_bundle.json"
-
 STATIONS_FILE = "/Users/sherlock/2027TOKYO/tools/osm_stations.json"
 
 
@@ -23,8 +22,7 @@ def haversine_m(lat1, lon1, lat2, lon2):
 
 def load_station_coords():
     raw = json.load(open(STATIONS_FILE))["elements"]
-    # Explicit verified coordinates from osm_stations.json by operator
-    # Fallback finder if needed
+
     def find(name, op_sub=""):
         cands = []
         for e in raw:
@@ -45,8 +43,6 @@ def load_station_coords():
     return {
         "haneda_t3_mono": find("羽田空港第3ターミナル", "モノレール"),
         "haneda_t3_keikyu": find("羽田空港第3ターミナル", "京浜急行"),
-        "tenkubashi_keikyu": find("天空橋", "京浜急行"),
-        "tenkubashi_mono": find("天空橋", "モノレール"),
         "tennozu_mono": find("天王洲アイル", "モノレール"),
         "tennozu_rinkai": find("天王洲アイル", "臨海"),
         "tokyo_teleport": find("東京テレポート", "臨海"),
@@ -59,10 +55,9 @@ def load_station_coords():
         "suidobashi_jr": find("水道橋", "東日本旅客鉄道"),
         "akihabara_jr": find("秋葉原", "東日本旅客鉄道"),
         "ueno_jr": find("上野", "東日本旅客鉄道"),
-        "ueno_ginza": (35.71189, 139.77535),  # 東京メトロ 銀座線 上野
+        "ueno_ginza": (35.71189, 139.77535),
         "okachimachi_jr": find("御徒町", "東日本旅客鉄道"),
-        "asakusa_toei": (35.70894, 139.79647),  # 都營淺草線 淺草駅
-        "asakusa_ginza": find("浅草", "東京地下鉄"),
+        "asakusa_toei": (35.70894, 139.79647),
         "oshiage_metro": find("押上", "東京地下鉄"),
         "omotesando_metro": find("表参道", "東京地下鉄"),
         "nogizaka_metro": find("乃木坂", "東京地下鉄"),
@@ -120,9 +115,7 @@ def build_rail_graph(rel_filenames):
             way_endpoints.append(key(geom[0]["lat"], geom[0]["lon"]))
             way_endpoints.append(key(geom[-1]["lat"], geom[-1]["lon"]))
 
-    # Bridge tiny track gaps (e.g. switch gaps / clipped edges <= 140m) between endpoints
     unique_keys = list(pts.keys())
-    # Grid index ~0.002 deg (~200m) for fast bridging across all nodes near gaps
     grid = {}
     for k in unique_keys:
         gk = (int(k[0] * 500), int(k[1] * 500))
@@ -137,7 +130,6 @@ def build_rail_graph(rel_filenames):
                         continue
                     d = haversine_m(pts[k][0], pts[k][1], pts[nb][0], pts[nb][1])
                     if d <= 160.0:
-                        # slightly penalize bridging vs real rail so Dijkstra prefers connected rail
                         pen = d * 2.5
                         adj.setdefault(k, []).append((nb, pen))
                         adj.setdefault(nb, []).append((k, pen))
@@ -258,7 +250,6 @@ def main():
         "oedo": build_rail_graph(["oedo_8019883.json"]),
         "inokashira": build_rail_graph(["inokashira_11602038.json"]),
         "odakyu": build_rail_graph(["odakyu_9483158.json"]),
-        "marunouchi": build_rail_graph(["marunouchi_8015932.json"]),
     }
 
     def rail(gname, s_from, s_to, label, mode="rail"):
@@ -273,210 +264,281 @@ def main():
         r = route_street(waypoints, "foot", wc)
         return {"kind": "walk", "label": f"{label}（{r['dist_m']}m）", "pts": r["pts"]}
 
-    # Venues (exact points matching ITINERARY stops + Hotel)
-    P = {
-        "hotel": (35.6974, 139.7860),
-        "d1_haneda": (35.5446, 139.7676),
-        "d1_odaiba": (35.6298, 139.7755),
-        "d1_step": (35.7042, 139.7568),
-        "d1_ueno_coco": (35.7138, 139.7773),
-        "d1_okachimachi": (35.7074, 139.7747),
-        "d1_famima": (35.6971, 139.7868),
-        "d2_sensoji": (35.7148, 139.7967),
-        "d2_kameju": (35.7111, 139.7960),
-        "d2_chibo": (35.7101, 139.8107),
-        "d2_nact": (35.6653, 139.7263),
-        "d2_en": (35.6612, 139.7306),
-        "d2_mori": (35.6605, 139.7292),
-        "d2_maruetsu": (35.6980, 139.7881),
-        "d3_kokyo": (35.6852, 139.7528),
-        "d3_stadium": (35.6779, 139.7145),
-        "d3_miraflores": (35.6562, 139.7016),
-        "d3_harajuku": (35.6620, 139.6987),
-        "d3_hanegi": (35.6578, 139.6552),
-        "d3_hilton": (35.6924, 139.6911),
-        "d3_tocho": (35.6896, 139.6917),
-        "d3_sangoku": (35.6901, 139.6976),
-        "d3_alpen": (35.6908, 139.7024),
-        "d4_tocho": (35.6896, 139.6917),
-        "d4_finish": (35.6812, 139.7671),
-        "d4_ys": (35.6664, 139.7575),
-        "d4_takanawa": (35.6364, 139.7401),
-        "d4_akiba": (35.6984, 139.7731),
-        "d4_toriko": (35.7124, 139.7745),
-        "d4_rockza": (35.7135, 139.7932),
-        "d5_haneda": (35.5446, 139.7676),
-        "d5_hanayama": (35.5432, 139.7644),
-        "d5_tiat": (35.5453, 139.7685),
+    HOTEL = {"name": "淺草橋 Belmont Hotel", "lat": 35.6974, "lng": 139.7860, "query": "Belmont Hotel Tokyo Asakusabashi"}
+
+    # Canonical stop metadata matching index.html ITINERARY
+    STOPS = {
+        "D1": [
+            ("羽田機場 T3", 35.5446, 139.7676, "Haneda Airport Terminal 3"),
+            ("台場 EXPO・DiverCity", 35.6298, 139.7755, "Tokyo Big Sight DiverCity Tokyo Plaza"),
+            ("淺草橋飯店入住", 35.6974, 139.7860, "Belmont Hotel Tokyo Asakusabashi"),
+            ("本鄉 STEP SPORTS", 35.7042, 139.7568, "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
+            ("上野 LA COCORICO", 35.7138, 139.7773, "LA COCORICO Ueno"),
+            ("御徒町泳具藥妝商圈", 35.7074, 139.7747, "スポーツジュエン アメ横館 上野"),
+            ("柳橋全家 → 20:50 返房", 35.6971, 139.7868, "ファミリーマート 台東柳橋一丁目店"),
+        ],
+        "D2": [
+            ("淺草寺・雷門・隅田公園", 35.7148, 139.7967, "Senso-ji Temple Asakusa"),
+            ("龜十銅鑼燒", 35.7111, 139.7960, "Kameju Asakusa"),
+            ("千房大阪燒 7F", 35.7101, 139.8107, "Chibo Tokyo Solamachi"),
+            ("晴空塔展望台＆Solamachi", 35.7101, 139.8107, "Tokyo Skytree"),
+            ("國立新美術館", 35.6653, 139.7263, "The National Art Center Tokyo"),
+            ("だし茶漬け えん", 35.6612, 139.7306, "Dashi Chazuke En Roppongi Hills"),
+            ("六本木之丘＆森美術館 53F", 35.6605, 139.7292, "Mori Art Museum Roppongi Hills"),
+            ("柳橋超市 → 20:35 返房", 35.6980, 139.7881, "マルエツ プチ 柳橋二丁目店"),
+        ],
+        "D3": [
+            ("皇居 5K 試跑／太太睡飽", 35.6852, 139.7528, "Imperial Palace Running Station Tokyo"),
+            ("外苑＆國立競技場導覽", 35.6779, 139.7145, "Japan National Stadium Tokyo"),
+            ("澀谷 Miraflores", 35.6562, 139.7016, "Miraflores Shibuya Sakuragaoka"),
+            ("澀谷 RADIO EVA・原宿運動三店", 35.6620, 139.6987, "RADIO EVA STORE Shibuya PARCO"),
+            ("羽根木公園賞梅", 35.6578, 139.6552, "Hanegi Park Setagaya"),
+            ("東京新宿希爾頓活動", 35.6924, 139.6911, "Hilton Tokyo Nishi-Shinjuku"),
+            ("東京都廳 45F（錯峰黃昏景）", 35.6896, 139.6917, "Tokyo Metropolitan Government Building Observatories"),
+            ("三國一烏龍麵（西口店）", 35.6901, 139.6976, "三国一 西口店 新宿"),
+            ("新宿 Alpen・adidas → 19:45 返房", 35.6908, 139.7024, "Alpen TOKYO Shinjuku"),
+        ],
+        "D4": [
+            ("都廳起跑正賽／太太東京站大丸", 35.6896, 139.6917, "Tokyo Metropolitan Government Building"),
+            ("丸之內會合喝一保堂 → 午休", 35.6812, 139.7671, "Tokyo Station Gyoko-dori"),
+            ("新橋 Y's Road 三鐵館", 35.6664, 139.7575, "Y's Road Shimbashi Triathlon"),
+            ("NEWoMan 高輪 LUFTBAUM", 35.6364, 139.7401, "NEWoMan高輪 LUFTBAUM"),
+            ("秋葉原 BicCamera・唐吉・Animate", 35.6984, 139.7731, "BicCamera AKIBA Akihabara"),
+            ("上野 鳥光國（慶功宴）", 35.7124, 139.7745, "鳥光國 上野の森さくらテラス店"),
+            ("太太 20:20 返房／跑者淺草 ROCKZA", 35.7135, 139.7932, "Asakusa Rockza Theater"),
+        ],
+        "D5": [
+            ("淺草橋退房直達羽田 T3", 35.6974, 139.7860, "Asakusabashi Station"),
+            ("羽田 T3 3F 退稅機＆寄行李", 35.5446, 139.7676, "Haneda Airport Terminal 3"),
+            ("五代目花山烏龍麵", 35.5432, 139.7644, "五代目 花山うどん 羽田エアポートガーデン店"),
+            ("TIAT 95折免稅 → 14:15 返台", 35.5453, 139.7685, "Haneda Airport Terminal 3"),
+        ],
     }
 
-    # Day 4 Tokyo Marathon Official Course waypoints along closed avenues (foot profile ignores one-way detours)
+    def pt(day, idx):
+        if idx == -1:
+            return (HOTEL["lat"], HOTEL["lng"])
+        s = STOPS[day][idx]
+        return (s[1], s[2])
+
+    def meta(day, idx):
+        if idx == -1:
+            return HOTEL
+        s = STOPS[day][idx]
+        return {"name": s[0], "lat": s[1], "lng": s[2], "query": s[3]}
+
+    def make_leg(day, from_idx, to_idx, travel_mode, summary, segs, override_from=None, override_to=None):
+        fm = override_from if override_from else meta(day, from_idx)
+        tm = override_to if override_to else meta(day, to_idx)
+        return {
+            "id": f"{day}_{from_idx}_{to_idx}",
+            "fromIdx": from_idx,
+            "toIdx": to_idx,
+            "fromName": fm["name"],
+            "fromLat": fm["lat"],
+            "fromLng": fm["lng"],
+            "fromQuery": fm["query"],
+            "toName": tm["name"],
+            "toLat": tm["lat"],
+            "toLng": tm["lng"],
+            "toQuery": tm["query"],
+            "travelMode": travel_mode,
+            "summary": summary,
+            "segments": segs,
+        }
+
+    # Day 4 Tokyo Marathon Official Course waypoints
     marathon_wps = [
-        (35.6896, 139.6917),  # 東京都廳起點
-        (35.6939, 139.7011),  # 新宿大ガード東
-        (35.6912, 139.7360),  # 市ヶ谷外堀
-        (35.7021, 139.7451),  # 飯田橋
-        (35.6959, 139.7576),  # 神保町
-        (35.6968, 139.7707),  # 須田町
-        (35.7077, 139.7728),  # 上野広小路折返
-        (35.6968, 139.7707),  # 須田町回神田
-        (35.6820, 139.7736),  # 日本橋
-        (35.7033, 139.7911),  # 蔵前
-        (35.7108, 139.7964),  # 浅草雷門折返
-        (35.7033, 139.7911),  # 回蔵前
-        (35.6961, 139.7972),  # 両国
-        (35.6821, 139.8005),  # 清澄白河
-        (35.6719, 139.7985),  # 門前仲町(富岡八幡宮折返)
-        (35.6821, 139.8005),  # 回清澄白河
-        (35.6961, 139.7972),  # 回両国
-        (35.6820, 139.7736),  # 回日本橋
-        (35.6712, 139.7651),  # 銀座四丁目
-        (35.6749, 139.7595),  # 日比谷
-        (35.6476, 139.7478),  # 田町(芝五丁目折返)
-        (35.6749, 139.7595),  # 回日比谷
-        (35.6812, 139.7671),  # 東京車站行幸通終點
+        (35.6896, 139.6917), (35.6939, 139.7011), (35.6912, 139.7360),
+        (35.7021, 139.7451), (35.6959, 139.7576), (35.6968, 139.7707),
+        (35.7077, 139.7728), (35.6968, 139.7707), (35.6820, 139.7736),
+        (35.7033, 139.7911), (35.7108, 139.7964), (35.7033, 139.7911),
+        (35.6961, 139.7972), (35.6821, 139.8005), (35.6719, 139.7985),
+        (35.6821, 139.8005), (35.6961, 139.7972), (35.6820, 139.7736),
+        (35.6712, 139.7651), (35.6749, 139.7595), (35.6476, 139.7478),
+        (35.6749, 139.7595), (35.6812, 139.7671),
     ]
     marathon_res = route_street(marathon_wps, "foot", wc)
 
     bundle = {
         "D1": [
-            # 羽田T3 -> 台場EXPO: 東京單軌 -> 天王洲アイル -> 臨海線
-            rail("monorail", "haneda_t3_mono", "tennozu_mono", "東京單軌電車（羽田T3 → 天王洲アイル・約17分）"),
-            walk(st["tennozu_mono"], st["tennozu_rinkai"], "天王洲アイル站轉乘步行"),
-            rail("rinkai", "tennozu_rinkai", "tokyo_teleport", "臨海線（天王洲アイル → 東京テレポート・約4分）"),
-            walk(st["tokyo_teleport"], P["d1_odaiba"], "站出步進台場 DiverCity / EXPO"),
-            # 台場 -> 淺草橋飯店: お台場海浜公園 -> 百合海鷗號(過彩虹大橋) -> 新橋轉淺草線 -> 淺草橋
-            walk(P["d1_odaiba"], st["odaiba_kaihin"], "步至お台場海浜公園站"),
-            rail("yurikamome", "odaiba_kaihin", "shimbashi_yuri", "百合海鷗號（跨彩虹大橋 → 新橋・約13分）"),
-            rail("keikyu_asakusa", "shimbashi_toei", "asakusabashi_toei", "都營淺草線（新橋 → 淺草橋・約13分）"),
-            walk(st["asakusabashi_toei"], P["hotel"], "淺草橋站步進飯店"),
-            # 淺草橋飯店 -> 本鄉 STEP SPORTS: JR 總武線各停直達水道橋
-            walk(P["hotel"], st["asakusabashi_jr"], "步至 JR 淺草橋站"),
-            rail("sobu", "asakusabashi_jr", "suidobashi_jr", "JR 中央・總武線（淺草橋 → 水道橋・約7分直達）"),
-            walk(st["suidobashi_jr"], P["d1_step"], "水道橋東口步至 STEP SPORTS 本鄉"),
-            # 本鄉 -> 上野 LA COCORICO: 水道橋 JR -> 秋葉原轉山手/京濱東北 -> 上野
-            walk(P["d1_step"], st["suidobashi_jr"], "返水道橋站"),
-            rail("sobu", "suidobashi_jr", "akihabara_jr", "JR 總武線（水道橋 → 秋葉原・約4分）"),
-            rail("keihin", "akihabara_jr", "ueno_jr", "JR 山手／京濱東北線（秋葉原 → 上野・約3分）"),
-            walk(st["ueno_jr"], P["d1_ueno_coco"], "不忍口步至 LA COCORICO"),
-            # 上野 -> 御徒町: 徒步
-            walk(P["d1_ueno_coco"], P["d1_okachimachi"], "阿美橫丁徒步往御徒町"),
-            # 御徒町 -> 柳橋全家 / 飯店: JR 御徒町 -> 秋葉原轉總武 -> 淺草橋
-            walk(P["d1_okachimachi"], st["okachimachi_jr"], "步至 JR 御徒町站"),
-            rail("keihin", "okachimachi_jr", "akihabara_jr", "JR 山手／京濱東北線（御徒町 → 秋葉原・約2分）"),
-            rail("sobu", "akihabara_jr", "asakusabashi_jr", "JR 總武線（秋葉原 → 淺草橋・約2分）"),
-            walk(st["asakusabashi_jr"], P["d1_famima"], "步至柳橋全家＆飯店"),
+            make_leg("D1", 0, 1, "transit", "東京單軌→天王洲アイル轉臨海線 (約31–35分)", [
+                rail("monorail", "haneda_t3_mono", "tennozu_mono", "東京單軌電車（羽田T3 → 天王洲アイル・約17分）"),
+                walk(st["tennozu_mono"], st["tennozu_rinkai"], "天王洲アイル轉乘步行"),
+                rail("rinkai", "tennozu_rinkai", "tokyo_teleport", "臨海線（天王洲アイル → 東京テレポート・約4分）"),
+                walk(st["tokyo_teleport"], pt("D1", 1), "步進台場 DiverCity / EXPO"),
+            ]),
+            make_leg("D1", 1, 2, "transit", "百合海鷗號→新橋轉都營淺草線 (約41–46分)", [
+                walk(pt("D1", 1), st["odaiba_kaihin"], "步至お台場海浜公園站"),
+                rail("yurikamome", "odaiba_kaihin", "shimbashi_yuri", "百合海鷗號（跨彩虹大橋 → 新橋・約13分）"),
+                rail("keikyu_asakusa", "shimbashi_toei", "asakusabashi_toei", "都營淺草線（新橋 → 淺草橋・約13分）"),
+                walk(st["asakusabashi_toei"], pt("D1", 2), "淺草橋站步進飯店"),
+            ]),
+            make_leg("D1", 2, 3, "transit", "JR 中央・總武線直達水道橋 (車程7–8分)", [
+                walk(pt("D1", 2), st["asakusabashi_jr"], "步至 JR 淺草橋站"),
+                rail("sobu", "asakusabashi_jr", "suidobashi_jr", "JR 中央・總武線（淺草橋 → 水道橋・約7分直達）"),
+                walk(st["suidobashi_jr"], pt("D1", 3), "水道橋東口步至 STEP SPORTS 本鄉"),
+            ]),
+            make_leg("D1", 3, 4, "transit", "JR 總武線→秋葉原轉山手/京濱東北至上野 (約15分)", [
+                walk(pt("D1", 3), st["suidobashi_jr"], "返 JR 水道橋站"),
+                rail("sobu", "suidobashi_jr", "akihabara_jr", "JR 總武線（水道橋 → 秋葉原・約4分）"),
+                rail("keihin", "akihabara_jr", "ueno_jr", "JR 山手／京濱東北線（秋葉原 → 上野・約3分）"),
+                walk(st["ueno_jr"], pt("D1", 4), "不忍口步至 LA COCORICO 上野"),
+            ]),
+            make_leg("D1", 4, 5, "walking", "阿美橫丁南下徒步往御徒町 (約8分)", [
+                walk(pt("D1", 4), pt("D1", 5), "阿美橫丁徒步往御徒町"),
+            ]),
+            make_leg("D1", 5, 6, "transit", "JR 御徒町→秋葉原轉總武線至淺草橋 (約12分)", [
+                walk(pt("D1", 5), st["okachimachi_jr"], "步至 JR 御徒町站"),
+                rail("keihin", "okachimachi_jr", "akihabara_jr", "JR 山手／京濱東北線（御徒町 → 秋葉原・約2分）"),
+                rail("sobu", "akihabara_jr", "asakusabashi_jr", "JR 總武線（秋葉原 → 淺草橋・約2分）"),
+                walk(st["asakusabashi_jr"], pt("D1", 6), "步至柳橋全家＆飯店"),
+            ]),
         ],
         "D2": [
-            # 飯店 -> 淺草寺: 都營淺草線
-            walk(P["hotel"], st["asakusabashi_toei"], "步至淺草橋 A1"),
-            rail("keikyu_asakusa", "asakusabashi_toei", "asakusa_toei", "都營淺草線（淺草橋 → 淺草・約5分）"),
-            walk(st["asakusa_toei"], P["d2_sensoji"], "步入雷門・淺草寺"),
-            # 淺草寺 -> 龜十 -> 晴空塔 (過吾妻橋): 徒步
-            walk(P["d2_sensoji"], P["d2_kameju"], "仲見世通步至雷門龜十"),
-            walk(P["d2_kameju"], P["d2_chibo"], "過吾妻橋直抵晴空塔城"),
-            # 押上 -> 國立新美術館: 半藏門線 -> 表參道同月台對面轉千代田線 -> 乃木坂
-            walk(P["d2_chibo"], st["oshiage_metro"], "步入押上站"),
-            rail("hanzomon", "oshiage_metro", "omotesando_metro", "半藏門線（押上 → 表參道・約33分）"),
-            rail("chiyoda", "omotesando_metro", "nogizaka_metro", "千代田線（表參道對面轉乘 → 乃木坂・約2分）"),
-            walk(st["nogizaka_metro"], P["d2_nact"], "6出口直結國立新美術館"),
-            # 國立新美術館 -> だし茶漬け えん -> 六本木之丘森美術館: 徒步
-            walk(P["d2_nact"], P["d2_en"], "六本木徒步至 North Tower"),
-            walk(P["d2_en"], P["d2_mori"], "連通道步至森美術館"),
-            # 六本木之丘 -> 柳橋超市/飯店: 大江戶線 -> 大門轉淺草線 -> 淺草橋
-            walk(P["d2_mori"], st["roppongi_oedo"], "步至大江戶線六本木站"),
-            rail("oedo", "roppongi_oedo", "daimon_oedo", "都營大江戶線（六本木 → 大門・約6分）"),
-            rail("keikyu_asakusa", "daimon_asakusa", "asakusabashi_toei", "都營淺草線（大門 → 淺草橋・約14分）"),
-            walk(st["asakusabashi_toei"], P["d2_maruetsu"], "步至柳橋超市＆飯店"),
+            make_leg("D2", -1, 0, "transit", "都營淺草線直達淺草 (車程5分)", [
+                walk(pt("D2", -1), st["asakusabashi_toei"], "步至淺草橋 A1"),
+                rail("keikyu_asakusa", "asakusabashi_toei", "asakusa_toei", "都營淺草線（淺草橋 → 淺草・約5分）"),
+                walk(st["asakusa_toei"], pt("D2", 0), "步入雷門・淺草寺"),
+            ]),
+            make_leg("D2", 0, 1, "walking", "仲見世通徒步至雷門龜十 (約4分)", [
+                walk(pt("D2", 0), pt("D2", 1), "仲見世通步至雷門龜十"),
+            ]),
+            make_leg("D2", 1, 2, "walking", "徒步過吾妻橋直抵晴空塔城 (約18分)", [
+                walk(pt("D2", 1), pt("D2", 2), "過吾妻橋直抵晴空塔城"),
+            ]),
+            make_leg("D2", 2, 3, "walking", "晴空塔 Solamachi 同棟館內移動 (約3分)", [
+                {"kind": "walk", "label": "晴空塔城 7F → 4F 展望台入口（同棟直達）", "pts": [[35.7101, 139.8107], [35.7101, 139.8098], [35.7101, 139.8107]]},
+            ]),
+            make_leg("D2", 3, 4, "transit", "押上半藏門線→表參道轉千代田線→乃木坂 (約40–44分)", [
+                walk(pt("D2", 3), st["oshiage_metro"], "步入押上站"),
+                rail("hanzomon", "oshiage_metro", "omotesando_metro", "半藏門線（押上 → 表參道・約33分）"),
+                rail("chiyoda", "omotesando_metro", "nogizaka_metro", "千代田線（表參道對面轉乘 → 乃木坂・約2分）"),
+                walk(st["nogizaka_metro"], pt("D2", 4), "6出口直結國立新美術館"),
+            ]),
+            make_leg("D2", 4, 5, "walking", "六本木街區徒步至 North Tower (約8分)", [
+                walk(pt("D2", 4), pt("D2", 5), "六本木徒步至 North Tower"),
+            ]),
+            make_leg("D2", 5, 6, "walking", "六本木之丘連通道徒步至森美術館 (約3分)", [
+                walk(pt("D2", 5), pt("D2", 6), "連通道步至森美術館"),
+            ]),
+            make_leg("D2", 6, 7, "transit", "都營大江戶線→大門轉淺草線至淺草橋 (約23–25分)", [
+                walk(pt("D2", 6), st["roppongi_oedo"], "步至大江戶線六本木站"),
+                rail("oedo", "roppongi_oedo", "daimon_oedo", "都營大江戶線（六本木 → 大門・約6分）"),
+                rail("keikyu_asakusa", "daimon_asakusa", "asakusabashi_toei", "都營淺草線（大門 → 淺草橋・約14分）"),
+                walk(st["asakusabashi_toei"], pt("D2", 7), "步至柳橋超市＆飯店"),
+            ]),
         ],
         "D3": [
-            # 淺草橋 -> 皇居(半藏門): 淺草線 -> 日本橋/三越前轉半藏門線 -> 半藏門
-            walk(P["hotel"], st["asakusabashi_toei"], "步至淺草橋站"),
-            rail("keikyu_asakusa", "asakusabashi_toei", "nihombashi_toei", "都營淺草線（淺草橋 → 日本橋・約5分）"),
-            walk(st["nihombashi_toei"], st["mitsukoshimae_metro"], "站內通道至三越前"),
-            rail("hanzomon", "mitsukoshimae_metro", "hanzomon_metro", "半藏門線（三越前 → 半藏門・約8分）"),
-            walk(st["hanzomon_metro"], P["d3_kokyo"], "步抵皇居外苑/跑者驛站"),
-            # 皇居 -> 國立競技場: 半藏門線 -> 青山一丁目轉大江戶線
-            walk(P["d3_kokyo"], st["hanzomon_metro"], "步返半藏門站"),
-            rail("hanzomon", "hanzomon_metro", "aoyama_oedo", "半藏門線（半藏門 → 青山一丁目・約4分）"),
-            rail("oedo", "aoyama_oedo", "kokuritsu_oedo", "都營大江戶線（青山一丁目 → 國立競技場・約2分）"),
-            walk(st["kokuritsu_oedo"], P["d3_stadium"], "步至國立競技場 Gate E"),
-            # 國立競技場 -> 澀谷 Miraflores: 大江戶線 -> 青山一丁目轉半藏門線 -> 澀谷
-            walk(P["d3_stadium"], st["kokuritsu_oedo"], "進國立競技場站"),
-            rail("oedo", "kokuritsu_oedo", "aoyama_oedo", "都營大江戶線（國立競技場 → 青山一丁目・約2分）"),
-            rail("hanzomon", "aoyama_oedo", "shibuya_metro", "半藏門線（青山一丁目 → 澀谷・約4分）"),
-            walk(st["shibuya_metro"], P["d3_miraflores"], "步至櫻之丘 Miraflores"),
-            # Miraflores -> 澀谷 PARCO / 宮下 / 原宿運動三店: 徒步
-            walk_chain([P["d3_miraflores"], P["d3_harajuku"], (35.6649, 139.7024), (35.6665, 139.7052)], "澀谷PARCO→宮下→原宿Oakley/PUMA徒步"),
-            # 原宿/澀谷 -> 羽根木公園: 步返澀谷站搭京王井之頭線 -> 東松原
-            walk((35.6665, 139.7052), st["shibuya_keio"], "返澀谷京王線入口"),
-            rail("inokashira", "shibuya_keio", "higashi_matsubara", "京王井之頭線（澀谷 → 東松原・約9分）"),
-            walk(st["higashi_matsubara"], P["d3_hanegi"], "東松原步入羽根木公園"),
-            # 羽根木公園 -> 西新宿希爾頓: 小田急 梅ヶ丘 -> 新宿 + 地下連通道
-            walk(P["d3_hanegi"], st["umegaoka"], "步往南至梅ヶ丘站"),
-            rail("odakyu", "umegaoka", "shinjuku_odakyu", "小田急線（梅ヶ丘 → 新宿・約12–15分）"),
-            walk(st["shinjuku_odakyu"], P["d3_hilton"], "新宿西口地下道步抵希爾頓"),
-            # 希爾頓 -> 都廳 -> 三國一 -> 新宿 Alpen
-            walk(P["d3_hilton"], P["d3_tocho"], "步至東京都廳展望室"),
-            walk(P["d3_tocho"], P["d3_sangoku"], "中央通步至西口三國一"),
-            walk(P["d3_sangoku"], P["d3_alpen"], "穿越西口往東口 Alpen TOKYO"),
-            # 新宿 Alpen -> 淺草橋飯店: JR 總武線直達
-            walk(P["d3_alpen"], st["shinjuku_jr"], "步入 JR 新宿站"),
-            rail("sobu", "shinjuku_jr", "asakusabashi_jr", "JR 中央・總武線（新宿 → 淺草橋・約22分直達）"),
-            walk(st["asakusabashi_jr"], P["hotel"], "返抵淺草橋飯店"),
+            make_leg("D3", -1, 0, "transit", "淺草線→日本橋/三越前轉半藏門線 (約20分)", [
+                walk(pt("D3", -1), st["asakusabashi_toei"], "步至淺草橋站"),
+                rail("keikyu_asakusa", "asakusabashi_toei", "nihombashi_toei", "都營淺草線（淺草橋 → 日本橋・約5分）"),
+                walk(st["nihombashi_toei"], st["mitsukoshimae_metro"], "站內通道至三越前"),
+                rail("hanzomon", "mitsukoshimae_metro", "hanzomon_metro", "半藏門線（三越前 → 半藏門・約8分）"),
+                walk(st["hanzomon_metro"], pt("D3", 0), "步抵皇居外苑/跑者驛站"),
+            ]),
+            make_leg("D3", 0, 1, "transit", "半藏門線→青山一丁目轉大江戶線 (約15分)", [
+                walk(pt("D3", 0), st["hanzomon_metro"], "步返半藏門站"),
+                rail("hanzomon", "hanzomon_metro", "aoyama_oedo", "半藏門線（半藏門 → 青山一丁目・約4分）"),
+                rail("oedo", "aoyama_oedo", "kokuritsu_oedo", "都營大江戶線（青山一丁目 → 國立競技場・約2分）"),
+                walk(st["kokuritsu_oedo"], pt("D3", 1), "步至國立競技場 Gate E"),
+            ]),
+            make_leg("D3", 1, 2, "transit", "大江戶線→青山一丁目轉半藏門線至澀谷 (約13–15分)", [
+                walk(pt("D3", 1), st["kokuritsu_oedo"], "進國立競技場站"),
+                rail("oedo", "kokuritsu_oedo", "aoyama_oedo", "都營大江戶線（國立競技場 → 青山一丁目・約2分）"),
+                rail("hanzomon", "aoyama_oedo", "shibuya_metro", "半藏門線（青山一丁目 → 澀谷・約4分）"),
+                walk(st["shibuya_metro"], pt("D3", 2), "步至櫻之丘 Miraflores"),
+            ]),
+            make_leg("D3", 2, 3, "walking", "澀谷PARCO→宮下→Cat Street 串聯徒步 (約18分)", [
+                walk_chain([pt("D3", 2), pt("D3", 3), (35.6649, 139.7024), (35.6665, 139.7052)], "澀谷PARCO→宮下→原宿Oakley/PUMA徒步"),
+            ]),
+            make_leg("D3", 3, 4, "transit", "返澀谷搭京王井之頭線至東松原 (約18分)", [
+                walk((35.6665, 139.7052), st["shibuya_keio"], "返澀谷京王線入口"),
+                rail("inokashira", "shibuya_keio", "higashi_matsubara", "京王井之頭線（澀谷 → 東松原・約9分）"),
+                walk(st["higashi_matsubara"], pt("D3", 4), "東松原步入羽根木公園"),
+            ]),
+            make_leg("D3", 4, 5, "transit", "梅ヶ丘搭小田急線→新宿走西口地下道 (約22–25分)", [
+                walk(pt("D3", 4), st["umegaoka"], "步往南至梅ヶ丘站"),
+                rail("odakyu", "umegaoka", "shinjuku_odakyu", "小田急線（梅ヶ丘 → 新宿・約12–15分）"),
+                walk(st["shinjuku_odakyu"], pt("D3", 5), "新宿西口地下道步抵希爾頓"),
+            ]),
+            make_leg("D3", 5, 6, "walking", "新宿中央公園旁徒步至東京都廳 (約5分)", [
+                walk(pt("D3", 5), pt("D3", 6), "步至東京都廳展望室"),
+            ]),
+            make_leg("D3", 6, 7, "walking", "中央通徒步往新宿西口三國一 (約8分)", [
+                walk(pt("D3", 6), pt("D3", 7), "中央通步至西口三國一"),
+            ]),
+            make_leg("D3", 7, 8, "walking", "穿越新宿西口→東口徒步至 Alpen TOKYO (約7分)", [
+                walk(pt("D3", 7), pt("D3", 8), "穿越西口往東口 Alpen TOKYO"),
+            ]),
+            make_leg("D3", 8, 9, "transit", "新宿搭 JR 中央・總武線直達淺草橋返飯店 (車程22分)", [
+                walk(pt("D3", 8), st["shinjuku_jr"], "步入 JR 新宿站"),
+                rail("sobu", "shinjuku_jr", "asakusabashi_jr", "JR 中央・總武線（新宿 → 淺草橋・約22分直達）"),
+                walk(st["asakusabashi_jr"], pt("D3", -1), "返抵淺草橋飯店"),
+            ], override_to=HOTEL),
         ],
         "D4": [
-            # 淺草橋 -> 都廳起點: JR 總武線直達新宿 + 步進都廳
-            walk(P["hotel"], st["asakusabashi_jr"], "早起步至 JR 淺草橋站"),
-            rail("sobu", "asakusabashi_jr", "shinjuku_jr", "JR 總武線（淺草橋 → 新宿・約22分直達起點區）"),
-            walk(st["shinjuku_jr"], P["d4_tocho"], "西口步入東京都廳起點檢錄區"),
-            # 東京馬拉松官方實際路線 (42.195km)
-            {"kind": "marathon", "label": f"2027 東京馬拉松官方賽道主線（{round(marathon_res['dist_m']/1000, 1)} km｜都廳→上野→淺草→門前仲町→銀座→田町→東京車站）", "pts": marathon_res["pts"]},
-            # 終點東京車站 -> 淺草橋飯店午休 + 淺草橋 -> 新橋 Y's Road
-            walk(P["d4_finish"], st["tokyo_jr"], "丸之內步進東京站"),
-            rail("keihin", "tokyo_jr", "akihabara_jr", "JR 山手／京濱東北線（東京 → 秋葉原・約4分）"),
-            rail("sobu", "akihabara_jr", "asakusabashi_jr", "JR 總武線（秋葉原 → 淺草橋・約2分返飯店冰敷）"),
-            walk(P["hotel"], st["asakusabashi_toei"], "午休後步至淺草橋站"),
-            rail("keikyu_asakusa", "asakusabashi_toei", "shimbashi_toei", "都營淺草線（淺草橋 → 新橋・約11分直達）"),
-            walk(st["shimbashi_toei"], P["d4_ys"], "步至 Y's Road 新橋三鐵館"),
-            # 新橋 -> 高輪 -> 秋葉原 -> 上野 (JR 山手/京濱東北)
-            walk(P["d4_ys"], st["shimbashi_jr"], "步入 JR 新橋站"),
-            rail("keihin", "shimbashi_jr", "takanawa_jr", "JR 山手／京濱東北線（新橋 → 高輪ゲートウェイ・約7分）"),
-            walk(st["takanawa_jr"], P["d4_takanawa"], "步至 NEWoMan 高輪 LUFTBAUM"),
-            walk(P["d4_takanawa"], st["takanawa_jr"], "返高輪ゲートウェイ站"),
-            rail("keihin", "takanawa_jr", "akihabara_jr", "JR 山手／京濱東北線（高輪 → 秋葉原・約15分直達）"),
-            walk(st["akihabara_jr"], P["d4_akiba"], "步入秋葉原電器唐吉動漫區"),
-            walk(P["d4_akiba"], st["akihabara_jr"], "返 JR 秋葉原站"),
-            rail("keihin", "akihabara_jr", "ueno_jr", "JR 山手／京濱東北線（秋葉原 → 上野・約3分）"),
-            walk(st["ueno_jr"], P["d4_toriko"], "步入鳥光國慶功宴"),
-            # 上野 -> 淺草 ROCKZA (跑者銀座線) + ROCKZA -> 淺草橋返房
-            walk(P["d4_toriko"], st["ueno_ginza"], "步入銀座線上野站"),
-            rail("ginza", "ueno_ginza", "tawaramachi_ginza", "東京Metro銀座線（上野 → 田原町・約3分）"),
-            walk(st["tawaramachi_ginza"], P["d4_rockza"], "步進淺草六區 ROCKZA 劇場"),
-            walk(P["d4_rockza"], st["asakusa_toei"], "散場步至都營淺草站"),
-            rail("keikyu_asakusa", "asakusa_toei", "asakusabashi_toei", "都營淺草線（淺草 → 淺草橋返飯店・約5分）"),
+            make_leg("D4", -1, 0, "transit", "JR 總武線直達新宿起點都廳區 (車程22分)", [
+                walk(pt("D4", -1), st["asakusabashi_jr"], "早起步至 JR 淺草橋站"),
+                rail("sobu", "asakusabashi_jr", "shinjuku_jr", "JR 總武線（淺草橋 → 新宿・約22分直達起點區）"),
+                walk(st["shinjuku_jr"], pt("D4", 0), "西口步入東京都廳起點檢錄區"),
+            ]),
+            make_leg("D4", 0, 1, "walking", "2027 東京馬拉松官方賽道實路 (都廳→淺草→門仲→銀座→田町→東京車站)", [
+                {"kind": "marathon", "label": "2027 東京馬拉松賽道主線（都廳→飯田橋→上野→淺草→門仲→銀座→田町→東京車站）", "pts": marathon_res["pts"]},
+            ]),
+            make_leg("D4", 1, 2, "transit", "東京站返飯店冰敷休 1H 再搭都營淺草線直達新橋", [
+                walk(pt("D4", 1), st["tokyo_jr"], "丸之內步進東京站"),
+                rail("keihin", "tokyo_jr", "akihabara_jr", "JR 山手／京濱東北線（東京 → 秋葉原・約4分）"),
+                rail("sobu", "akihabara_jr", "asakusabashi_jr", "JR 總武線（秋葉原 → 淺草橋・約2分返飯店冰敷）"),
+                walk(st["asakusabashi_jr"], pt("D4", -1), "進飯店休息 1 小時"),
+                walk(pt("D4", -1), st["asakusabashi_toei"], "午休後步至淺草橋站"),
+                rail("keikyu_asakusa", "asakusabashi_toei", "shimbashi_toei", "都營淺草線（淺草橋 → 新橋・約11分直達）"),
+                walk(st["shimbashi_toei"], pt("D4", 2), "步至 Y's Road 新橋三鐵館"),
+            ]),
+            make_leg("D4", 2, 3, "transit", "JR 山手／京濱東北線至高輪ゲートウェイ (車程7分)", [
+                walk(pt("D4", 2), st["shimbashi_jr"], "步入 JR 新橋站"),
+                rail("keihin", "shimbashi_jr", "takanawa_jr", "JR 山手／京濱東北線（新橋 → 高輪ゲートウェイ・約7分）"),
+                walk(st["takanawa_jr"], pt("D4", 3), "步至 NEWoMan 高輪 LUFTBAUM"),
+            ]),
+            make_leg("D4", 3, 4, "transit", "JR 山手／京濱東北線直達秋葉原 (車程15分)", [
+                walk(pt("D4", 3), st["takanawa_jr"], "返高輪ゲートウェイ站"),
+                rail("keihin", "takanawa_jr", "akihabara_jr", "JR 山手／京濱東北線（高輪 → 秋葉原・約15分直達）"),
+                walk(st["akihabara_jr"], pt("D4", 4), "步入秋葉原電器唐吉動漫區"),
+            ]),
+            make_leg("D4", 4, 5, "transit", "JR 山手／京濱東北線至上野 (車程3分)", [
+                walk(pt("D4", 4), st["akihabara_jr"], "返 JR 秋葉原站"),
+                rail("keihin", "akihabara_jr", "ueno_jr", "JR 山手／京濱東北線（秋葉原 → 上野・約3分）"),
+                walk(st["ueno_jr"], pt("D4", 5), "步入鳥光國慶功宴"),
+            ]),
+            make_leg("D4", 5, 6, "transit", "銀座線→田原町往淺草 ROCKZA（太太搭 JR 返淺草橋飯店）", [
+                walk(pt("D4", 5), st["ueno_ginza"], "步入銀座線上野站"),
+                rail("ginza", "ueno_ginza", "tawaramachi_ginza", "東京Metro銀座線（上野 → 田原町・約3分）"),
+                walk(st["tawaramachi_ginza"], pt("D4", 6), "步進淺草六區 ROCKZA 劇場"),
+            ]),
+            make_leg("D4", 6, 7, "transit", "ROCKZA 散場搭都營淺草線返淺草橋飯店 (約10分)", [
+                walk(pt("D4", 6), st["asakusa_toei"], "散場步至都營淺草站"),
+                rail("keikyu_asakusa", "asakusa_toei", "asakusabashi_toei", "都營淺草線（淺草 → 淺草橋返飯店・約5分）"),
+                walk(st["asakusabashi_toei"], pt("D4", -1), "步返淺草橋飯店休息"),
+            ], override_to=HOTEL),
         ],
         "D5": [
-            walk(P["hotel"], st["asakusabashi_toei"], "退房步至淺草橋 A1"),
-            rail("keikyu_asakusa", "asakusabashi_toei", "haneda_t3_keikyu", "都營淺草線直通京急機場快特（淺草橋 → 羽田T3・約38分免換車）"),
-            walk(st["haneda_t3_keikyu"], P["d5_haneda"], "入 T3 出發大廳退稅寄行李"),
-            walk(P["d5_haneda"], P["d5_hanayama"], "T3 室內連通道步進羽田機場花園 1F 花山烏龍麵"),
-            walk(P["d5_hanayama"], P["d5_tiat"], "返 T3 託運過安檢領取 TIAT 免稅品"),
+            make_leg("D5", 0, 1, "transit", "淺草橋 A1→都營淺草線直通京急機場快特至羽田 T3 (約38分)", [
+                walk(pt("D5", -1), st["asakusabashi_toei"], "退房步至淺草橋 A1"),
+                rail("keikyu_asakusa", "asakusabashi_toei", "haneda_t3_keikyu", "都營淺草線直通京急機場快特（淺草橋 → 羽田T3・約38分免換車）"),
+                walk(st["haneda_t3_keikyu"], pt("D5", 1), "入 T3 出發大廳退稅寄行李"),
+            ]),
+            make_leg("D5", 1, 2, "walking", "T3 室內連通道徒步至羽田機場花園 1F (約4分)", [
+                walk(pt("D5", 1), pt("D5", 2), "T3 室內連通道步進羽田機場花園 1F 花山烏龍麵"),
+            ]),
+            make_leg("D5", 2, 3, "walking", "返回 T3 託運過安檢領取 TIAT 免稅品 (約5分)", [
+                walk(pt("D5", 2), pt("D5", 3), "返 T3 託運過安檢領取 TIAT 免稅品"),
+            ]),
         ],
     }
 
-    # Verify max segment gap and stats
-    for day, segs in bundle.items():
-        total_pts = 0
-        max_gap = 0
-        for s in segs:
-            pts = s["pts"]
-            total_pts += len(pts)
-            for i in range(len(pts) - 1):
-                g = haversine_m(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1])
-                if g > max_gap:
-                    max_gap = g
-        print(f"{day}: segments={len(segs)}, total_pts={total_pts}, max_vertex_gap={round(max_gap)}m")
+    for d, legs in bundle.items():
+        pts = sum(len(s["pts"]) for leg in legs for s in leg["segments"])
+        print(f"{d}: legs={len(legs)}, total_pts={pts}")
 
     open(OUT_JSON, "w").write(json.dumps(bundle, ensure_ascii=False))
     print("Wrote", OUT_JSON, "size=", os.path.getsize(OUT_JSON))

@@ -24,6 +24,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       --d4: #8A4300;
       --d5: #5B2C6F;
       --warn: #B91C1C;
+      --in-color: #0284C7;
+      --out-color: #EA580C;
+      --link: #0B5394;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -131,20 +134,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .action-btn:hover { background: #eef2f6; }
 
-    /* 桌面預設 3 欄；mobile-cards-scroll 在桌機為 transparent wrapper */
+    /* 桌面 3 欄排版 */
     .main-grid {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 330px 1fr 330px;
+      grid-template-columns: 335px 1fr 335px;
       gap: 10px;
       padding: 10px;
       overflow: hidden;
     }
 
-    .mobile-cards-scroll {
-      display: contents;
-    }
+    .mobile-cards-scroll { display: contents; }
+    .splitter { display: none; }
 
     .side-col {
       display: flex;
@@ -223,12 +225,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       gap: 7px;
       font-size: 13px;
       line-height: 1.42;
-      padding: 4px 6px;
+      padding: 5px 6px;
       border-radius: 7px;
+      border: 1.5px solid transparent;
       background: #fafbfc;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
     .item-row:hover { background: #eff4fa; }
+
+    .item-row.focused {
+      background: #eef6ff;
+      border-color: var(--in-color);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.14);
+    }
 
     .item-time {
       font-weight: 800;
@@ -260,7 +270,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border: 1.5px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      min-height: 220px;
+      min-height: 140px;
     }
 
     #map { width: 100%; height: 100%; }
@@ -269,39 +279,98 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .map-hint {
       position: absolute;
       top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.94);
+      left: 48px;
+      right: 92px;
+      margin: 0 auto;
+      width: fit-content;
+      max-width: calc(100% - 140px);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 4px 10px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--d1);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       z-index: 500;
       pointer-events: none;
-      max-width: calc(100% - 92px);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      text-align: center;
     }
+
+    .map-tools {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .map-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0F2C59;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+      white-space: nowrap;
+      min-height: 30px;
+    }
+
+    .map-tool-btn:hover { background: #f1f5f9; }
+    .map-tool-btn.active {
+      background: #0F2C59;
+      color: #ffffff;
+      border-color: #0F2C59;
+    }
+    .map-tool-btn.gps-on {
+      background: #1D4ED8;
+      color: #ffffff;
+      border-color: #1D4ED8;
+    }
+    .map-tool-btn.clear-focus {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #F59E0B;
+      display: none;
+    }
+    .map-tool-btn.clear-focus.show { display: inline-flex; }
 
     .map-legend {
       position: absolute;
       bottom: 8px;
       left: 8px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
+      border-radius: 7px;
+      padding: 4px 8px;
       font-size: 11px;
       font-weight: 700;
       color: #1f2937;
       z-index: 500;
       pointer-events: none;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      max-width: calc(100% - 16px);
     }
+
+    .lg-in { color: var(--in-color); font-weight: 800; }
+    .lg-out { color: var(--out-color); font-weight: 800; }
 
     .custom-pin {
       display: flex;
@@ -313,6 +382,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: #ffffff;
       border: 2px solid #ffffff;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .custom-pin.pin-selected {
+      transform: scale(1.22);
+      border: 3px solid #FEF08A;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.5), 0 3px 10px rgba(0, 0, 0, 0.45);
     }
 
     .hub-pin {
@@ -328,13 +403,102 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
-    .popup-box { font-family: "PingFang TC", "Noto Sans TC", sans-serif; min-width: 190px; }
-    .popup-day { font-size: 11px; font-weight: 700; margin-bottom: 2px; }
-    .popup-title { font-size: 14px; font-weight: 700; color: #111827; margin-bottom: 4px; }
-    .popup-desc { font-size: 12px; color: #374151; margin-bottom: 6px; line-height: 1.4; }
-    .popup-link { display: inline-block; font-size: 12px; font-weight: 700; color: #0B5394; text-decoration: underline; }
+    .leaflet-popup-content { margin: 9px 11px !important; }
 
-    /* 手機 / 窄螢幕單層鎖定版面：固定控制列 + 固定大小地圖框 + 下方全區可滑動全部文字行程 */
+    .popup-box {
+      font-family: "PingFang TC", "Noto Sans TC", sans-serif;
+      min-width: 210px;
+      max-width: 252px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .popup-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .popup-day { font-size: 11px; font-weight: 800; }
+    .popup-title { font-size: 13.5px; font-weight: 800; color: #111827; margin-bottom: 2px; line-height: 1.25; }
+    .popup-desc { font-size: 11.5px; color: #374151; margin-bottom: 4px; line-height: 1.32; }
+
+    .popup-gmap-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 3px;
+    }
+
+    .gmap-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 2.5px 6px;
+      border-radius: 5px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--link) !important;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
+    .gmap-btn.primary {
+      background: #0B5394;
+      color: #ffffff !important;
+      border-color: #0B5394;
+      text-decoration: none;
+    }
+
+    .popup-leg-block {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .popup-leg-head {
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 1px;
+      line-height: 1.3;
+    }
+
+    .popup-leg-head.in { color: var(--in-color); }
+    .popup-leg-head.out { color: var(--out-color); }
+
+    .popup-leg-sub {
+      font-size: 10.5px;
+      color: #4b5563;
+      margin-bottom: 3px;
+      line-height: 1.25;
+    }
+
+    /* 全螢幕放大模式（桌機＋手機通用） */
+    .app.map-fullscreen .mobile-cards-scroll,
+    .app.map-fullscreen .splitter,
+    .app.map-fullscreen .col-left,
+    .app.map-fullscreen .col-right {
+      display: none !important;
+    }
+
+    .app.map-fullscreen .main-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 6px !important;
+      gap: 0 !important;
+    }
+
+    .app.map-fullscreen .map-shell {
+      flex: 1 1 auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+
+    /* 手機 / 窄螢幕單層鎖定版面：固定控制列 + 初始50%可調高度地圖 + 拖曳界線 + 全部行程滑動區 */
     @media (max-width: 1080px) {
       header {
         padding: calc(6px + env(safe-area-inset-top)) 10px 7px;
@@ -350,9 +514,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
 
       .title-group h1 { font-size: 14.5px; white-space: nowrap; }
-      .title-group p {
-        display: none;
-      }
+      .title-group p { display: none; }
 
       .controls {
         width: 100%;
@@ -367,8 +529,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .main-grid {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        padding: 8px 8px 0;
+        gap: 0;
+        padding: 6px 8px 0;
         flex: 1;
         min-height: 0;
         overflow: hidden;
@@ -377,9 +539,44 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .map-shell {
         flex: none;
         width: 100%;
-        height: clamp(210px, 35dvh, 290px);
-        min-height: 210px;
+        height: var(--map-h, 46dvh);
+        min-height: 140px;
         border-radius: 10px;
+      }
+
+      .splitter {
+        display: flex;
+        flex: none;
+        width: 100%;
+        height: 22px;
+        align-items: center;
+        justify-content: center;
+        cursor: ns-resize;
+        touch-action: none;
+        user-select: none;
+        position: relative;
+      }
+
+      .splitter-grip {
+        width: 54px;
+        height: 5px;
+        border-radius: 999px;
+        background: #94a3b8;
+        transition: background 0.15s ease, width 0.15s ease;
+      }
+
+      .splitter.dragging .splitter-grip {
+        width: 84px;
+        background: #0F2C59;
+      }
+
+      .splitter-hint {
+        position: absolute;
+        right: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #64748b;
+        pointer-events: none;
       }
 
       .mobile-cards-scroll {
@@ -387,11 +584,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         flex-direction: column;
         gap: 10px;
         flex: 1;
-        min-height: 0;
+        min-height: 120px;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
-        padding: 0 0 calc(16px + env(safe-area-inset-bottom));
+        padding: 2px 0 calc(16px + env(safe-area-inset-bottom));
       }
 
       .side-col {
@@ -404,11 +601,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="app" id="appRoot">
     <header>
       <div class="title-group">
         <h1>2027 東京馬拉松實軌地圖</h1>
-        <p>住宿：淺草橋 Belmont ｜ 實線＝最快鐵道/賽道 ・ 虛線＝徒步</p>
+        <p>點選任一站點可同時高亮「來程／去程」與開啟起訖 Google Maps 路線</p>
       </div>
       <div class="controls" id="controls">
         <button class="action-btn" id="btnAll" type="button">全顯</button>
@@ -417,12 +614,25 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </header>
 
-    <main class="main-grid">
-      <section class="map-shell">
-        <div class="map-hint" id="mapHint">已顯示：Day 1</div>
-        <div class="map-legend">━━ 鐵道／賽道 &nbsp; ┅ 徒步接駁</div>
+    <main class="main-grid" id="mainGrid">
+      <section class="map-shell" id="mapShell">
+        <div class="map-hint" id="mapHint">地圖實軌顯示：D1</div>
+        <div class="map-tools">
+          <button class="map-tool-btn" id="btnFullscreen" type="button" aria-label="放大全螢幕地圖">⛶ 全螢幕</button>
+          <button class="map-tool-btn" id="btnLocate" type="button" aria-label="取得目前裝置定位">◎ 定位</button>
+          <button class="map-tool-btn clear-focus" id="btnClearFocus" type="button">✕ 恢復全天色</button>
+        </div>
+        <div class="map-legend" id="mapLegend">
+          <span>━━ 鐵道／賽道</span>
+          <span>┅ 徒步</span>
+        </div>
         <div id="map"></div>
       </section>
+
+      <div class="splitter" id="splitter" role="separator" aria-orientation="horizontal" aria-label="上下拖曳調整地圖與行程比例">
+        <div class="splitter-grip"></div>
+        <span class="splitter-hint">上下拖曳調比例</span>
+      </div>
 
       <div class="mobile-cards-scroll" id="cardsScroll">
         <section class="side-col col-left" id="colLeft"></section>
@@ -451,7 +661,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         title: "Day 1｜3/4(四) 入住・搶跑鞋・烤雞御徒町",
         color: "#0F2C59",
         stops: [
-          { time: "13:00", name: "羽田機場 T3", desc: "華航 CI 220 抵達", transit: "起點站", lat: 35.5446, lng: 139.7676, query: "Haneda Airport Terminal 3" },
+          { time: "13:00", name: "羽田機場 T3", desc: "華航 CI 220 抵達", transit: "起點站（入境前往單軌）", lat: 35.5446, lng: 139.7676, query: "Haneda Airport Terminal 3" },
           { time: "13:40", name: "台場 EXPO・DiverCity", desc: "馬拉松 EXPO 領物資、獨角獸鋼彈", transit: "東京單軌→天王洲アイル轉臨海線 (約31–35分)", lat: 35.6298, lng: 139.7755, query: "Tokyo Big Sight DiverCity Tokyo Plaza" },
           { time: "16:35", name: "淺草橋飯店入住", desc: "提早辦理入住放行李、輕裝出門", transit: "百合海鷗號過彩虹大橋→新橋轉都營淺草線 (約41–46分)", lat: 35.6974, lng: 139.7860, query: "Belmont Hotel Tokyo Asakusabashi" },
           { time: "17:05", name: "本鄉 STEP SPORTS", desc: "先搶跑鞋、Adizero 短褲與能量膠（免稅）", transit: "JR 中央・總武線直達水道橋 (車程7–8分)", lat: 35.7042, lng: 139.7568, query: "STEP SPORTS TOKYO FLAGSHIP STORE 本郷" },
@@ -470,7 +680,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           { time: "08:30", name: "淺草寺・雷門・隅田公園", desc: "參拜雷門與隅田公園早櫻", transit: "都營淺草線直達淺草 (車程5分)", lat: 35.7148, lng: 139.7967, query: "Senso-ji Temple Asakusa" },
           { time: "09:40", name: "龜十銅鑼燒", desc: "嚴守 10:00 開門第一梯次搶買", warn: true, transit: "仲見世通徒步至雷門對面 (約4分)", lat: 35.7111, lng: 139.7960, query: "Kameju Asakusa" },
           { time: "10:55", name: "千房大阪燒 7F", desc: "嚴守 11:00 開門第一波入座免排隊", warn: true, transit: "徒步過吾妻橋直抵晴空塔 (約18分)", lat: 35.7101, lng: 139.8107, query: "Chibo Tokyo Solamachi" },
-          { time: "12:15", name: "晴空塔展望台＆Solamachi", desc: "350m+450m 全景、祇園辻利抹茶", transit: "同棟直達", lat: 35.7101, lng: 139.8107, query: "Tokyo Skytree" },
+          { time: "12:15", name: "晴空塔展望台＆Solamachi", desc: "350m+450m 全景、祇園辻利抹茶", transit: "晴空塔城館內直達", lat: 35.7101, lng: 139.8107, query: "Tokyo Skytree" },
           { time: "15:15", name: "國立新美術館", desc: "晚餐前悠閒賞黑川紀章波浪玻璃帷幕", transit: "押上半藏門線→表參道同月台轉千代田線→乃木坂直結 (約40–44分)", lat: 35.6653, lng: 139.7263, query: "The National Art Center Tokyo" },
           { time: "16:45", name: "だし茶漬け えん", desc: "早鳥離峰茶泡飯免排隊、熱湯暖胃", transit: "六本木街區徒步 (約8分)", lat: 35.6612, lng: 139.7306, query: "Dashi Chazuke En Roppongi Hills" },
           { time: "17:45", name: "六本木之丘＆森美術館 53F", desc: "晚餐後賞現代藝術與東京鐵塔夜景", transit: "六本木之丘連通道徒步 (約3分)", lat: 35.6605, lng: 139.7292, query: "Mori Art Museum Roppongi Hills" },
@@ -519,12 +729,74 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         color: "#5B2C6F",
         stops: [
           { time: "09:30", name: "淺草橋退房直達羽田 T3", desc: "都營淺草線直通京急快特 38 分免換車", transit: "淺草橋 A1 → 都營淺草線直通京急機場快特", lat: 35.6974, lng: 139.7860, query: "Asakusabashi Station" },
-          { time: "10:15", name: "羽田 T3 3F 退稅機＆寄行李", desc: "先刷自助退稅機取綠燈再托運", transit: "羽田 T3 直達 (約38分免轉乘)", lat: 35.5446, lng: 139.7676, query: "Haneda Airport Terminal 3" },
+          { time: "10:15", name: "羽田 T3 3F 退稅機＆寄行李", desc: "先刷自助退稅機取綠燈再托運", transit: "淺草線直通京急快特直達羽田 T3 (約38分免換車)", lat: 35.5446, lng: 139.7676, query: "Haneda Airport Terminal 3" },
           { time: "10:45", name: "五代目花山烏龍麵", desc: "嚴守 11:00 開門第一波・5cm 寬烏龍麵", warn: true, transit: "T3 室內連通道徒步至羽田機場花園 1F (約4分)", lat: 35.5432, lng: 139.7644, query: "五代目 花山うどん 羽田エアポートガーデン店" },
           { time: "11:45", name: "TIAT 95折免稅 → 14:15 返台", desc: "事前預約提領 ROYCE' 與伴手禮，搭 CI 221", transit: "返回 T3 管制區登機", lat: 35.5453, lng: 139.7685, query: "Haneda Airport Terminal 3" }
         ]
       }
     ];
+
+    function gmapSearchUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function gmapDirUrl(fromLat, fromLng, toLat, toLng, mode) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&travelmode=${mode || "transit"}`;
+    }
+
+    function gmapThreeButtons(fromQuery, toQuery, fromLat, fromLng, toLat, toLng, mode) {
+      return `
+        <div class="popup-gmap-row">
+          <a class="gmap-btn" href="${gmapSearchUrl(fromQuery)}" target="_blank" rel="noopener">起點GMAP</a>
+          <a class="gmap-btn primary" href="${gmapDirUrl(fromLat, fromLng, toLat, toLng, mode)}" target="_blank" rel="noopener">路線GMAP</a>
+          <a class="gmap-btn" href="${gmapSearchUrl(toQuery)}" target="_blank" rel="noopener">終點GMAP</a>
+        </div>
+      `;
+    }
+
+    function makeStopPopupHtml(day, stop, idx) {
+      const legs = REAL_ROUTES[day.id] || [];
+      const incoming = legs.find((l) => l.toIdx === idx);
+      const outgoing = legs.find((l) => l.fromIdx === idx);
+
+      let legsHtml = "";
+      if (incoming) {
+        legsHtml += `
+          <div class="popup-leg-block">
+            <div class="popup-leg-head in">● 怎麼來：${incoming.fromName} → 本站</div>
+            <div class="popup-leg-sub">${incoming.summary}</div>
+            ${gmapThreeButtons(incoming.fromQuery, incoming.toQuery, incoming.fromLat, incoming.fromLng, incoming.toLat, incoming.toLng, incoming.travelMode)}
+          </div>
+        `;
+      }
+      if (outgoing) {
+        legsHtml += `
+          <div class="popup-leg-block">
+            <div class="popup-leg-head out">● 怎麼去：本站 → ${outgoing.toName}</div>
+            <div class="popup-leg-sub">${outgoing.summary}</div>
+            ${gmapThreeButtons(outgoing.fromQuery, outgoing.toQuery, outgoing.fromLat, outgoing.fromLng, outgoing.toLat, outgoing.toLng, outgoing.travelMode)}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="popup-box">
+          <div class="popup-top-row">
+            <span class="popup-day" style="color:${day.color};">${day.short}｜${stop.time}</span>
+            <a class="gmap-btn" href="${gmapSearchUrl(stop.query)}" target="_blank" rel="noopener">開啟此站地圖</a>
+          </div>
+          <div class="popup-title">${idx + 1}. ${stop.name}</div>
+          <div class="popup-desc">${stop.desc}</div>
+          ${legsHtml}
+        </div>
+      `;
+    }
+
+    const POPUP_OPTS = {
+      maxWidth: 256,
+      autoPanPaddingTopLeft: L.point(48, 46),
+      autoPanPaddingBottomRight: L.point(96, 42)
+    };
 
     const map = L.map("map", {
       zoomControl: true,
@@ -546,72 +818,82 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     L.marker([HOTEL.lat, HOTEL.lng], { icon: hubIcon, zIndexOffset: 900 })
       .addTo(map)
-      .bindPopup(makePopupHtml("住宿基地", "#0F2C59", HOTEL.name, HOTEL.desc, HOTEL.query));
-
-    function makePopupHtml(dayLabel, color, title, desc, query) {
-      const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-      return `
+      .bindPopup(`
         <div class="popup-box">
-          <div class="popup-day" style="color:${color};">${dayLabel}</div>
-          <div class="popup-title">${title}</div>
-          <div class="popup-desc">${desc}</div>
-          <a class="popup-link" href="${gmapUrl}" target="_blank" rel="noopener">開啟 Google Maps</a>
+          <div class="popup-day" style="color:#0F2C59;">住宿基地</div>
+          <div class="popup-title">${HOTEL.name}</div>
+          <div class="popup-desc">${HOTEL.desc}</div>
+          <div class="popup-gmap-row">
+            <a class="gmap-btn primary" href="${gmapSearchUrl(HOTEL.query)}" target="_blank" rel="noopener">開啟飯店 Google Maps</a>
+          </div>
         </div>
-      `;
-    }
+      `);
 
+    const highlightLayer = L.layerGroup().addTo(map);
     const dayLayers = {};
     const activeDays = new Set(["D1"]);
+    let focusedStop = null; // { dayId, idx } | null
 
     ITINERARY.forEach((day) => {
       const group = L.layerGroup();
-      const segs = REAL_ROUTES[day.id] || [];
+      const legs = REAL_ROUTES[day.id] || [];
       const boundsPts = [];
+      const legObjs = [];
 
-      segs.forEach((seg) => {
-        const isWalk = seg.kind === "walk";
-        const isMarathon = seg.kind === "marathon";
-        L.polyline(seg.pts, {
-          color: day.color,
-          weight: isMarathon ? 5.5 : (isWalk ? 3 : 4.5),
-          opacity: isWalk ? 0.72 : 0.92,
-          dashArray: isWalk ? "4, 6" : null
-        })
-          .bindPopup(`
+      legs.forEach((leg) => {
+        const lines = [];
+        leg.segments.forEach((seg) => {
+          const isWalk = seg.kind === "walk";
+          const isMarathon = seg.kind === "marathon";
+          const poly = L.polyline(seg.pts, {
+            color: day.color,
+            weight: isMarathon ? 5.5 : (isWalk ? 3 : 4.5),
+            opacity: isWalk ? 0.72 : 0.92,
+            dashArray: isWalk ? "4, 6" : null
+          });
+          poly.bindPopup(`
             <div class="popup-box">
               <div class="popup-day" style="color:${day.color};">${day.short}｜${isWalk ? "街道徒步" : (isMarathon ? "馬拉松賽道" : "最快鐵道")}</div>
-              <div class="popup-title" style="font-size:13px;">${seg.label}</div>
+              <div class="popup-title" style="font-size:13px;">${leg.fromName} → ${leg.toName}</div>
+              <div class="popup-desc">${seg.label}</div>
+              ${gmapThreeButtons(leg.fromQuery, leg.toQuery, leg.fromLat, leg.fromLng, leg.toLat, leg.toLng, leg.travelMode)}
             </div>
-          `)
-          .addTo(group);
-
-        seg.pts.forEach((pt) => boundsPts.push(pt));
+          `, POPUP_OPTS);
+          poly.addTo(group);
+          lines.push({ poly, isWalk, isMarathon, seg });
+          seg.pts.forEach((pt) => boundsPts.push(pt));
+        });
+        legObjs.push({ leg, lines });
       });
 
       const markers = [];
       day.stops.forEach((stop, idx) => {
         const icon = L.divIcon({
           className: "",
-          html: `<div class="custom-pin" style="width:24px;height:24px;background:${day.color};">${idx + 1}</div>`,
+          html: `<div class="custom-pin" data-pin-id="${day.id}_${idx}" style="width:24px;height:24px;background:${day.color};">${idx + 1}</div>`,
           iconSize: [24, 24],
           iconAnchor: [12, 12]
         });
-        const fullDesc = `${stop.desc}<br><span style="color:#0F2C59;font-weight:700;">交通：${stop.transit}</span>`;
         const m = L.marker([stop.lat, stop.lng], { icon })
-          .bindPopup(makePopupHtml(`${day.short}｜${stop.time}`, day.color, `${idx + 1}. ${stop.name}`, fullDesc, stop.query));
+          .bindPopup(makeStopPopupHtml(day, stop, idx), POPUP_OPTS);
+        m.on("click", () => {
+          focusStop(day.id, idx, { openPopup: false, fitView: false });
+        });
         m.addTo(group);
         markers.push(m);
         boundsPts.push([stop.lat, stop.lng]);
       });
 
-      dayLayers[day.id] = { group, markers, boundsPts, day };
+      dayLayers[day.id] = { group, legObjs, markers, boundsPts, day };
     });
 
     const controlsEl = document.getElementById("controls");
     const colLeft = document.getElementById("colLeft");
     const colRight = document.getElementById("colRight");
     const mapHint = document.getElementById("mapHint");
+    const mapLegend = document.getElementById("mapLegend");
     const btnAll = document.getElementById("btnAll");
+    const btnClearFocus = document.getElementById("btnClearFocus");
 
     ITINERARY.forEach((day) => {
       const pill = document.createElement("button");
@@ -649,20 +931,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <ul class="item-list">${listItems}</ul>
       `;
 
-      // 上方控制或點擊卡片標題只切換地圖圖層，不影響下方文字顯示與捲動位置
       card.addEventListener("click", (e) => {
         const row = e.target.closest(".item-row");
         if (row) {
           e.stopPropagation();
           const dId = row.dataset.day;
           const idx = Number(row.dataset.idx);
-          if (!activeDays.has(dId)) {
-            activeDays.add(dId);
-            renderState(false);
-          }
-          const marker = dayLayers[dId].markers[idx];
-          map.flyTo(marker.getLatLng(), 14, { duration: 0.45 });
-          marker.openPopup();
+          focusStop(dId, idx, { openPopup: true, fitView: true });
           return;
         }
         toggleDay(day.id);
@@ -671,9 +946,39 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       (day.col === "left" ? colLeft : colRight).appendChild(card);
     });
 
+    function focusStop(dayId, idx, opts = {}) {
+      if (!activeDays.has(dayId)) {
+        activeDays.add(dayId);
+      }
+      focusedStop = { dayId, idx };
+      renderState(false);
+
+      const layerInfo = dayLayers[dayId];
+      const marker = layerInfo.markers[idx];
+      if (opts.fitView) {
+        const legs = (REAL_ROUTES[dayId] || []).filter((l) => l.toIdx === idx || l.fromIdx === idx);
+        const pts = [[marker.getLatLng().lat, marker.getLatLng().lng]];
+        legs.forEach((l) => l.segments.forEach((s) => pts.push(...s.pts)));
+        if (pts.length > 2) {
+          map.fitBounds(pts, { paddingTopLeft: [46, 48], paddingBottomRight: [92, 42], maxZoom: 14, animate: false });
+        } else {
+          map.setView(marker.getLatLng(), 14, { animate: false });
+        }
+      }
+      if (opts.openPopup) {
+        marker.openPopup();
+      }
+    }
+
+    function clearFocus(shouldFit = false) {
+      focusedStop = null;
+      renderState(shouldFit);
+    }
+
     function toggleDay(dayId) {
       if (activeDays.has(dayId)) {
         activeDays.delete(dayId);
+        if (focusedStop && focusedStop.dayId === dayId) focusedStop = null;
       } else {
         activeDays.add(dayId);
       }
@@ -693,11 +998,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     function renderState(shouldFit) {
+      highlightLayer.clearLayers();
+
+      document.querySelectorAll(".item-row.focused").forEach((el) => el.classList.remove("focused"));
+      document.querySelectorAll(".custom-pin.pin-selected").forEach((el) => el.classList.remove("pin-selected"));
+
       ITINERARY.forEach((day) => {
         const isOn = activeDays.has(day.id);
-        const layer = dayLayers[day.id].group;
-        if (isOn && !map.hasLayer(layer)) layer.addTo(map);
-        if (!isOn && map.hasLayer(layer)) map.removeLayer(layer);
+        const dl = dayLayers[day.id];
+        if (isOn && !map.hasLayer(dl.group)) dl.group.addTo(map);
+        if (!isOn && map.hasLayer(dl.group)) map.removeLayer(dl.group);
 
         const pill = document.querySelector(`.day-pill[data-day="${day.id}"]`);
         const card = document.querySelector(`.day-card[data-day="${day.id}"]`);
@@ -705,24 +1015,88 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         pill.classList.toggle("active", isOn);
         card.classList.toggle("active", isOn);
         badge.textContent = isOn ? "已顯示 ✓" : "點選顯示";
+
+        const isFocusDay = focusedStop && focusedStop.dayId === day.id;
+        dl.legObjs.forEach(({ leg, lines }) => {
+          const isIncoming = isFocusDay && leg.toIdx === focusedStop.idx;
+          const isOutgoing = isFocusDay && leg.fromIdx === focusedStop.idx;
+
+          lines.forEach(({ poly, isWalk, isMarathon, seg }) => {
+            if (!focusedStop) {
+              poly.setStyle({
+                color: day.color,
+                weight: isMarathon ? 5.5 : (isWalk ? 3 : 4.5),
+                opacity: isWalk ? 0.72 : 0.92
+              });
+            } else {
+              // 保留當天與其他已選天數輪廓，以極淡底軌顯示，凸顯來程與去程雙色
+              poly.setStyle({
+                color: day.color,
+                weight: isMarathon ? 4 : 3,
+                opacity: isFocusDay ? 0.24 : 0.14
+              });
+              if (isIncoming || isOutgoing) {
+                const hiColor = isIncoming ? "#0284C7" : "#EA580C";
+                const roleTag = isIncoming ? "● 怎麼來" : "● 怎麼去";
+                L.polyline(seg.pts, {
+                  color: "#ffffff",
+                  weight: 9,
+                  opacity: 0.94,
+                  dashArray: isWalk ? "4, 6" : null,
+                  interactive: false
+                }).addTo(highlightLayer);
+                const hiLine = L.polyline(seg.pts, {
+                  color: hiColor,
+                  weight: 5.5,
+                  opacity: 1,
+                  dashArray: isWalk ? "4, 6" : null
+                });
+                hiLine.bindPopup(`
+                  <div class="popup-box">
+                    <div class="popup-day" style="color:${hiColor};">${day.short}｜${roleTag}</div>
+                    <div class="popup-title" style="font-size:13px;">${leg.fromName} → ${leg.toName}</div>
+                    <div class="popup-desc">${seg.label}</div>
+                    ${gmapThreeButtons(leg.fromQuery, leg.toQuery, leg.fromLat, leg.fromLng, leg.toLat, leg.toLng, leg.travelMode)}
+                  </div>
+                `, POPUP_OPTS);
+                hiLine.addTo(highlightLayer);
+              }
+            }
+          });
+        });
       });
 
-      if (activeDays.size === 0) {
-        mapHint.textContent = "目前僅顯示住宿基地（點上方天數疊加實軌）";
+      if (focusedStop) {
+        const rowEl = document.querySelector(`.item-row[data-day="${focusedStop.dayId}"][data-idx="${focusedStop.idx}"]`);
+        if (rowEl) rowEl.classList.add("focused");
+        const pinEl = document.querySelector(`.custom-pin[data-pin-id="${focusedStop.dayId}_${focusedStop.idx}"]`);
+        if (pinEl) pinEl.classList.add("pin-selected");
+        const stopObj = dayLayers[focusedStop.dayId].day.stops[focusedStop.idx];
+        mapHint.textContent = `${focusedStop.dayId} 第${focusedStop.idx + 1}站：${stopObj.name}`;
+        btnClearFocus.classList.add("show");
+        mapLegend.innerHTML = `<span class="lg-in">━━ 怎麼來</span><span class="lg-out">━━ 怎麼去</span><span style="color:#6b7280;">┅ 徒步</span>`;
       } else {
-        const names = ITINERARY.filter((d) => activeDays.has(d.id)).map((d) => d.id).join("＋");
-        mapHint.textContent = `地圖實軌顯示：${names}`;
+        btnClearFocus.classList.remove("show");
+        mapLegend.innerHTML = `<span>━━ 鐵道／賽道</span><span>┅ 徒步接駁</span>`;
+        if (activeDays.size === 0) {
+          mapHint.textContent = "目前僅顯示住宿基地（點上方天數疊加實軌）";
+        } else {
+          const names = ITINERARY.filter((d) => activeDays.has(d.id)).map((d) => d.id).join("＋");
+          mapHint.textContent = `地圖實軌顯示：${names}`;
+        }
       }
 
       if (shouldFit) fitActiveBounds();
     }
 
     document.getElementById("btnAll").addEventListener("click", () => {
+      focusedStop = null;
       ITINERARY.forEach((d) => activeDays.add(d.id));
       renderState(true);
     });
 
     document.getElementById("btnClear").addEventListener("click", () => {
+      focusedStop = null;
       activeDays.clear();
       renderState(true);
     });
@@ -731,7 +1105,153 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       fitActiveBounds();
     });
 
-    window.addEventListener("resize", () => map.invalidateSize());
+    btnClearFocus.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearFocus(true);
+    });
+
+    map.on("click", () => {
+      if (focusedStop) clearFocus(false);
+    });
+
+    // 全螢幕 / 還原切換按鈕
+    const appRoot = document.getElementById("appRoot");
+    const btnFullscreen = document.getElementById("btnFullscreen");
+    btnFullscreen.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isFs = appRoot.classList.toggle("map-fullscreen");
+      btnFullscreen.classList.toggle("active", isFs);
+      btnFullscreen.textContent = isFs ? "✕ 還原" : "⛶ 全螢幕";
+      setTimeout(() => map.invalidateSize(), 60);
+    });
+
+    // GPS 裝置定位功能
+    const btnLocate = document.getElementById("btnLocate");
+    let gpsMarker = null;
+    let gpsCircle = null;
+    let gpsWatchId = null;
+
+    function updateGpsDot(pos, shouldFly) {
+      const { latitude, longitude, accuracy } = pos.coords;
+      const ll = [latitude, longitude];
+      if (!gpsCircle) {
+        gpsCircle = L.circle(ll, {
+          radius: accuracy,
+          color: "#2563EB",
+          weight: 1,
+          fillColor: "#3B82F6",
+          fillOpacity: 0.15
+        }).addTo(map);
+      } else {
+        gpsCircle.setLatLng(ll).setRadius(accuracy);
+      }
+      if (!gpsMarker) {
+        gpsMarker = L.circleMarker(ll, {
+          radius: 8,
+          color: "#ffffff",
+          weight: 3,
+          fillColor: "#2563EB",
+          fillOpacity: 1
+        }).addTo(map).bindPopup(`目前定位（誤差約 ±${Math.round(accuracy)} 公尺）`);
+      } else {
+        gpsMarker.setLatLng(ll).setPopupContent(`目前定位（誤差約 ±${Math.round(accuracy)} 公尺）`);
+      }
+      btnLocate.classList.add("gps-on");
+      btnLocate.textContent = "◎ 定位中";
+      if (shouldFly) {
+        map.flyTo(ll, Math.max(map.getZoom(), 15), { duration: 0.5 });
+        mapHint.textContent = `已定位（誤差 ±${Math.round(accuracy)}m）`;
+      }
+    }
+
+    btnLocate.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!navigator.geolocation) {
+        mapHint.textContent = "此瀏覽器不支援 GPS 定位";
+        return;
+      }
+      btnLocate.textContent = "定位中…";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          updateGpsDot(pos, true);
+          if (gpsWatchId === null) {
+            gpsWatchId = navigator.geolocation.watchPosition(
+              (p) => updateGpsDot(p, false),
+              () => {},
+              { enableHighAccuracy: true, maximumAge: 10000 }
+            );
+          }
+        },
+        (err) => {
+          btnLocate.classList.remove("gps-on");
+          btnLocate.textContent = "◎ 定位";
+          mapHint.textContent = err.code === 1 ? "請允許網站存取裝置位置" : "目前無法取得 GPS 定位";
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+      );
+    });
+
+    // 手機版初始 50% 高度與手指拖曳分隔界線（Pointer Events）
+    const mainGrid = document.getElementById("mainGrid");
+    const mapShell = document.getElementById("mapShell");
+    const splitter = document.getElementById("splitter");
+    let customMapRatio = 0.50;
+    let rafResize = null;
+
+    function applyMobileSplit() {
+      if (window.innerWidth > 1080 || appRoot.classList.contains("map-fullscreen")) {
+        map.invalidateSize();
+        return;
+      }
+      const gridH = mainGrid.clientHeight - splitter.offsetHeight - 6;
+      if (gridH > 260) {
+        const targetH = Math.max(140, Math.min(gridH - 130, Math.round(gridH * customMapRatio)));
+        mapShell.style.setProperty("--map-h", `${targetH}px`);
+      }
+      map.invalidateSize({ animate: false });
+    }
+
+    let dragging = false;
+    let startY = 0;
+    let startMapH = 0;
+
+    splitter.addEventListener("pointerdown", (e) => {
+      if (window.innerWidth > 1080) return;
+      dragging = true;
+      startY = e.clientY;
+      startMapH = mapShell.getBoundingClientRect().height;
+      splitter.classList.add("dragging");
+      splitter.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    splitter.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const gridH = mainGrid.clientHeight - splitter.offsetHeight - 6;
+      const nextH = Math.max(140, Math.min(gridH - 130, Math.round(startMapH + (e.clientY - startY))));
+      customMapRatio = nextH / Math.max(1, gridH);
+      mapShell.style.setProperty("--map-h", `${nextH}px`);
+      if (!rafResize) {
+        rafResize = requestAnimationFrame(() => {
+          map.invalidateSize({ animate: false });
+          rafResize = null;
+        });
+      }
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      splitter.classList.remove("dragging");
+      try { splitter.releasePointerCapture(e.pointerId); } catch (_) {}
+      map.invalidateSize({ animate: false });
+    }
+
+    splitter.addEventListener("pointerup", endDrag);
+    splitter.addEventListener("pointercancel", endDrag);
+
+    window.addEventListener("resize", () => applyMobileSplit());
+    requestAnimationFrame(() => applyMobileSplit());
     renderState(true);
   </script>
 </body>
