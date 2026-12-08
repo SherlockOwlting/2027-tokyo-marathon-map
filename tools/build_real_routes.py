@@ -274,7 +274,7 @@ def main():
             ("淺草橋飯店入住", 35.6974, 139.7860, "Belmont Hotel Tokyo Asakusabashi"),
             ("本鄉 STEP SPORTS", 35.7042, 139.7568, "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
             ("上野 LA COCORICO", 35.7138, 139.7773, "LA COCORICO Ueno"),
-            ("御徒町泳具藥妝商圈", 35.7074, 139.7747, "スポーツジュエン アメ横館 上野"),
+            ("御徒町泳具藥妝＆Seria 上野丸井", 35.7074, 139.7747, "スポーツジュエン アメ横館 上野"),
             ("柳橋全家 → 20:50 返房", 35.6971, 139.7868, "ファミリーマート 台東柳橋一丁目店"),
         ],
         "D2": [
@@ -296,10 +296,10 @@ def main():
             ("東京新宿希爾頓活動", 35.6924, 139.6911, "Hilton Tokyo Nishi-Shinjuku"),
             ("東京都廳 45F（錯峰黃昏景）", 35.6896, 139.6917, "Tokyo Metropolitan Government Building Observatories"),
             ("三國一烏龍麵（西口店）", 35.6901, 139.6976, "三国一 西口店 新宿"),
-            ("新宿 Alpen・adidas → 19:45 返房", 35.6908, 139.7024, "Alpen TOKYO Shinjuku"),
+            ("新宿 Alpen・adidas・Seria → 19:45 返房", 35.6908, 139.7024, "Alpen TOKYO Shinjuku"),
         ],
         "D4": [
-            ("都廳起跑正賽／太太東京站大丸", 35.6896, 139.6917, "Tokyo Metropolitan Government Building"),
+            ("都廳起跑正賽／太太東京站大丸・3COINS", 35.6896, 139.6917, "Tokyo Metropolitan Government Building"),
             ("丸之內會合喝一保堂 → 午休", 35.6812, 139.7671, "Tokyo Station Gyoko-dori"),
             ("新橋 Y's Road 三鐵館", 35.6664, 139.7575, "Y's Road Shimbashi Triathlon"),
             ("NEWoMan 高輪 LUFTBAUM", 35.6364, 139.7401, "NEWoMan高輪 LUFTBAUM"),

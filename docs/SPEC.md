@@ -11,7 +11,7 @@
 | **1** | **Google Sheets** | ID：`1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E`<br>https://docs.google.com/spreadsheets/d/1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E/edit?gid=0#gid=0 | iCloud 工作區：`sync_google_sheets.py`<br>同步匯出：`2027_東京馬拉松_五日行程與預算表_線上同步版.xlsx` | 雙人五日行程細流、跨表預算總覽、14 項採購與退稅實算、餐廳訂位指南 |
 | **2** | **Google Docs** | ID：`1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8`<br>https://docs.google.com/document/d/1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8/edit | iCloud 工作區：<br>`generate_tokyo_route_map.py`<br>`sync_google_docs.py`<br>`2027_tokyo_route_map_portrait.png` | 橫式 A4 單頁三欄列印精華版（左 Day 1–2｜中直式省墨地圖｜右 Day 3–5） |
 | **3** | **Google Drive / Sites** | Drive ID：`13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86`<br>https://drive.google.com/file/d/13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86/view?usp=drivesdk<br>Google Sites：https://sites.google.com/view/2027-tokyo-marathon-map | iCloud 工作區：`2027_tokyo_interactive_map.html` | Google Drive 單檔儲存與 Google Sites 內嵌備份網頁 |
-| **4** | **GitHub Repo / Pages** | Repo：`SherlockOwlting/2027-tokyo-marathon-map`<br>Git Remote：`https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`<br>Pages：https://sherlockowlting.github.io/2027-tokyo-marathon-map/ | Git 倉庫根目錄：<br>[tools/build_real_routes.py](../tools/build_real_routes.py)<br>[tools/build_offline_assets.py](../tools/build_offline_assets.py)<br>[tools/generate_site.py](../tools/generate_site.py)<br>產出：[index.html](../index.html)、[sw.js](../sw.js)、[manifest.webmanifest](../manifest.webmanifest) | 主力手機版單層滿版實軌互動地圖＋PWA 離線手冊（內嵌 Leaflet、OSM/OSRM 實軌、矢量底圖、採購退稅手冊） |
+| **4** | **GitHub Repo / Pages** | Repo：`SherlockOwlting/2027-tokyo-marathon-map`<br>Git Remote：`https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`<br>Pages：https://sherlockowlting.github.io/2027-tokyo-marathon-map/ | Git 倉庫根目錄：<br>`tools/build_real_routes.py`<br>`tools/build_offline_assets.py`<br>`tools/generate_site.py`<br>產出：`index.html`、`sw.js`、`manifest.webmanifest` | 主力手機版單層滿版實軌互動地圖＋PWA 離線手冊（內嵌 Leaflet、OSM/OSRM 實軌、矢量底圖、採購退稅手冊） |
 
 ### 雙工作區定位說明（避免兩邊對話覆蓋彼此檔案）
 
@@ -106,20 +106,21 @@ python3 sync_google_docs.py           # 透過 gdocs 寫入文字、三欄表格
 
 | 檔案 / 腳本 | 職責 | 何時執行 |
 | :--- | :--- | :--- |
-| [tools/fetch_tracks.py](../tools/fetch_tracks.py) | 透過 Overpass API 快取東京各鐵道線真實幾何至 `tools/tracks_cache/` | 僅新增未快取的鐵道線時執行 |
-| [tools/build_real_routes.py](../tools/build_real_routes.py) | 結合 OSM 鐵道 Dijkstra ＋ OSRM 街道步行 ＋ 東馬官方賽道waypoints，編譯出 `tools/routes_bundle.json` | 行程站點座標、先後順序或路線變更時執行 |
-| [tools/build_offline_assets.py](../tools/build_offline_assets.py) | 簡化東京灣海岸線/河川/公園為 `tools/offline_basemap.json`、清理 Leaflet CSS 圖片引用、產生 `icon-192.png`／`icon-512.png` | 僅需更新離線底圖輪廓或 PWA 圖示時執行 |
-| [tools/generate_site.py](../tools/generate_site.py) | 將 `LEAFLET_CSS`、`LEAFLET_JS`、`routes_bundle.json`、`offline_basemap.json`、五日 `ITINERARY`、站點 `dockDescHtml` 與 4 分頁 `攻略手冊` 編譯進單一 `index.html` | **每次文字、時間、店家、攻略、連結或介面變更時必執行** |
-| [sw.js](../sw.js) ＋ [manifest.webmanifest](../manifest.webmanifest) | PWA Service Worker 快取（快取首頁、`manifest`、圖示及 `tile.openstreetmap.org` CORS 圖磚） | 若更改檔案清單或強制升版快取時同步調整 `APP_CACHE` 版號 |
+| `tools/fetch_tracks.py` | 透過 Overpass API 快取東京各鐵道線真實幾何至 `tools/tracks_cache/` | 僅新增未快取的鐵道線時執行 |
+| `tools/build_real_routes.py` | 結合 OSM 鐵道 Dijkstra ＋ OSRM 街道步行 ＋ 東馬官方賽道 waypoints，編譯出 `tools/routes_bundle.json` | 行程站點座標、先後順序或路線變更時執行 |
+| `tools/build_offline_assets.py` | 簡化東京灣海岸線/河川/公園為 `tools/offline_basemap.json`、清理 Leaflet CSS 圖片引用、產生 `icon-192.png`／`icon-512.png` | 僅需更新離線底圖輪廓或 PWA 圖示時執行 |
+| `tools/generate_site.py` | 將內嵌 `LEAFLET_CSS`／`LEAFLET_JS`、`routes_bundle.json`、`offline_basemap.json`、五日 `ITINERARY`、站點攻略與 4 分頁 `攻略手冊`（14 項採購／退稅 5 守則／訂位名店／飯店超商／分流預算／離線管理）編譯進單一 `index.html` | **每次文字、時間、店家、攻略、連結或介面變更時必執行** |
+| `sw.js` ＋ `manifest.webmanifest` | PWA Service Worker 快取（快取 App Shell、`manifest`、PNG 圖示及 `tile.openstreetmap.org` CORS 圖磚） | 若更改檔案清單或強制升版快取時同步調整 `APP_CACHE` 版號 |
 
-### 5.2 GitHub Pages UI 與離線 PWA 鐵律
+### 5.2 GitHub Pages UI 與離線 PWA 技術規範
 
-1. **單層滿版無 `(i)` 介面**：手機版採 `100dvh` 單層視窗（上方天數按鈕＋`攻略手冊`／`離線圖磚` ＋ 可拖曳 `#splitter` 控制地圖比例 ＋ 底部極簡可滑動清單）。
-2. **文字行程區極簡原則**：下方／兩側列表維持「時間 ＋ `編號. 名稱` ＋ `(簡述)`」格式，列表內連結與卡片雜訊維持 `0`。
-3. **詳細對話框 (`#focusDock`)**：手機停靠於 `#splitter` 正下方、桌機停靠於地圖右下角（不遮擋路線亦不壓縮地圖）；顯示來程 (`#0284C7` 藍線) ＋ 當站攻略（所有具體店家皆加上 `#0B5394` 深鈷藍底線直開 Google Maps）＋ 去程 (`#EA580C` 橘線)，路線說明本身可直接點擊導航 `google.com/maps/dir`。
-4. **完全離線運作契約**：
-   - `index.html` 不可依賴外部 CDN（Leaflet CSS/JS 必須內嵌）。
-   - `L.tileLayer` 必須設定 `crossOrigin: "anonymous"` 與透明 `errorTileUrl`，使斷網或無圖磚處自動顯示下方 `zIndex=150` 之東京矢量底圖。
+1. **單層滿版無 `(i)` 介面**：手機版採 `100dvh` 單層視窗（上方天數按鈕＋`攻略手冊`／`離線圖磚` ＋ 可拖曳 `#splitter` 調整地圖與清單比例＋`⛶ 全螢幕`／`◎ 定位`＋底部極簡可滑動清單）。
+2. **文字行程區極簡原則**：下方／兩側列表維持「時間 ＋ `編號. 名稱` ＋ `(簡述)`」格式，列表內連結與 `.transit-chip` 維持 `0`。
+3. **詳細對話框 (`#focusDock`)**：手機停靠於 `#splitter` 正下方、桌機停靠於地圖右下角（不遮擋路線亦不壓縮地圖）；顯示來程 (`#0284C7` 藍線) ＋ 當站詳細攻略（所有具體店家皆加上 `#0B5394` 深鈷藍底線直開 Google Maps）＋ 去程 (`#EA580C` 橘線)，路線說明本身可直接點擊導航 `google.com/maps/dir`。
+4. **完全離線運作三層保護契約（斷網／弱網必過）**：
+   - **① 零外部 CDN 單檔自給**：`generate_site.py` 必須將 `tools/vendor/leaflet.inline.css`（已移除外部 `images/*.png` 引用）與 `tools/vendor/leaflet.js`（Leaflet 1.9.4）及 `routes_bundle.json`、五日文字攻略與 `SHOPPING_ITEMS` 全數內嵌進 `index.html`，確保離線 `file://` 或 `sw.js` 皆不因外部資源失敗而中斷。
+   - **② 內建東京離線矢量底圖（`offlineBase` 畫布層，`zIndex=150`）**：嵌入 `tools/offline_basemap.json`（東京灣海岸線 `125` 段、河川 `64` 段、公園綠地 `16` 區、背景鐵道骨架 `180` 段與 `16` 個主要地名標籤）。`L.tileLayer` 必須設定 `crossOrigin: "anonymous"`（避免 Safari/Chrome 計算 opaque 7MB 虛假配額）與透明 1x1 GIF `errorTileUrl`，使斷網或未快取縮放層級處自動顯露下方矢量地理底圖與五天彩色路線。
+   - **③ PWA Service Worker ＋ 200 張走廊圖磚預載**：`manifest.webmanifest` 與 `sw.js` 對同源 HTML 採 `Network-First（2.2 秒逾時即改讀快取）`，對 `tile.openstreetmap.org` 採 `Cache-First`；頁內提供「預載全五日路線圖磚 (200 張)」涵蓋東京市區與羽田－台場走廊 `Z11–Z15`（約 3–4 MB），供 iPhone Safari「加入主畫面」／Android Chrome「安裝應用程式」離線秒開（iOS 不可僅靠檔案 App 預覽 `.html`，會被停用 JS）。
    - 更新內容並測試無誤後執行推送與 Pages 建置確認：
 
 ```bash
@@ -143,7 +144,11 @@ gh api /repos/SherlockOwlting/2027-tokyo-marathon-map/pages/builds/latest --jq '
 
 - **旅遊期間與住宿**：`2027/3/4(四)–3/8(一)` 5 天 4 夜，淺草橋 **Belmont Hotel Tokyo**（`〒111-0052 東京都台東区柳橋 1-2-8`，已全額付清）。
 - **四晚超商／超市不重複**：`3/4` 全家台東柳橋一丁目店 → `3/5` マルエツ プチ柳橋二丁目店 → `3/6` まいばすけっと淺草橋1丁目店 → `3/7` 7-11 台東柳橋1丁目店。
-- **D1 羽田抵台場實務基準**：CI 220 `13:00` 準時著陸 T3 → 通關等行李與步至單軌合計 `35–50 分`（約 `13:40–13:55` 到 2F 閘口；Apple Pay Suica 或閘口旁紅色 Welcome Suica 機／藍白售票機）→ 上 3F `2番線` 搭區間快速或普通（❌ 勿搭不停天王洲的空港快速）→ 天王洲アイル南口轉臨海線 `2番線` → **`14:20` 實務抵台場**（領物資與逛鋼彈後 `15:45` 取行李赴飯店）。
+- **D1 羽田抵台場實務基準（準時落地前提下之完整拆解）**：
+  - `13:00` 華航 CI 220 著陸羽田機場 T3 → 下機入境證照查驗（備 Visit Japan Web QR 約 `15–25 分`）＋等行李與電子海關掃碼（`15–25 分`，合計出關約 `35–50 分`）＋出 2F 入境大廳直走到底抵東京單軌閘口（`2–3 分`）→ 實務約 `13:40–13:55` 抵單軌站 2F 閘口。
+  - **買票與刷卡（2F 同層）**：手機 `Apple Pay Suica / PASMO` 可直接感應進閘免購票；實體卡／單程票在 2F 單軌閘口旁**紅色「Welcome Suica 專用發賣機」**（免 ¥500 押金，支援現金／信用卡選額儲值）、藍色自動售票機或旁側 **JR EAST 服務中心（駅たびコンシェルジュ）**辦理。
+  - **搭車月台與轉乘關鍵**：過 2F 閘口上 **3F「2番線（濱松町方向）」月台**；❌ **嚴禁搭「空港快速 (Haneda Express)」（直達濱松町、不停天王洲アイル）**，必須搭**「區間快速」或「普通」**（`14–17 分`）至天王洲アイル → 由**南口**出閘步行過路口 `6–10 分`（推大行李預留 10 分）進臨海線 **2番線（新木場方向）**：1 站至東京電訊港（IC ¥546 / 紙票 ¥550，寄放大型行李於站內置物櫃並逛 DiverCity）；2 站至國際展示場（IC ¥660 / 紙票 ¥670，步行 `3–7 分`進 Tokyo Big Sight 南展館 EXPO 領物資，週四開至 21:00／領物資至 20:30，**必帶實體護照＋交換 QR**）。
+  - **抵台場標準定案時間**：**`14:20`**（`14:20–15:45` 實質停留約 85 分；`15:45` 準時取行李步行至お台場海浜公園站搭百合海鷗號轉淺草線赴飯店，`16:35` 辦理入住）。
 - **餐飲原則**：非油炸、無生冷、有蔬菜沙拉；無訂位店於開門第一波離峰入座；午餐 `≤ NT$500/人`、晚餐 `≤ NT$1,000/人`；`3/6(六)` 兩餐為熱食高碳水肝醣超補。
 - **採買與退稅重點**：
   - **adidas Adizero**：鎖定後腰 3 口袋 `KU8449`（RUN EVO ¥12,100）與 `IX8976`（コントロール ¥15,400），本鄉 `STEP SPORTS`（0% 費免稅＋5–7% 券）與 `MIYASHITA PARK` 首選。

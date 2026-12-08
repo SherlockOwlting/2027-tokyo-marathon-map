@@ -1114,12 +1114,12 @@ __LEAFLET_JS__
             lat: 35.7138, lng: 139.7773
           },
           {
-            time: "19:05", name: "御徒町泳具藥妝商圈", query: "スポーツジュエン アメ横館 上野",
-            dockTitleHtml: pLink("御徒町泳具藥妝商圈", "スポーツジュエン アメ横館 上野"),
-            desc: "Sports Juen 泳具(19:30關)、OS Drug(19:45關)、mont-bell、UNIQLO、多慶屋",
+            time: "19:05", name: "御徒町泳具藥妝＆Seria 上野丸井", query: "スポーツジュエン アメ横館 上野",
+            dockTitleHtml: `${pLink("御徒町泳具藥妝商圈", "スポーツジュエン アメ横館 上野")}＆${pLink("Seria 上野丸井 7F", "Seria 上野マルイ店")}`,
+            desc: "Sports Juen(19:30關)、OS Drug(19:45關)、Seria 上野丸井 7F(20:00關)、mont-bell、UNIQLO、多慶屋",
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">衝刺順序 ①（最先關）：</span>${pLink("Sports Juen アメ横館", "スポーツジュエン アメ横館 上野")}（<strong>19:30 關</strong>，買日牌 arena / Mizuno / SWANS 免費 App 9 折＋免稅；旁 ${pLink("BENEX 館", "スポーツジュエン BENEX館 上野")} 3F 可看 Adizero）→ ${pLink("OS Drug 上野店", "OSドラッグ 上野店")}（<strong>19:45 關</strong>，現金含稅常比大店退稅便宜）。</li>
-              <li><span class="dock-k">衝刺順序 ②：</span>${pLink("mont-bell 御徒町", "mont-bell 御徒町")}（PIE VAT 扣約 2.5%–3%，可先裝 App）→ ${pLink("UNIQLO 吉池", "UNIQLO Okachimachi Yoshiike")}（21:00 關，J-TaxRefund 抽退稅額約 10%）→ ${pLink("多慶屋 御徒町", "多慶屋 御徒町")}（22:00+，5–7% 券＋<strong>0% 退稅手續費</strong>）。20:30 搭 JR 回淺草橋（¥160）。</li>
+              <li><span class="dock-k">衝刺順序 ②（文具＋御徒町）：</span>${pLink("Seria 上野丸井 7F", "Seria 上野マルイ店")}（<strong>20:00 關</strong>，日本限定高質感 ¥110 文具手帳與收納，不退稅）→ ${pLink("mont-bell 御徒町", "mont-bell 御徒町")}（PIE VAT 扣約 2.5%–3%）→ ${pLink("UNIQLO 吉池", "UNIQLO Okachimachi Yoshiike")}（21:00 關，J-TaxRefund 抽 10%）→ ${pLink("多慶屋 御徒町", "多慶屋 御徒町")}（22:00+，5–7% 券＋<strong>0% 退稅費</strong>）。20:30 搭 JR 回淺草橋（¥160）。</li>
             </ul>`,
             lat: 35.7074, lng: 139.7747
           },
@@ -1163,10 +1163,10 @@ __LEAFLET_JS__
           {
             time: "12:15", name: "晴空塔展望台＆Solamachi", query: "Tokyo Skytree",
             dockTitleHtml: `${pLink("晴空塔展望台", "Tokyo Skytree")}＆${pLink("Solamachi", "Tokyo Solamachi")}`,
-            desc: "350m+450m 全景、祇園辻利抹茶",
+            desc: "350m+450m 全景、1F NATURAL KITCHEN &、東館 3F 3COINS、祇園辻利",
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">登塔策略：</span>官網提前 30 天預購「日時指定券」（省 ¥500/人，套票約 ¥3,000–¥4,800），4F 掃 QR 免排購票直上 350m+450m（電梯預留 5–15 分）。</li>
-              <li><span class="dock-k">Solamachi 購物：</span>專攻晴空塔限定外盒（晴空戀巧、Tokyo Banana 限定盒、Sugar Butter Tree 聯名）與 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")}（常態伴手禮留 D5 羽田買免稅 95 折更輕便）。</li>
+              <li><span class="dock-k">Solamachi 購物：</span>逛 ${pLink("1F NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")}（¥110 起高品味鄉村雜貨）與 ${pLink("東館 3F 3COINS", "3COINS 東京ソラマチ店")}（¥330 日系生活文具），再買晴空塔限定外盒（晴空戀巧、Tokyo Banana 限定盒、Sugar Butter Tree 聯名）與 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")}（常態伴手禮留 D5 羽田買免稅 95 折更輕便）。</li>
             </ul>`,
             lat: 35.7101, lng: 139.8107
           },
@@ -1274,10 +1274,10 @@ __LEAFLET_JS__
             lat: 35.6901, lng: 139.6976
           },
           {
-            time: "17:50", name: "新宿 Alpen・adidas → 19:45 返房", query: "Alpen TOKYO Shinjuku",
-            dockTitleHtml: `${pLink("新宿 Alpen TOKYO", "Alpen TOKYO Shinjuku")}・${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")} → 19:45 返${pLink("飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            desc: "逛 10 層旗艦館、補明日早餐後 19:45 早休",
-            dockDescHtml: `飯後逛 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")}（至 22:00，觀光 5% 券＋Smart Detax 約 2% 手續費）與 ${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}，搭 JR 總武線一班車 18 分直達淺草橋（¥210），出 A1 至 ${pLink("まいばすけっと 淺草橋1丁目店", "まいばすけっと 浅草橋1丁目店")}（07:00–23:00）買明日早餐香蕉/飯糰後 19:45 返房整裝。`,
+            time: "17:50", name: "新宿 Alpen・adidas・Seria → 19:45 返房", query: "Alpen TOKYO Shinjuku",
+            dockTitleHtml: `${pLink("新宿 Alpen TOKYO", "Alpen TOKYO Shinjuku")}・${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}・${pLink("Seria 新宿丸井 Annex", "Seria 新宿マルイアネックス店")} → 19:45 返${pLink("飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "逛 10 層旗艦館、Seria 丸井 Annex 4F(20:00關)，補早餐後 19:45 早休",
+            dockDescHtml: `飯後逛 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")}（至 22:00，觀光 5% 券＋Smart Detax 約 2% 手續費）、${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}，並步行 3 分至 ${pLink("Seria 新宿丸井 Annex 4F", "Seria 新宿マルイアネックス店")}（<strong>20:00 關</strong>，品項極齊的高質感 ¥110 文具雜貨）；搭 JR 總武線 18 分直達淺草橋（¥210），出 A1 至 ${pLink("まいばすけっと 淺草橋1丁目店", "まいばすけっと 浅草橋1丁目店")}（07:00–23:00）買明日早餐香蕉/飯糰後 19:45 返房整裝。`,
             lat: 35.6908, lng: 139.7024
           }
         ]
@@ -1290,12 +1290,12 @@ __LEAFLET_JS__
         color: "#8A4300",
         stops: [
           {
-            time: "07:00", name: "都廳起跑正賽／太太東京站大丸", query: "Tokyo Metropolitan Government Building",
-            dockTitleHtml: `${pLink("都廳起跑正賽", "Tokyo Metropolitan Government Building")}／${pLink("東京車站大丸", "Daimaru Tokyo Department Store")}`,
-            desc: "08:30 寄物截止・09:10 開跑；太太逛一番街大丸", warn: true,
+            time: "07:00", name: "都廳起跑正賽／太太東京站大丸・3COINS", query: "Tokyo Metropolitan Government Building",
+            dockTitleHtml: `${pLink("都廳起跑正賽", "Tokyo Metropolitan Government Building")}／${pLink("東京車站大丸", "Daimaru Tokyo Department Store")}・${pLink("3COINS 八重洲", "3COINS ヤエチカ店")}`,
+            desc: "08:30 寄物截止・09:10 開跑；太太逛一番街、八重洲 3COINS 與大丸", warn: true,
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">跑者時間表：</span>06:00 完食低纖早餐＋配戴 Insta360 GO Ultra（12 分快充艙放腰包）＋帶透明寄物袋＋防寒舊衣；07:00 搭 JR 赴新宿（¥210）；07:40 進${pLink("都廳起點", "Tokyo Metropolitan Government Building")}安檢 → <span class="dock-warn">08:30 寄物截止（嚴禁逾時）</span> → <strong>08:45 起跑區關門</strong> → <strong>09:10 起跑（目標 Sub-330）</strong>。</li>
-              <li><span class="dock-k">太太行程：</span>08:30 起床帶<strong>實體護照＋行動電源</strong>，09:10 出發（¥170）；09:30 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")}（NEWYORK PERFECT CHEESE / Butter Butler）＆一番街動漫街 → 10:00 ${pLink("大丸東京", "Daimaru Tokyo Department Store")}（Global Blue 扣 2.3%，常態伴手禮留 D5 羽田買）；用追蹤 App 掌握配速，12:30 至行幸通迎衝線。</li>
+              <li><span class="dock-k">太太行程：</span>08:30 起床帶<strong>實體護照＋行動電源</strong>，09:10 出發（¥170）；09:30 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")}（NEWYORK PERFECT CHEESE / Butter Butler）＆一番街動漫街 → 10:00 ${pLink("八重洲地下街 3COINS (ヤエチカ店)", "3COINS ヤエチカ店")} ＆ ${pLink("大丸東京", "Daimaru Tokyo Department Store")}（Global Blue 扣 2.3%，常態伴手禮留 D5 羽田買）；用追蹤 App 掌握配速，12:30 至行幸通迎衝線。</li>
             </ul>`,
             lat: 35.6896, lng: 139.6917
           },
@@ -1433,7 +1433,10 @@ __LEAFLET_JS__
         note: "澀谷主攻 RADIO EVA 官方潮牌；秋葉原主攻模型公仔與扭蛋（滿額退稅）。" },
       { item: "STEP SPORTS 能量膠・鹽錠・BCAA", price: "約 ¥3,000（賽用不退稅）", time: "D1 3/4 17:05–17:45",
         shops: pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
-        note: "正賽期間即拆封食用故直接結含稅價不退稅；未用完之液態能量膠返台須放托運行李。" }
+        note: "正賽期間即拆封食用故直接結含稅價不退稅；未用完之液態能量膠返台須放托運行李。" },
+      { item: "日本限定高質感百元／300円文具與生活雜貨 (太太精選)", price: "¥3,300（一般含稅不退稅）", time: "D1 19:05・D2 14:00・D3 17:50・D4 10:00",
+        shops: `${pLink("Seria 上野丸井7F", "Seria 上野マルイ店")} / ${pLink("Solamachi NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")} / ${pLink("Seria 新宿丸井Annex", "Seria 新宿マルイアネックス店")} / ${pLink("東京站 3COINS ヤエチカ", "3COINS ヤエチカ店")}`,
+        note: "Seria（¥110 均一，台灣無分店）主打高顏值日系文具手帳與收納；NATURAL KITCHEN &（¥110 起）與 3COINS（¥330）全在行程商場內零繞路。" }
     ];
 
     const guideModal = document.getElementById("guideModal");
@@ -1544,7 +1547,7 @@ __LEAFLET_JS__
             </ul>
           </div>
           <div class="g-card">
-            <h3>推薦採購清單（13 項參考行情＆指定門市）<span class="g-tag">點擊藍字直開 GMAP</span></h3>
+            <h3>推薦採購清單（14 項參考行情＆指定門市｜合計 ¥253,580 / 退稅後 ¥231,300） <span class="g-tag">點擊藍字直開 GMAP</span></h3>
             <div class="g-kv">
               ${SHOPPING_ITEMS.map((x) => `
                 <div class="g-item-box">
