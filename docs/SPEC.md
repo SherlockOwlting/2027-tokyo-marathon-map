@@ -13,10 +13,13 @@
 | **3** | **Google Drive / Sites** | Drive ID：`13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86`<br>https://drive.google.com/file/d/13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86/view?usp=drivesdk<br>Google Sites：https://sites.google.com/view/2027-tokyo-marathon-map | iCloud 工作區：`2027_tokyo_interactive_map.html` | Google Drive 單檔儲存與 Google Sites 內嵌備份網頁 |
 | **4** | **GitHub Repo / Pages** | Repo：`SherlockOwlting/2027-tokyo-marathon-map`<br>Git Remote：`https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`<br>Pages：https://sherlockowlting.github.io/2027-tokyo-marathon-map/ | Git 倉庫根目錄：<br>`tools/build_real_routes.py`<br>`tools/build_offline_assets.py`<br>`tools/generate_site.py`<br>產出：`index.html`、`sw.js`、`manifest.webmanifest` | 主力手機版單層滿版實軌互動地圖＋PWA 離線手冊（內嵌 Leaflet、OSM/OSRM 實軌、矢量底圖、採購退稅手冊） |
 
-### 雙工作區定位說明（避免兩邊對話覆蓋彼此檔案）
+### 雙工作區與單一真實來源說明（兩邊皆直連同一個 GitHub `main`）
 
-1. **Git 本機開發與網頁發布工作區**：`/Users/sherlock/2027TOKYO`（已初始化 `.git/` 並連結 `origin/main` 與 `gh` CLI `SherlockOwlting`）。負責產生與部署 GitHub Pages 主網站（`index.html` 等檔案）。
-2. **iCloud 跨機 Google 工具腳本工作區**：`~/Library/Mobile Documents/com~apple~CloudDocs/2027TOKYO`（跨 `sherlock` 與 `PC1130401002` 兩台 Mac 同步），存放 `sync_google_sheets.py`、`sync_google_docs.py`、`generate_tokyo_route_map.py` 與 `.xlsx` 匯出檔（不含 `.git/`）。
+本專案已整併為**單一統一 Git 倉庫**（`https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`，`main` 分支），同時收錄 Google 三端腳本／產出與 GitHub Pages PWA 網頁原始碼：
+
+1. **本機 Git 工作區**：`/Users/sherlock/2027TOKYO`（連結 `origin/main` 與選用工具 `gh` CLI `SherlockOwlting`）。
+2. **iCloud 跨機共享工作區**：`~/Library/Mobile Documents/com~apple~CloudDocs/2027TOKYO`（透過 iCloud Drive 跨 `sherlock` 與 `PC1130401002` 兩台 Mac 自動同步），**同樣已初始化 `.git/` 並追蹤同一條 `origin/main`**，同時具備 Google 三端腳本與離線網頁建置工具 `tools/`。
+   *(註：改動前先 `git pull --rebase origin main`，改完後原地重編四端並 `git push origin main`，兩台 Mac 與兩個工作區即可無痛共用同一套最新版本。)*
 
 ---
 
@@ -124,19 +127,22 @@ python3 sync_google_docs.py           # 透過 gdocs 寫入文字、三欄表格
    - 更新內容並測試無誤後執行推送與 Pages 建置確認：
 
 ```bash
-python3 /Users/sherlock/2027TOKYO/tools/build_real_routes.py   # 若有改動點位或路線
-python3 /Users/sherlock/2027TOKYO/tools/generate_site.py
-git -C /Users/sherlock/2027TOKYO add -A
-git -C /Users/sherlock/2027TOKYO commit -m "<描述此次同步變更>"
-git -C /Users/sherlock/2027TOKYO push origin main
+git pull --rebase origin main
+python3 tools/build_real_routes.py   # 若有改動點位或路線
+python3 tools/generate_site.py
+git add -A
+git commit -m "<描述此次同步變更>"
+git push origin main
+# 若環境有安裝 gh CLI，可選擇性確認 Pages 建置狀態（無 gh 不影響自動部署）：
 gh api /repos/SherlockOwlting/2027-tokyo-marathon-map/pages/builds/latest --jq '{status, commit}'
 ```
 
-### 5.3 另一對話從 iCloud 工作夾連結 GitHub 的安全規則
+### 5.3 跨工作區／iCloud 共同 GitHub 同步規則
 
-若在 iCloud 工作區接收到「一併推送至 GitHub」需求：
-- 遠端 Repository 網址固定為 `https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`（分支 `main`）。
-- **嚴禁覆蓋主網站檔案**：推送前必須先 `git fetch origin` 並保留 `origin/main` 上既有的 `index.html`、`sw.js`、`manifest.webmanifest`、`icon-*.png`、`.nojekyll` 與 `tools/*`（或改直接編輯 `/Users/sherlock/2027TOKYO/tools/generate_site.py` 重新建置 `index.html` 再推送）。
+不論在本機 `/Users/sherlock/2027TOKYO` 或 iCloud 工作區 `~/Library/Mobile Documents/com~apple~CloudDocs/2027TOKYO` 執行四端同步：
+- **遠端位置固定**：`https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`（分支 `main`）。
+- **動手前先拉取，禁止強制覆蓋**：編輯前先執行 `git pull --rebase origin main`；修改後於同一工作區重跑對應 Google 同步腳本及 `python3 tools/generate_site.py` 重新產生 `index.html`，再用 `git push origin main` 推送（**嚴禁**使用 `git push --force`，亦不可直接手動覆寫未重編的 `index.html`、`sw.js`、`manifest.webmanifest`、`tools/*`）。
+- **iCloud `.git` 瘦身維護**：在 iCloud 資料夾提交或拉取較多物件後，可執行 `git gc --prune=now` 將鬆散物件打包，減少 iCloud Drive 小檔同步負擔。`gh` CLI 僅為查詢 Pages 狀態之選用工具，缺少 `gh` 時直接 `git push origin main` 仍會觸發 GitHub Pages 自動部署。
 
 ---
 
@@ -167,4 +173,4 @@ gh api /repos/SherlockOwlting/2027-tokyo-marathon-map/pages/builds/latest --jq '
 1. ✅ **更新端點 1（Google Sheets）**：更新 `sync_google_sheets.py` → 通過雙表一致與禁止字眼驗證 → 寫入 `1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E` → 匯出 `.xlsx` 驗證 `D41 == 0`、`R32:R38` 全符合、`#FFFFFF` 純白與 `>= 12pt`。
 2. ✅ **更新端點 2（Google Docs）**：更新 `generate_tokyo_route_map.py`（若路線/地名變動）＋ `sync_google_docs.py` → 同步 `1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8` → 確認單頁橫式 A4 不溢頁。
 3. ✅ **更新端點 3（Google Drive / Sites）**：更新 `2027_tokyo_interactive_map.html` → 覆寫 Drive ID `13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86`（並確認 Google Sites 內嵌）。
-4. ✅ **更新端點 4（GitHub Repo ＋ GitHub Pages）**：視需要重建 `tools/build_real_routes.py` → 執行 `tools/generate_site.py` 產出新版 `index.html`（含離線 PWA 與手冊）→ commit 並 push 至 `https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git` (`main`) → 確認 Pages 建置為 `built`。
+4. ✅ **更新端點 4（GitHub Repo ＋ GitHub Pages）**：先 `git pull --rebase origin main` → 視需要重建 `tools/build_real_routes.py` → 執行 `tools/generate_site.py` 產出新版 `index.html`（含離線 PWA 與手冊）→ commit 並 `git push origin main` 至 `https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git` → 若有安裝 `gh` 可確認 Pages 建置為 `built`。

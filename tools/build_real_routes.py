@@ -5,10 +5,11 @@ import os
 import urllib.parse
 import urllib.request
 
-CACHE_DIR = "/Users/sherlock/2027TOKYO/tools/tracks_cache"
-WALK_CACHE_FILE = "/Users/sherlock/2027TOKYO/tools/walk_cache.json"
-OUT_JSON = "/Users/sherlock/2027TOKYO/tools/routes_bundle.json"
-STATIONS_FILE = "/Users/sherlock/2027TOKYO/tools/osm_stations.json"
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+CACHE_DIR = os.path.join(TOOLS_DIR, "tracks_cache")
+WALK_CACHE_FILE = os.path.join(TOOLS_DIR, "walk_cache.json")
+OUT_JSON = os.path.join(TOOLS_DIR, "routes_bundle.json")
+STATIONS_FILE = os.path.join(TOOLS_DIR, "osm_stations.json")
 
 
 def haversine_m(lat1, lon1, lat2, lon2):

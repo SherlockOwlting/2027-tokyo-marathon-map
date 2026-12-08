@@ -1,11 +1,15 @@
 """Generate self-contained offline-capable 2027 Tokyo Marathon interactive itinerary map."""
 
 import json
+import os
 
-ROUTES = json.load(open("/Users/sherlock/2027TOKYO/tools/routes_bundle.json", encoding="utf-8"))
-OFFLINE_BASE = json.load(open("/Users/sherlock/2027TOKYO/tools/offline_basemap.json", encoding="utf-8"))
-LEAFLET_CSS = open("/Users/sherlock/2027TOKYO/tools/vendor/leaflet.inline.css", encoding="utf-8").read()
-LEAFLET_JS = open("/Users/sherlock/2027TOKYO/tools/vendor/leaflet.js", encoding="utf-8").read().replace("</script>", "<\\/script>")
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(TOOLS_DIR)
+
+ROUTES = json.load(open(os.path.join(TOOLS_DIR, "routes_bundle.json"), encoding="utf-8"))
+OFFLINE_BASE = json.load(open(os.path.join(TOOLS_DIR, "offline_basemap.json"), encoding="utf-8"))
+LEAFLET_CSS = open(os.path.join(TOOLS_DIR, "vendor", "leaflet.inline.css"), encoding="utf-8").read()
+LEAFLET_JS = open(os.path.join(TOOLS_DIR, "vendor", "leaflet.js"), encoding="utf-8").read().replace("</script>", "<\\/script>")
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -2378,5 +2382,6 @@ out = (
     .replace("__ROUTES_JSON__", routes_json)
     .replace("__OFFLINE_BASE_JSON__", offline_base_json)
 )
-open("/Users/sherlock/2027TOKYO/index.html", "w", encoding="utf-8").write(out)
-print("Generated /Users/sherlock/2027TOKYO/index.html size=", len(out.encode("utf-8")), "bytes")
+out_path = os.path.join(ROOT_DIR, "index.html")
+open(out_path, "w", encoding="utf-8").write(out)
+print(f"Generated {out_path} size=", len(out.encode("utf-8")), "bytes")

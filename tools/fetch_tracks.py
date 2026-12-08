@@ -4,7 +4,7 @@ import time
 import urllib.parse
 import urllib.request
 
-CACHE_DIR = "/Users/sherlock/2027TOKYO/tools/tracks_cache"
+CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tracks_cache")
 os.makedirs(CACHE_DIR, exist_ok=True)
 
 RELS = {

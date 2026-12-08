@@ -6,8 +6,8 @@ import os
 import struct
 import zlib
 
-TOOLS_DIR = "/Users/sherlock/2027TOKYO/tools"
-ROOT_DIR = "/Users/sherlock/2027TOKYO"
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(TOOLS_DIR)
 RAW_GEO_FILE = os.path.join(TOOLS_DIR, "offline_geo_raw.json")
 OUT_BASEMAP = os.path.join(TOOLS_DIR, "offline_basemap.json")
 LEAFLET_CSS_RAW = os.path.join(TOOLS_DIR, "vendor/leaflet.css")
