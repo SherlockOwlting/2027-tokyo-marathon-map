@@ -1,0 +1,165 @@
+# 2027 東京馬拉松五日行程四端同步規格書 (SPEC)
+
+本文件為本專案唯一權威規範，完整定義 **三個 Google 線上服務 ＋ GitHub Repository／Pages** 的架構、ID／網址、單一真實來源（SSOT）腳本、業務規則與同步作業流程。任何新對話在接收新需求時，皆須依本規格書同步輸出至全部端點。
+
+---
+
+## 1. 四端同步架構總覽（3 個 Google 服務 ＋ GitHub）
+
+| 序號 | 平台 / 服務 | 識別碼與線上連結 | 權威腳本 / 產出檔案 | 主要用途 |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | **Google Sheets** | ID：`1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E`<br>https://docs.google.com/spreadsheets/d/1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E/edit?gid=0#gid=0 | iCloud 工作區：`sync_google_sheets.py`<br>同步匯出：`2027_東京馬拉松_五日行程與預算表_線上同步版.xlsx` | 雙人五日行程細流、跨表預算總覽、14 項採購與退稅實算、餐廳訂位指南 |
+| **2** | **Google Docs** | ID：`1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8`<br>https://docs.google.com/document/d/1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8/edit | iCloud 工作區：<br>`generate_tokyo_route_map.py`<br>`sync_google_docs.py`<br>`2027_tokyo_route_map_portrait.png` | 橫式 A4 單頁三欄列印精華版（左 Day 1–2｜中直式省墨地圖｜右 Day 3–5） |
+| **3** | **Google Drive / Sites** | Drive ID：`13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86`<br>https://drive.google.com/file/d/13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86/view?usp=drivesdk<br>Google Sites：https://sites.google.com/view/2027-tokyo-marathon-map | iCloud 工作區：`2027_tokyo_interactive_map.html` | Google Drive 單檔儲存與 Google Sites 內嵌備份網頁 |
+| **4** | **GitHub Repo / Pages** | Repo：`SherlockOwlting/2027-tokyo-marathon-map`<br>Git Remote：`https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`<br>Pages：https://sherlockowlting.github.io/2027-tokyo-marathon-map/ | Git 倉庫根目錄：<br>[tools/build_real_routes.py](../tools/build_real_routes.py)<br>[tools/build_offline_assets.py](../tools/build_offline_assets.py)<br>[tools/generate_site.py](../tools/generate_site.py)<br>產出：[index.html](../index.html)、[sw.js](../sw.js)、[manifest.webmanifest](../manifest.webmanifest) | 主力手機版單層滿版實軌互動地圖＋PWA 離線手冊（內嵌 Leaflet、OSM/OSRM 實軌、矢量底圖、採購退稅手冊） |
+
+### 雙工作區定位說明（避免兩邊對話覆蓋彼此檔案）
+
+1. **Git 本機開發與網頁發布工作區**：`/Users/sherlock/2027TOKYO`（已初始化 `.git/` 並連結 `origin/main` 與 `gh` CLI `SherlockOwlting`）。負責產生與部署 GitHub Pages 主網站（`index.html` 等檔案）。
+2. **iCloud 跨機 Google 工具腳本工作區**：`~/Library/Mobile Documents/com~apple~CloudDocs/2027TOKYO`（跨 `sherlock` 與 `PC1130401002` 兩台 Mac 同步），存放 `sync_google_sheets.py`、`sync_google_docs.py`、`generate_tokyo_route_map.py` 與 `.xlsx` 匯出檔（不含 `.git/`）。
+
+---
+
+## 2. 端點 1｜Google Sheets 詳細規格
+
+### 2.1 四張工作表 `sheetId` 與職責
+
+| 分頁順序 | 工作表名稱 | `sheetId` | 職責與連動契約 |
+| :--- | :--- | :--- | :--- |
+| 0 | `行程細流` | `1290602090` | **太太專屬行程**（含 3/6 飯店睡飽、3/7 東京車站大丸與八重洲 3COINS、3/7 餐後直回飯店早休；第 1 分頁預設列印用） |
+| 1 | `行程細流(跑者版)` | `0` | **跑者行程**（含 3/6 皇居試跑、3/7 07:00 赴都廳起點與正賽、3/7 淺草 ROCKZA） |
+| 2 | `記帳與預算總覽` | `1` | 參數設定（`B5=0.22`、`B6=1.5%`、`B7=2`）、直接加總雙表、正餐合規檢核（`R32:R38`）與 0 差額對帳（`D41 == 0`） |
+| 3 | `採購與訂位清單` | `2` | 退稅與羽田守則、採買行情參考（不入旅費預算）與餐廳免費線上訂位指南 |
+
+*(註：`sync_google_sheets.py` 執行時會透過 `resolve_live_sheet_titles()` 即時查詢各 `sheetId` 線上名稱產生跨表公式，避免重新命名分頁導致公式斷鏈。)*
+
+### 2.2 雙表分流與絕對同步鐵律
+
+**鐵律：除了下表明確定義的 3 處分流時段外，`行程細流`（太太專屬）與 `行程細流(跑者版)` 的其餘所有日期、時間、類別、地點、超連結、行程與動線、備註、抹茶/動漫及日圓金額，在未來任何修改時都必須保持 100% 絕對同步。**
+
+| 日期與時段 | `行程細流(跑者版)`（`sheetId=0`） | `行程細流`（`sheetId=1290602090`，太太專屬） |
+| :--- | :--- | :--- |
+| **3/6(六) 07:00 - 09:00** | 皇居外苑 & 跑者驛站試跑 5km（`¥1,000`）→ 半藏門搭車至外苑前會合（`¥200`） | Belmont Hotel 飯店睡到飽休息（`¥0`）→ 淺草橋搭車至外苑前會合（`¥210`） |
+| **3/7(日) 06:00 - 12:45** | 06:00 賽前早餐整備（`¥0`）→ 07:00 淺草橋搭 JR 赴新宿/都廳（`¥210`）→ 07:40 都廳安檢・08:30 寄物截止・08:45 關門整列（`¥0`）→ 09:10 東馬正賽（都廳 → 東京車站，`¥0`） | 06:30–09:10 飯店補眠整裝（`¥0`）→ 09:10 淺草橋赴東京站車資（`¥170`）＋東京車站一番街 / Gift Palette / 八重洲地下街 3COINS / 大丸東京百貨，12:30 至行幸通會合（`¥0`） |
+| **3/7(日) 19:55 - 23:05** | 19:55 上野搭銀座線赴淺草（`¥180`）→ 20:25–22:20 淺草 ROCKZA 第 4 回公演（`¥6,000`）→ 22:20 淺草搭淺草線返淺草橋（`¥180`）→ 22:50 柳橋 7-11 宵夜補給（`¥0`） | 19:55 晚餐後由上野直搭 JR 返淺草橋 Belmont Hotel（`¥160`）→ 20:20–20:40 順逛柳橋 7-11 補給後回房泡澡早休（`¥0`） |
+
+*(程式檢查：透過 `sync_google_sheets.py` 內的 `assert_dual_sheet_parity()` 與 `FORBIDDEN_CHANGE_NARRATION` 強制驗證。)*
+
+### 2.3 試算表省墨視覺與禁止字眼規範
+
+- **禁止保留更動敘述**：儲存格禁止出現 `移至`、`移入`、`調至`、`調來`、`原本`、`取代`、`免繞`、`不再`、`實查`、`差異`、`改訂`、`改為`、`排入` 等字眼，只留最後定案結果。
+- **極致省墨純白底 (`#FFFFFF`) 與 5 階高對比深色字體**：
+  - 所有儲存格背景固定 `#FFFFFF`（禁止灰底／黑底填滿）。
+  - 純黑 `#000000`：內文／時間／金額。
+  - 深海軍藍 `#0F2C59`：標題（`16pt`）、日標題（`14pt`）、表頭（`12pt`）、地點首行、小計總計。
+  - 統一超連結鈷藍 `#0B5394`（粗體底線）：全表所有可點擊連結。
+  - 沉穩深酒紅 `#8B1E24`（粗體底線）：截止時間、預約與退稅關鍵警示。
+  - 深松墨綠 `#145A32`：飲食與抹茶/動漫標籤、優惠與合規狀態；副標題用 `#2B3A4A`。
+- **可印寬度與字級**：內文最低 `12pt`，列高至少 `54px`，總寬 `~1,290–1,310px` 適配橫式 A4 單頁寬度。
+
+### 2.4 Google Sheets 同步指令（CLI：`gsheets`）
+
+```bash
+# 於 iCloud 工具目錄執行（搭配既有 .venv）
+python3 sync_google_sheets.py
+gsheets mutate raw-batch 1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E -f google_sheets_sync_batch.json
+gsheets readonly export 1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E ./2027_東京馬拉松_五日行程與預算表_線上同步版.xlsx --format xlsx
+```
+
+---
+
+## 3. 端點 2｜Google Docs 詳細規格
+
+- **文件 ID**：`1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8`
+- **版面與字體契約**：
+  - 嚴格 **單頁橫式 A4**（`841.89 x 595.28 pt`），四邊窄邊距（上 `14pt`、下 `12pt`、左 `16pt`、右 `16pt`），`100%` 純白底 `#FFFFFF`。
+  - **1×3 無底色三欄架構**（欄寬 `[254, 294, 260]` pt）：左欄 `Day 1–2`｜中欄直式省墨地圖（嵌入尺寸 `282 x 470 pt`）｜右欄 `Day 3–5`。
+  - 字型：`Noto Sans TC`；頂部主標題與每日標題 **粗體 `13pt` 加底線**；行程條列 **標準 `11pt`**（僅「嚴守」開門死線使用粗體 `#8B1E24`）；五日代表色對齊地圖配色（D1 `#0F2C59`、D2 `#145A32`、D3 `#8B1E24`、D4 `#8A4300`、D5 `#5B2C6F`）。
+- **同步指令（CLI：`gdocs`）**：
+
+```bash
+python3 generate_tokyo_route_map.py   # 更新 2027_tokyo_route_map_portrait.svg / .png
+python3 sync_google_docs.py           # 透過 gdocs 寫入文字、三欄表格與精準尺寸插圖
+# 修改後須匯出 PDF 或目視確認嚴格維持 1 頁不溢頁
+```
+
+---
+
+## 4. 端點 3｜Google Drive / Google Sites 詳細規格
+
+- **Google Drive 檔案 ID**：`13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86`
+- **對應檔案**：`2027_tokyo_interactive_map.html`（單頁純 HTML，Leaflet 互動地圖）
+- **Google Sites 網站**：https://sites.google.com/view/2027-tokyo-marathon-map
+- **同步方式與注意事項**：
+  - Google Sites 本身無公開 REST 寫入 API；若需維持 Drive 備份與 Sites 內嵌頁同步，更新 `2027_tokyo_interactive_map.html` 後透過 `gdrive` 工具覆寫 File ID `13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86`（或於 Google Sites 編輯器重新貼上嵌入碼）。
+  - ⚠️ Google Sites 會強制套用兩層 `iframe` 與左下角平台 `(i)` 按鈕，手機實戰操作已改以 **端點 4（GitHub Pages PWA）** 為主力入口。
+
+---
+
+## 5. 端點 4｜GitHub Repository ＋ GitHub Pages 詳細規格
+
+- **Repository**：`https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`（預設分支 `main`，含 `.nojekyll`）
+- **GitHub Pages 線上網址**：https://sherlockowlting.github.io/2027-tokyo-marathon-map/
+- **GitHub CLI（`gh`）登入帳號**：`SherlockOwlting`
+
+### 5.1 檔案架構與建置管線
+
+| 檔案 / 腳本 | 職責 | 何時執行 |
+| :--- | :--- | :--- |
+| [tools/fetch_tracks.py](../tools/fetch_tracks.py) | 透過 Overpass API 快取東京各鐵道線真實幾何至 `tools/tracks_cache/` | 僅新增未快取的鐵道線時執行 |
+| [tools/build_real_routes.py](../tools/build_real_routes.py) | 結合 OSM 鐵道 Dijkstra ＋ OSRM 街道步行 ＋ 東馬官方賽道waypoints，編譯出 `tools/routes_bundle.json` | 行程站點座標、先後順序或路線變更時執行 |
+| [tools/build_offline_assets.py](../tools/build_offline_assets.py) | 簡化東京灣海岸線/河川/公園為 `tools/offline_basemap.json`、清理 Leaflet CSS 圖片引用、產生 `icon-192.png`／`icon-512.png` | 僅需更新離線底圖輪廓或 PWA 圖示時執行 |
+| [tools/generate_site.py](../tools/generate_site.py) | 將 `LEAFLET_CSS`、`LEAFLET_JS`、`routes_bundle.json`、`offline_basemap.json`、五日 `ITINERARY`、站點 `dockDescHtml` 與 4 分頁 `攻略手冊` 編譯進單一 `index.html` | **每次文字、時間、店家、攻略、連結或介面變更時必執行** |
+| [sw.js](../sw.js) ＋ [manifest.webmanifest](../manifest.webmanifest) | PWA Service Worker 快取（快取首頁、`manifest`、圖示及 `tile.openstreetmap.org` CORS 圖磚） | 若更改檔案清單或強制升版快取時同步調整 `APP_CACHE` 版號 |
+
+### 5.2 GitHub Pages UI 與離線 PWA 鐵律
+
+1. **單層滿版無 `(i)` 介面**：手機版採 `100dvh` 單層視窗（上方天數按鈕＋`攻略手冊`／`離線圖磚` ＋ 可拖曳 `#splitter` 控制地圖比例 ＋ 底部極簡可滑動清單）。
+2. **文字行程區極簡原則**：下方／兩側列表維持「時間 ＋ `編號. 名稱` ＋ `(簡述)`」格式，列表內連結與卡片雜訊維持 `0`。
+3. **詳細對話框 (`#focusDock`)**：手機停靠於 `#splitter` 正下方、桌機停靠於地圖右下角（不遮擋路線亦不壓縮地圖）；顯示來程 (`#0284C7` 藍線) ＋ 當站攻略（所有具體店家皆加上 `#0B5394` 深鈷藍底線直開 Google Maps）＋ 去程 (`#EA580C` 橘線)，路線說明本身可直接點擊導航 `google.com/maps/dir`。
+4. **完全離線運作契約**：
+   - `index.html` 不可依賴外部 CDN（Leaflet CSS/JS 必須內嵌）。
+   - `L.tileLayer` 必須設定 `crossOrigin: "anonymous"` 與透明 `errorTileUrl`，使斷網或無圖磚處自動顯示下方 `zIndex=150` 之東京矢量底圖。
+   - 更新內容並測試無誤後執行推送與 Pages 建置確認：
+
+```bash
+python3 /Users/sherlock/2027TOKYO/tools/build_real_routes.py   # 若有改動點位或路線
+python3 /Users/sherlock/2027TOKYO/tools/generate_site.py
+git -C /Users/sherlock/2027TOKYO add -A
+git -C /Users/sherlock/2027TOKYO commit -m "<描述此次同步變更>"
+git -C /Users/sherlock/2027TOKYO push origin main
+gh api /repos/SherlockOwlting/2027-tokyo-marathon-map/pages/builds/latest --jq '{status, commit}'
+```
+
+### 5.3 另一對話從 iCloud 工作夾連結 GitHub 的安全規則
+
+若在 iCloud 工作區接收到「一併推送至 GitHub」需求：
+- 遠端 Repository 網址固定為 `https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`（分支 `main`）。
+- **嚴禁覆蓋主網站檔案**：推送前必須先 `git fetch origin` 並保留 `origin/main` 上既有的 `index.html`、`sw.js`、`manifest.webmanifest`、`icon-*.png`、`.nojekyll` 與 `tools/*`（或改直接編輯 `/Users/sherlock/2027TOKYO/tools/generate_site.py` 重新建置 `index.html` 再推送）。
+
+---
+
+## 6. 核心旅遊、採買與退稅業務定案參數（全域共用）
+
+- **旅遊期間與住宿**：`2027/3/4(四)–3/8(一)` 5 天 4 夜，淺草橋 **Belmont Hotel Tokyo**（`〒111-0052 東京都台東区柳橋 1-2-8`，已全額付清）。
+- **四晚超商／超市不重複**：`3/4` 全家台東柳橋一丁目店 → `3/5` マルエツ プチ柳橋二丁目店 → `3/6` まいばすけっと淺草橋1丁目店 → `3/7` 7-11 台東柳橋1丁目店。
+- **D1 羽田抵台場實務基準**：CI 220 `13:00` 準時著陸 T3 → 通關等行李與步至單軌合計 `35–50 分`（約 `13:40–13:55` 到 2F 閘口；Apple Pay Suica 或閘口旁紅色 Welcome Suica 機／藍白售票機）→ 上 3F `2番線` 搭區間快速或普通（❌ 勿搭不停天王洲的空港快速）→ 天王洲アイル南口轉臨海線 `2番線` → **`14:20` 實務抵台場**（領物資與逛鋼彈後 `15:45` 取行李赴飯店）。
+- **餐飲原則**：非油炸、無生冷、有蔬菜沙拉；無訂位店於開門第一波離峰入座；午餐 `≤ NT$500/人`、晚餐 `≤ NT$1,000/人`；`3/6(六)` 兩餐為熱食高碳水肝醣超補。
+- **採買與退稅重點**：
+  - **adidas Adizero**：鎖定後腰 3 口袋 `KU8449`（RUN EVO ¥12,100）與 `IX8976`（コントロール ¥15,400），本鄉 `STEP SPORTS`（0% 費免稅＋5–7% 券）與 `MIYASHITA PARK` 首選。
+  - **226 三鐵／北高車褲**：D4 `Y's Road 新橋三鐵館`（2XU Aero 9" 約 ¥19,580、HUUB Long Course 約 ¥14,300、PEARL iZUMi T230MEGA II 約 ¥15,400），全店免稅＋5–8% 觀光條碼券。
+  - **Oakley / Meta**：D3 `Oakley 原宿直營店` 試戴 Low Bridge Fit 亞洲版；AI 款（Vanguard ¥96,580 起 / HSTN ¥77,220 起）台灣無本地保固且具 AI 區域與英文語音限制。
+  - **日牌泳具**：僅推日牌（`arena`、`Mizuno`、`SWANS`、`VIEW`），**排除台灣品牌**；D1 `19:30` 關門的 `Sports Juen` 列為晚餐後第一優先。
+  - **文具生活雜貨**：`Seria 上野丸井 7F`（D1 19:05，20:00關）、Solamachi `1F NATURAL KITCHEN & / 3F 3COINS`（D2 14:00）、`Seria 新宿丸井 Annex 4F`（D3 17:50，20:00關）、東京站 `八重洲地下街 3COINS ヤエチカ店`（D4 10:00 太太路線）。
+  - **2026 先付後退制度**：D5 `10:15` 必須先於羽田 T3 出發大廳 3F 自助退稅機刷護照取得綠燈，再去託運行李；伴手禮優先於 `TIAT` 網站事前預約享免稅再 95 折，可自帶空保冷袋過安檢但保冷劑禁隨身須於安檢後購買。
+
+---
+
+## 7. 標準四端同步作業流程 (Checklist)
+
+每次收到新需求時，按下列步驟執行並全數核對：
+
+1. ✅ **更新端點 1（Google Sheets）**：更新 `sync_google_sheets.py` → 通過雙表一致與禁止字眼驗證 → 寫入 `1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E` → 匯出 `.xlsx` 驗證 `D41 == 0`、`R32:R38` 全符合、`#FFFFFF` 純白與 `>= 12pt`。
+2. ✅ **更新端點 2（Google Docs）**：更新 `generate_tokyo_route_map.py`（若路線/地名變動）＋ `sync_google_docs.py` → 同步 `1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8` → 確認單頁橫式 A4 不溢頁。
+3. ✅ **更新端點 3（Google Drive / Sites）**：更新 `2027_tokyo_interactive_map.html` → 覆寫 Drive ID `13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86`（並確認 Google Sites 內嵌）。
+4. ✅ **更新端點 4（GitHub Repo ＋ GitHub Pages）**：視需要重建 `tools/build_real_routes.py` → 執行 `tools/generate_site.py` 產出新版 `index.html`（含離線 PWA 與手冊）→ commit 並 push 至 `https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git` (`main`) → 確認 Pages 建置為 `built`。
