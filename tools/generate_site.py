@@ -1086,6 +1086,7 @@ __LEAFLET_JS__
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">行李與動線：</span>先將大行李暫寄${pLink("東京電訊港站大型置物櫃", "Tokyo Teleport Station")}（改札內外皆有）轉臨海線 1 站至${pLink("國際展示場站", "Kokusai-Tenjijo Station")}（步 3–7 分）進 ${pLink("Tokyo Big Sight 南展館", "Tokyo Big Sight")} 領物資（週四 10:00–21:00，領物資至 20:30；<strong>務必攜帶實體護照＋報到交換 QR</strong>）。</li>
               <li><span class="dock-k">順遊與撤離：</span>領完回${pLink("DiverCity", "DiverCity Tokyo Plaza")} 看 2F ${pLink("獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}／7F 鋼彈基地（鄰近另有有明 ${pLink("small worlds EVA 彈射台", "SMALL WORLDS TOKYO")}）。<strong>15:45 準時取行李</strong>步往${pLink("お台場海浜公園站", "Odaiba-kaihinkoen Station")}搭百合海鷗號赴飯店（約 ¥550）。</li>
+              <li><span class="dock-k">計程車備案：</span>若逾 16:00 遇下班尖峰，可直接至 DiverCity 1F 排班站（挑 JPN TAXI 免迎車費，約 <strong>¥5,300–¥5,800</strong>）或以 <strong>GO / Uber</strong> 叫車（約 <strong>¥5,800–¥6,400</strong>，走首都高另加 ETC 約 ¥500–¥700），22–35 分直達飯店（出示地址：<code>東京都台東区柳橋1-2-8 ベルモントホテル</code>）。</li>
             </ul>`,
             lat: 35.6298, lng: 139.7755
           },
@@ -1612,7 +1613,7 @@ __LEAFLET_JS__
               <li><strong>13:00 著陸 → 13:40–13:55 進單軌：</strong>下機入境證照（15–25 分，備妥 Visit Japan Web QR）＋等行李與海關（15–25 分）＋出 2F 入境大廳直行 2–3 分抵單軌 2F 閘口。</li>
               <li><strong>買票／IC 卡：</strong>有 <strong>Apple Pay Suica</strong> 直接感應進閘。若需購實體票或卡，2F 單軌閘口旁即有<strong>紅色 Welcome Suica 專用發賣機</strong>（免押金，可用現金／信用卡）、一般藍白購票機與 JR EAST 服務中心。</li>
               <li><strong>乘車月台與警告：</strong>上 <strong>3F「2番線（濱松町方向）」</strong>，<span style="color:#B91C1C;font-weight:800;">千萬勿搭「空港快速」（過站不停天王洲アイル）</span>；搭<strong>區間快速或普通</strong> 14–17 分抵天王洲アイル → <strong>南口</strong>出閘過路口走 6–10 分 → 轉<strong>臨海線 2 番線（新木場行）</strong>：1 站東京電訊港（IC ¥546 / 紙票 ¥550，寄行李、DiverCity）或 2 站國際展示場（IC ¥660 / 紙票 ¥670，步 3–7 分進 Big Sight EXPO；須帶護照＋QR，領至 20:30）。</li>
-              <li><strong>14:20–15:45 停留台場（約 85 分）：</strong>領物資與看鋼彈後，15:45 準時取行李搭百合海鷗號轉淺草線 16:35 抵飯店入住。</li>
+              <li><strong>14:20–15:45 停留台場（約 85 分）：</strong>領物資與看鋼彈後，15:45 準時取行李搭百合海鷗號轉淺草線 16:35 抵飯店入住；若逾 16:00 遇下班尖峰，可搭計程車 22–35 分直達飯店（DiverCity 1F 排班站挑 JPN TAXI 約 ¥5,300–¥5,800、GO/Uber 約 ¥5,800–¥6,400；走首都高另加 ETC 約 ¥500–¥700）。</li>
             </ul>
           </div>
           <div class="g-card">
