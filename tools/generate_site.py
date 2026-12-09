@@ -221,7 +221,7 @@ __LEAFLET_CSS__
 
     .day-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
@@ -231,11 +231,22 @@ __LEAFLET_CSS__
 
     .day-title {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
       font-size: 14px;
+      line-height: 1.38;
       font-weight: 800;
       color: var(--c);
+      min-width: 0;
+    }
+
+    .day-title-shape {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 1.38em;
+      flex-shrink: 0;
     }
 
     .status-badge {
@@ -267,7 +278,7 @@ __LEAFLET_CSS__
 
     .item-row {
       display: flex;
-      align-items: baseline;
+      align-items: flex-start;
       gap: 7px;
       font-size: 12.8px;
       line-height: 1.44;
@@ -287,7 +298,9 @@ __LEAFLET_CSS__
     .item-shape {
       display: inline-flex;
       align-items: center;
-      align-self: center;
+      justify-content: center;
+      width: 18px;
+      height: 1.44em;
       flex-shrink: 0;
     }
 
@@ -297,6 +310,13 @@ __LEAFLET_CSS__
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
       min-width: 39px;
+      line-height: 1.44;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.44;
     }
 
     .item-name { font-weight: 700; color: #111827; }
@@ -549,10 +569,37 @@ __LEAFLET_CSS__
       color: #111827;
     }
 
+    .dock-line.dock-current-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .dock-shape {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 1.44em;
+      flex-shrink: 0;
+    }
+
     .dock-time {
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       margin-right: 4px;
+    }
+
+    .dock-line.dock-current-head .dock-time {
+      margin-right: 0;
+      flex-shrink: 0;
+      line-height: 1.44;
+    }
+
+    .dock-title-text {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.44;
     }
 
     .dock-time.in { color: var(--in-color); }
@@ -1844,7 +1891,7 @@ __LEAFLET_JS__
 
         html += `
           <div class="dock-step current">
-            <div class="dock-line" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${shapeSvg(day.shape, day.color, idx + 1, 18, "#ffffff", 1.5)}<span class="dock-time cur" style="color:${day.color};">${stop.time}</span><span>${stop.dockTitleHtml}</span></div>
+            <div class="dock-line dock-current-head"><span class="dock-shape">${shapeSvg(day.shape, day.color, idx + 1, 18, "#ffffff", 1.5)}</span><span class="dock-time cur" style="color:${day.color};">${stop.time}</span><span class="dock-title-text">${stop.dockTitleHtml}</span></div>
             <div class="dock-subline">${stop.dockDescHtml}</div>
           </div>
         `;
@@ -2027,7 +2074,7 @@ __LEAFLET_JS__
         <li class="item-row" data-day="${day.id}" data-idx="${i}">
           <span class="item-shape">${shapeSvg(day.shape, day.color, i + 1, 18, "#ffffff", 1.5)}</span>
           <span class="item-time">${s.time}</span>
-          <div>
+          <div class="item-body">
             <span class="item-name">${s.name}</span>
             <span class="${s.warn ? "warn-tag" : "item-desc"}">（${s.desc}）</span>
           </div>
@@ -2036,7 +2083,7 @@ __LEAFLET_JS__
 
       card.innerHTML = `
         <div class="day-header">
-          <div class="day-title">${shapeSvg(day.shape, day.color, "", 14, "none", 0)}<span>${day.title}</span></div>
+          <div class="day-title"><span class="day-title-shape">${shapeSvg(day.shape, day.color, "", 14, "none", 0)}</span><span>${day.title}</span></div>
           <span class="status-badge">點選顯示</span>
         </div>
         <ul class="item-list">${listItems}</ul>

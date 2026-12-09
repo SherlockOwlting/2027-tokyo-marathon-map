@@ -151,7 +151,7 @@
 
     .day-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
@@ -161,11 +161,22 @@
 
     .day-title {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
       font-size: 14px;
+      line-height: 1.38;
       font-weight: 700;
       color: var(--c);
+      min-width: 0;
+    }
+
+    .day-title-shape {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 1.38em;
+      flex-shrink: 0;
     }
 
     .status-badge {
@@ -195,7 +206,7 @@
 
     .item-row {
       display: flex;
-      align-items: baseline;
+      align-items: flex-start;
       gap: 6px;
       font-size: 12.5px;
       line-height: 1.4;
@@ -210,7 +221,9 @@
     .item-shape {
       display: inline-flex;
       align-items: center;
-      align-self: center;
+      justify-content: center;
+      width: 18px;
+      height: 1.4em;
       flex-shrink: 0;
     }
 
@@ -219,6 +232,14 @@
       color: var(--c);
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
+      min-width: 38px;
+      line-height: 1.4;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.4;
     }
 
     .item-name {
@@ -625,7 +646,7 @@
           iconSize: [26, 26],
           iconAnchor: [13, 13]
         });
-        const badgeTitle = `<span style="display:inline-flex;align-items:center;gap:5px;">${shapeSvg(day.shape, day.color, idx + 1, 18, "#ffffff", 1.5)}<span>${stop.name}</span></span>`;
+        const badgeTitle = `<span style="display:inline-flex;align-items:flex-start;gap:5px;"><span style="display:inline-flex;align-items:center;height:1.35em;flex:none;">${shapeSvg(day.shape, day.color, idx + 1, 18, "#ffffff", 1.5)}</span><span>${stop.name}</span></span>`;
         const m = L.marker([stop.lat, stop.lng], { icon })
           .bindPopup(makePopupHtml(`${day.short}｜${stop.time}`, day.color, badgeTitle, stop.desc, stop.query));
         m.addTo(group);
@@ -663,7 +684,7 @@
         <li class="item-row" data-day="${day.id}" data-idx="${i}">
           <span class="item-shape">${shapeSvg(day.shape, day.color, i + 1, 18, "#ffffff", 1.5)}</span>
           <span class="item-time">${s.time}</span>
-          <div>
+          <div class="item-body">
             <span class="item-name">${s.name}</span>
             <span class="${s.warn ? "warn-tag" : "item-desc"}">（${s.desc}）</span>
           </div>
@@ -672,7 +693,7 @@
 
       card.innerHTML = `
         <div class="day-header">
-          <div class="day-title">${shapeSvg(day.shape, day.color, "", 14, "none", 0)}<span>${day.title}</span></div>
+          <div class="day-title"><span class="day-title-shape">${shapeSvg(day.shape, day.color, "", 14, "none", 0)}</span><span>${day.title}</span></div>
           <span class="status-badge">點選顯示</span>
         </div>
         <ul class="item-list">${listItems}</ul>
