@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 from pathlib import Path
@@ -54,62 +55,64 @@ def run(
 def make_day_runs(
     title: str,
     day_color: str,
-    items: list[tuple[str, str, str]],
+    items: list[tuple[str, str, str, str]],
     *,
     leading_newline: bool = False,
 ) -> list[dict[str, object]]:
-    """建置單日標題(粗體13pt)＋直式時間行程條列(標準11pt)。
+    """建置單日標題(粗體12.5pt)＋直式「形狀編號＋時間＋行程」條列(10.5pt)。
 
-    items: list of (time_str, main_place, desc_suffix)
+    items: list of (badge_str, time_str, main_place, desc_suffix)
     """
     runs: list[dict[str, object]] = []
     if leading_newline:
-        runs.append(run("\n", font_size=6, color=C_TEXT))
-    runs.append(run(title + "\n", bold=True, underline=True, font_size=13, color=day_color))
-    for idx, (t_str, place, desc) in enumerate(items):
+        runs.append(run("\n", font_size=5, color=C_TEXT))
+    runs.append(run(title + "\n", bold=True, underline=True, font_size=12.5, color=day_color))
+    for idx, (badge, t_str, place, desc) in enumerate(items):
         suffix = "\n" if idx < len(items) - 1 else ""
-        runs.append(run(f"{t_str} ", bold=True, font_size=11, color=day_color))
-        runs.append(run(place, bold=True, font_size=11, color=C_TEXT))
+        badge_col = "#0F2C59" if badge == "★" else day_color
+        runs.append(run(f"{badge} ", bold=True, font_size=10.5, color=badge_col))
+        runs.append(run(f"{t_str} ", bold=True, font_size=10.5, color=day_color))
+        runs.append(run(place, bold=True, font_size=10.5, color=C_TEXT))
         if desc:
             is_open_warn = "嚴守" in desc
-            runs.append(run(desc + suffix, bold=is_open_warn, font_size=11, color=C_WARN if is_open_warn else C_TEXT))
+            runs.append(run(desc + suffix, bold=is_open_warn, font_size=10.5, color=C_WARN if is_open_warn else C_TEXT))
         elif suffix:
-            runs.append(run(suffix, bold=False, font_size=11, color=C_TEXT))
+            runs.append(run(suffix, bold=False, font_size=10.5, color=C_TEXT))
     return runs
 
 
 def build_batch_ops() -> list[dict[str, object]]:
-    # 左欄：Day 1 + Day 2
+    # 左欄：Day 1 + Day 2（每列冠上與中央地圖一致的形狀＋數字）
     left_runs: list[dict[str, object]] = []
     left_runs.extend(
         make_day_runs(
-            "Day 1｜3/4(四) 入住・搶跑鞋・烤雞御徒町",
+            "● Day 1｜3/4(四) 入住・搶跑鞋・烤雞御徒町",
             C_D1,
             [
-                ("13:00", "羽田機場 T3", "（CI 220 抵・13:45進單軌）"),
-                ("14:20", "台場 EXPO・DiverCity", "（區間快速轉臨海線）"),
-                ("16:35", "淺草橋飯店", "（提早入住；超時可搭計程車約¥5.3k–6.4k）"),
-                ("17:05", "本鄉 STEP SPORTS", "（先搶跑鞋跑裝）"),
-                ("18:00", "上野 LA COCORICO", "（預約法式烤雞）"),
-                ("19:05", "御徒町＆Seria上野丸井", "（19:30關）"),
-                ("20:40", "柳橋全家補給", " → 20:50 返房"),
+                ("●1", "13:00", "羽田機場 T3", "（CI 220抵・13:45進單軌）"),
+                ("●2a/b", "14:20", "台場 EXPO・DiverCity", "（區間快速轉臨海線）"),
+                ("★", "16:35", "淺草橋飯店", "（入住；備案計程車約¥5.3k–6.4k）"),
+                ("●3", "17:05", "本鄉 STEP SPORTS", "（先搶跑鞋跑裝）"),
+                ("●4", "18:00", "上野 LA COCORICO", "（預約法式烤雞）"),
+                ("●5", "19:05", "御徒町＆Seria上野丸井", "（19:30關）"),
+                ("★", "20:40", "柳橋全家補給", " → 20:50 返房"),
             ],
             leading_newline=False,
         )
     )
     left_runs.extend(
         make_day_runs(
-            "Day 2｜3/5(五) 淺草晴空塔・六本木雙館",
+            "■ Day 2｜3/5(五) 淺草晴空塔・六本木雙館",
             C_D2,
             [
-                ("08:30", "淺草寺・雷門・隅田公園", ""),
-                ("09:40", "龜十銅鑼燒", "（嚴守10:00開門）"),
-                ("10:55", "千房大阪燒 7F", "（嚴守11:00開門）"),
-                ("12:15", "晴空塔＆Solamachi", "（NK/3COINS）"),
-                ("15:15", "國立新美術館", "（晚餐前賞建築）"),
-                ("16:45", "だし茶漬け えん", "（早鳥茶泡飯免排）"),
-                ("17:45", "六本木之丘＆森美術館 53F", "（夜景）"),
-                ("20:10", "柳橋超市", " → 20:35 返房"),
+                ("■1", "08:30", "淺草寺・雷門・隅田公園", ""),
+                ("■2", "09:40", "龜十銅鑼燒", "（嚴守10:00開門）"),
+                ("■3", "10:55", "千房大阪燒 7F", "（嚴守11:00開門）"),
+                ("■3", "12:15", "晴空塔＆Solamachi", "（NK/3COINS）"),
+                ("■4", "15:15", "國立新美術館", "（晚餐前賞建築）"),
+                ("■5", "16:45", "だし茶漬け えん", "（早鳥茶泡飯免排）"),
+                ("■5", "17:45", "六本木之丘＆森美術館 53F", "（夜景）"),
+                ("★", "20:10", "柳橋超市", " → 20:35 返房"),
             ],
             leading_newline=True,
         )
@@ -118,49 +121,50 @@ def build_batch_ops() -> list[dict[str, object]]:
     # 中欄：地圖定位錨點
     center_runs = [run("[[MAP_ANCHOR]]", font_size=11, color=C_TEXT)]
 
-    # 右欄：Day 3 + Day 4 + Day 5
+    # 右欄：Day 3 (全9項完整條列) + Day 4 (全7項) + Day 5 (全2點3段)
     right_runs: list[dict[str, object]] = []
     right_runs.extend(
         make_day_runs(
-            "Day 3｜3/6(六) 競技場・賞梅・錯峰都廳",
+            "▲ Day 3｜3/6(六) 競技場・賞梅・錯峰都廳",
             C_D3,
             [
-                ("07:00", "皇居 5K 試跑", "／太太飯店睡飽"),
-                ("09:00", "外苑＆國立競技場", "（09:15集合・預約）"),
-                ("11:20", "澀谷 Miraflores", "（預約秘魯烤雞飯）"),
-                ("12:15", "澀谷 RADIO EVA・原宿運動三店", ""),
-                ("13:50", "羽根木公園賞梅", "（650棵紅白梅）"),
-                ("15:00", "新宿希爾頓活動", "（10:00–16:00內）"),
-                ("16:00", "東京都廳 45F", "（雙館錯峰看黃昏景）"),
-                ("16:55", "三國一", "（嚴守開門）→ Alpen/Seria"),
+                ("▲1", "07:00", "皇居 5K 試跑", "／太太飯店睡飽"),
+                ("▲2", "09:00", "外苑＆國立競技場", "（09:15集合・預約）"),
+                ("▲3", "11:20", "澀谷 Miraflores", "（預約秘魯烤雞飯）"),
+                ("▲4a/b", "12:15", "澀谷 EVA・原宿運動三店", ""),
+                ("▲5", "13:50", "羽根木公園賞梅", "（650棵紅白梅）"),
+                ("▲6", "15:00", "新宿希爾頓活動", "（10:00–16:00內）"),
+                ("▲7", "16:00", "東京都廳 45F", "（雙館錯峰看黃昏景）"),
+                ("▲8", "16:55", "三國一烏龍麵", "（嚴守17:00開門）"),
+                ("▲9", "17:50", "新宿 Alpen・adidas・Seria", " → 19:45返"),
             ],
             leading_newline=False,
         )
     )
     right_runs.extend(
         make_day_runs(
-            "Day 4｜3/7(日) 東馬正賽・高輪・秋葉原上野",
+            "◆ Day 4｜3/7(日) 東馬正賽・高輪・秋葉原上野",
             C_D4,
             [
-                ("07:00", "都廳東馬正賽", "／太太東京站大丸・3COINS"),
-                ("12:45", "丸之內會合喝一保堂", " → 飯店午休"),
-                ("15:35", "新橋 Y's Road", "（226三鐵/車褲）"),
-                ("16:25", "NEWoMan高輪", "（排逾15分停損）"),
-                ("17:15", "秋葉原 BicCamera・唐吉・Animate", ""),
-                ("18:00", "上野 鳥光國", "（預約炭火燒鳥慶功）"),
-                ("19:35", "太太早休", "／跑者20:00抵ROCKZA"),
+                ("◆1/2", "07:00", "都廳東馬正賽", "／太太東京站大丸・3COINS"),
+                ("◆2", "12:45", "丸之內會合喝一保堂", " → ★ 飯店午休"),
+                ("◆3", "15:35", "新橋 Y's Road", "（226三鐵/車褲）"),
+                ("◆4", "16:25", "NEWoMan高輪", "（排逾15分停損）"),
+                ("◆5", "17:15", "秋葉原 BicCamera・唐吉・Animate", ""),
+                ("◆6", "18:00", "上野 鳥光國", "（預約炭火燒鳥慶功）"),
+                ("◆7", "19:35", "跑者20:00抵ROCKZA", "／太太早休 ★"),
             ],
             leading_newline=True,
         )
     )
     right_runs.extend(
         make_day_runs(
-            "Day 5｜3/8(一) 羽田退稅・花山烏龍・返台",
+            "⬟ Day 5｜3/8(一) 羽田退稅・花山烏龍・返台",
             C_D5,
             [
-                ("09:30", "退房直達羽田 T3", "（3F先刷退稅機）"),
-                ("10:45", "五代目花山烏龍麵", "（嚴守11:00開門）"),
-                ("11:45", "託運・TIAT 95折免稅", " → 14:15 返台"),
+                ("★→⬟1", "09:30", "退房直達羽田 T3", "（3F先刷退稅機）"),
+                ("⬟2", "10:45", "五代目花山烏龍麵", "（嚴守11:00開門）"),
+                ("⬟1", "11:45", "託運・TIAT 95折免稅", " → 14:15 返台"),
             ],
             leading_newline=True,
         )
@@ -261,6 +265,10 @@ def find_anchor_range(doc_id: str, anchor: str) -> tuple[int, int]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--image-url", default="", help="直接插入指定公開圖片 URL（可略過 Drive 暫存上傳）")
+    args = parser.parse_args()
+
     ops = build_batch_ops()
     BATCH_JSON.write_text(json.dumps(ops, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -283,6 +291,27 @@ def main() -> None:
     )
     subprocess.run(["gdocs", "mutate", "batch", DOC_ID, "-f", str(del_json)], check=True)
     del_json.unlink(missing_ok=True)
+
+    if args.image_url:
+        direct_ops = [{
+            "op": "raw",
+            "raw_request": {
+                "insertInlineImage": {
+                    "uri": args.image_url,
+                    "location": {"index": a_start},
+                    "objectSize": {
+                        "width": {"magnitude": 282, "unit": "PT"},
+                        "height": {"magnitude": 470, "unit": "PT"},
+                    },
+                }
+            },
+        }]
+        url_json = PROJECT_ROOT / "google_docs_resize_img.json"
+        url_json.write_text(json.dumps(direct_ops, ensure_ascii=False), encoding="utf-8")
+        subprocess.run(["gdocs", "mutate", "batch", DOC_ID, "-f", str(url_json)], check=True)
+        url_json.unlink(missing_ok=True)
+        print(f"✅ 已同步橫式 A4 三欄單頁文件與直式地圖（直連網址）：https://docs.google.com/document/d/{DOC_ID}/edit")
+        return
 
     subprocess.run(
         [

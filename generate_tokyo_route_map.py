@@ -353,7 +353,7 @@ def build_svg() -> str:
         ("渋谷区", 139.6870, 35.6765),
         ("世田谷区", 139.6600, 35.6430),
         ("目黒区", 139.6920, 35.6355),
-        ("港区", 139.7445, 35.6495),
+        ("港区", 139.7180, 35.6490),
         ("江東区", 139.8045, 35.6560),
         ("品川区", 139.7335, 35.6115),
         ("大田区", 139.7260, 35.5680),
@@ -382,6 +382,48 @@ def build_svg() -> str:
         bg_label_elems.append(
             f'<text x="{px}" y="{py}" text-anchor="middle" font-size="12.5" font-weight="600" '
             f'fill="#4B5563" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke" opacity="0.88">{txt}</text>'
+        )
+
+    # 4b. 實際搭乘各路線名稱小標牌（空心白底色框，與實心形狀景點清楚區分）
+    rail_label_elems: list[str] = []
+    # (名稱, 文字lon, 文字lat, 顏色, 對齊, 可選導線終點(lon, lat))
+    rail_tags = [
+        ("JR中央・總武線", 139.7080, 35.7015, "#1F2937", "middle", (139.7250, 35.6920)),
+        ("JR山手・京濱東北線", 139.7425, 35.6415, "#1F2937", "end", (139.7505, 35.6465)),
+        ("東京單軌電車", 139.7660, 35.5760, "#0369A1", "start", (139.7495, 35.5735)),
+        ("臨海線", 139.7590, 35.6165, "#0369A1", "middle", (139.7580, 35.6238)),
+        ("百合海鷗號", 139.7720, 35.6410, "#0369A1", "start", (139.7585, 35.6425)),
+        ("京急線", 139.7180, 35.5840, "#0D9488", "end", (139.7305, 35.5830)),
+        ("京王井之頭線", 139.6860, 35.6475, "#0D9488", "middle", (139.6860, 35.6585)),
+        ("小田急線", 139.6690, 35.6655, "#0D9488", "middle", (139.6745, 35.6645)),
+        ("都營淺草線", 139.7715, 35.6545, "#0284C7", "start", (139.7575, 35.6570)),
+        ("都營大江戶線", 139.7485, 35.6505, "#0284C7", "end", (139.7455, 35.6552)),
+        ("半藏門線", 139.8045, 35.6895, "#0284C7", "middle", (139.7995, 35.6860)),
+        ("千代田線", 139.7145, 35.6582, "#0284C7", "middle", (139.7190, 35.6638)),
+        ("銀座線", 139.7850, 35.7082, "#0284C7", "middle", (139.7820, 35.7108)),
+    ]
+    for rname, rlon, rlat, rcol, ranchor, target_ll in rail_tags:
+        rx_pt, ry_pt = proj(rlon, rlat)
+        if target_ll is not None:
+            tx, ty = proj(target_ll[0], target_ll[1])
+            rail_label_elems.append(
+                f'<line x1="{rx_pt}" y1="{ry_pt-3}" x2="{tx}" y2="{ty}" stroke="{rcol}" stroke-width="0.95" opacity="0.72"/>'
+            )
+        # 計算白底膠囊寬度（中文全形約 12px，英數半形約 7.5px）
+        est_w = sum(12.2 if ord(ch) > 127 else 7.6 for ch in rname) + 12
+        box_h = 18.5
+        if ranchor == "start":
+            bx0 = rx_pt - 4
+        elif ranchor == "end":
+            bx0 = rx_pt - est_w + 4
+        else:
+            bx0 = rx_pt - est_w / 2.0
+        by0 = ry_pt - 13.0
+        rail_label_elems.append(
+            f'<rect x="{bx0:.1f}" y="{by0:.1f}" width="{est_w:.1f}" height="{box_h}" rx="4" '
+            f'fill="#FFFFFF" stroke="{rcol}" stroke-width="1.15" opacity="0.95"/>'
+            f'<text x="{rx_pt}" y="{ry_pt}" text-anchor="{ranchor}" font-size="11.8" font-weight="700" '
+            f'fill="{rcol}">{rname}</text>'
         )
 
     # 5. 確切景點標記層（純座標點 + 導引線 + 五日專屬實心形狀徽章 + 標籤）
@@ -540,6 +582,8 @@ def build_svg() -> str:
     {''.join(rail_elems)}
     <!-- 輔助區名與地名 -->
     {''.join(bg_label_elems)}
+    <!-- 各鐵路線名稱標牌 -->
+    {''.join(rail_label_elems)}
     <!-- 導引線與五種形狀景點標記 -->
     {''.join(leader_elems)}
     {''.join(pin_elems)}
