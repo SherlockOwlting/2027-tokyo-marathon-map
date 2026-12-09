@@ -23,6 +23,12 @@ MAP_PNG = PROJECT_ROOT / "2027_tokyo_route_map_portrait.png"
 MAP_EMBED_PNG = PROJECT_ROOT / "2027_tokyo_route_map_embed.png"
 
 FONT_FAMILY = "Noto Sans TC"
+SIDE_TITLE_FONT_SIZE = 10.0
+SIDE_BODY_FONT_SIZE = 8.5
+SIDE_GAP_FONT_SIZE = 4
+MAP_IMG_WIDTH_PT = 368
+MAP_IMG_HEIGHT_PT = 515
+COL_WIDTHS_PT = [214, 386, 216]
 
 C_D1 = "#1D4ED8"     # 深寶藍（對應地圖 ●）
 C_D2 = "#15803D"     # 濃森林綠（對應地圖 ■）
@@ -90,25 +96,25 @@ def make_day_runs(
     *,
     leading_newline: bool = False,
 ) -> list[dict[str, object]]:
-    """建置單日標題(粗體12.5pt)＋直式「形狀編號＋時間＋行程」條列(10.5pt)。
+    """建置單日標題(粗體10pt)＋直式「形狀編號＋時間＋行程」條列(8.5pt)。
 
     items: list of (badge_str, time_str, main_place, desc_suffix)
     """
     runs: list[dict[str, object]] = []
     if leading_newline:
-        runs.append(run("\n", font_size=5, color=C_TEXT))
-    append_badge_runs(runs, title + "\n", bold=True, underline=True, font_size=12.5, color=day_color)
+        runs.append(run("\n", font_size=SIDE_GAP_FONT_SIZE, color=C_TEXT))
+    append_badge_runs(runs, title + "\n", bold=True, underline=True, font_size=SIDE_TITLE_FONT_SIZE, color=day_color)
     for idx, (badge, t_str, place, desc) in enumerate(items):
         suffix = "\n" if idx < len(items) - 1 else ""
         badge_col = "#0F2C59" if badge == "★" else day_color
-        append_badge_runs(runs, f"{badge} ", bold=True, font_size=10.5, color=badge_col)
-        runs.append(run(f"{t_str} ", bold=True, font_size=10.5, color=day_color))
-        runs.append(run(place, bold=True, font_size=10.5, color=C_TEXT))
+        append_badge_runs(runs, f"{badge} ", bold=True, font_size=SIDE_BODY_FONT_SIZE, color=badge_col)
+        runs.append(run(f"{t_str} ", bold=True, font_size=SIDE_BODY_FONT_SIZE, color=day_color))
+        runs.append(run(place, bold=True, font_size=SIDE_BODY_FONT_SIZE, color=C_TEXT))
         if desc:
             is_open_warn = "嚴守" in desc
-            runs.append(run(desc + suffix, bold=is_open_warn, font_size=10.5, color=C_WARN if is_open_warn else C_TEXT))
+            runs.append(run(desc + suffix, bold=is_open_warn, font_size=SIDE_BODY_FONT_SIZE, color=C_WARN if is_open_warn else C_TEXT))
         elif suffix:
-            runs.append(run(suffix, bold=False, font_size=10.5, color=C_TEXT))
+            runs.append(run(suffix, bold=False, font_size=SIDE_BODY_FONT_SIZE, color=C_TEXT))
     return runs
 
 
@@ -202,7 +208,7 @@ def build_batch_ops() -> list[dict[str, object]]:
     )
 
     ops: list[dict[str, object]] = [
-        # 1. 設定橫式 A4 頁面尺寸（841.89 x 595.28 pt）、純白底與緊湊邊距
+        # 1. 設定橫式 A4 頁面尺寸（841.89 x 595.28 pt）、純白底與緊湊邊距（移除頂部大標題）
         {
             "op": "raw",
             "raw_request": {
@@ -212,10 +218,10 @@ def build_batch_ops() -> list[dict[str, object]]:
                             "width": {"magnitude": 841.89, "unit": "PT"},
                             "height": {"magnitude": 595.28, "unit": "PT"},
                         },
-                        "marginTop": {"magnitude": 14, "unit": "PT"},
-                        "marginBottom": {"magnitude": 12, "unit": "PT"},
-                        "marginLeft": {"magnitude": 16, "unit": "PT"},
-                        "marginRight": {"magnitude": 16, "unit": "PT"},
+                        "marginTop": {"magnitude": 8, "unit": "PT"},
+                        "marginBottom": {"magnitude": 8, "unit": "PT"},
+                        "marginLeft": {"magnitude": 12, "unit": "PT"},
+                        "marginRight": {"magnitude": 12, "unit": "PT"},
                         "background": {
                             "color": {"color": {"rgbColor": {"red": 1.0, "green": 1.0, "blue": 1.0}}}
                         },
@@ -224,36 +230,19 @@ def build_batch_ops() -> list[dict[str, object]]:
                 }
             },
         },
-        # 2. 頂部主標題（粗體 13pt，純白底置中）
-        {
-            "op": "rich-text",
-            "alignment": "CENTER",
-            "space_above": 0,
-            "space_below": 2,
-            "line_spacing": 100,
-            "runs": [
-                run(
-                    "2027 東京馬拉松五天四夜精華行程與路線總覽（3/4–3/8｜住宿：淺草橋 Belmont Hotel）",
-                    bold=True,
-                    underline=True,
-                    font_size=13,
-                    color=C_D1,
-                ),
-            ],
-        },
-        # 3. 1x3 無底色三欄排版表（左欄2天｜中欄直式地圖｜右欄3天）
+        # 2. 1x3 無底色三欄排版表（左欄2天｜中欄大比例地圖約佔一半｜右欄3天）
         {
             "op": "insert-table",
             "rows": 1,
             "cols": 3,
             "table_rich_data": [[left_runs, center_runs, right_runs]],
-            "table_col_widths": [254, 294, 260],
+            "table_col_widths": COL_WIDTHS_PT,
             "table_cell_colors": [["#FFFFFF", "#FFFFFF", "#FFFFFF"]],
             "table_cell_alignments": [["START", "CENTER", "START"]],
             "table_border_color": "#FFFFFF",
             "table_border_width": 0.5,
             "table_font_family": FONT_FAMILY,
-            "table_font_size": 11,
+            "table_font_size": SIDE_BODY_FONT_SIZE,
         },
     ]
     return ops
@@ -331,8 +320,8 @@ def main() -> None:
                     "uri": args.image_url,
                     "location": {"index": a_start},
                     "objectSize": {
-                        "width": {"magnitude": 282, "unit": "PT"},
-                        "height": {"magnitude": 470, "unit": "PT"},
+                        "width": {"magnitude": MAP_IMG_WIDTH_PT, "unit": "PT"},
+                        "height": {"magnitude": MAP_IMG_HEIGHT_PT, "unit": "PT"},
                     },
                 }
             },
@@ -380,8 +369,8 @@ def main() -> None:
                     "uri": content_uri,
                     "location": {"index": a_start},
                     "objectSize": {
-                        "width": {"magnitude": 282, "unit": "PT"},
-                        "height": {"magnitude": 470, "unit": "PT"},
+                        "width": {"magnitude": MAP_IMG_WIDTH_PT, "unit": "PT"},
+                        "height": {"magnitude": MAP_IMG_HEIGHT_PT, "unit": "PT"},
                     },
                 }
             },
