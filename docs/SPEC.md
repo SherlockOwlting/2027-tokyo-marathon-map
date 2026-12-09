@@ -161,7 +161,7 @@ gh api /repos/SherlockOwlting/2027-tokyo-marathon-map/pages/builds/latest --jq '
   - **226 三鐵／北高車褲**：D4 `Y's Road 新橋三鐵館`（2XU Aero 9" 約 ¥19,580、HUUB Long Course 約 ¥14,300、PEARL iZUMi T230MEGA II 約 ¥15,400），全店免稅＋5–8% 觀光條碼券。
   - **Oakley / Meta**：D3 `Oakley 原宿直營店` 試戴 Low Bridge Fit 亞洲版；AI 款（Vanguard ¥96,580 起 / HSTN ¥77,220 起）台灣無本地保固且具 AI 區域與英文語音限制。
   - **日牌泳具**：僅推日牌（`arena`、`Mizuno`、`SWANS`、`VIEW`），**排除台灣品牌**；D1 `19:30` 關門的 `Sports Juen` 列為晚餐後第一優先。
-  - **文具生活雜貨**：`Seria 上野丸井 7F`（D1 19:05，20:00關）、Solamachi `1F NATURAL KITCHEN & / 3F 3COINS`（D2 14:00）、`Seria 新宿丸井 Annex 4F`（D3 17:50，20:00關）、東京站 `八重洲地下街 3COINS ヤエチカ店`（D4 10:00 太太路線）。
+  - **文具生活與動漫雜貨**：`Seria 上野丸井 7F`（D1 19:05，20:00關）、Solamachi `1F NATURAL KITCHEN & / 東館 2F 橡子共和國(10:00–21:00・宮崎駿吉卜力官方專賣免稅) / 東館 3F 3COINS`（D2 14:00）、`Seria 新宿丸井 Annex 4F`（D3 17:50，20:00關）、東京站 `八重洲地下街 3COINS ヤエチカ店`（D4 10:00 太太路線）。
   - **2026 先付後退制度**：D5 `10:15` 必須先於羽田 T3 出發大廳 3F 自助退稅機刷護照取得綠燈，再去託運行李；伴手禮優先於 `TIAT` 網站事前預約享免稅再 95 折，可自帶空保冷袋過安檢但保冷劑禁隨身須於安檢後購買。
 
 ---

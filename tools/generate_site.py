@@ -1236,10 +1236,10 @@ __LEAFLET_JS__
           {
             time: "12:15", name: "晴空塔展望台＆Solamachi", query: "Tokyo Skytree",
             dockTitleHtml: `${pLink("晴空塔展望台", "Tokyo Skytree")}＆${pLink("Solamachi", "Tokyo Solamachi")}`,
-            desc: "350m+450m 全景、1F NATURAL KITCHEN &、東館 3F 3COINS、祇園辻利",
+            desc: "350m+450m 全景、東館 2F 橡子共和國、東館 3F 3COINS、1F NK、祇園辻利",
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">登塔策略：</span>官網提前 30 天預購「日時指定券」（省 ¥500/人，套票約 ¥3,000–¥4,800），4F 掃 QR 免排購票直上 350m+450m（電梯預留 5–15 分）。</li>
-              <li><span class="dock-k">Solamachi 購物：</span>逛 ${pLink("1F NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")}（¥110 起高品味鄉村雜貨）與 ${pLink("東館 3F 3COINS", "3COINS 東京ソラマチ店")}（¥330 日系生活文具），再買晴空塔限定外盒（晴空戀巧、Tokyo Banana 限定盒、Sugar Butter Tree 聯名）與 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")}（常態伴手禮留 D5 羽田買免稅 95 折更輕便）。</li>
+              <li><span class="dock-k">Solamachi 垂直動線 (14:00–14:40)：</span>下塔由上往下逛 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")} → ${pLink("東館 3F 3COINS", "3COINS 東京ソラマチ店")}（¥330 日系文具）→ ${pLink("東館 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")}（12 番地・宮崎駿吉卜力官方專賣，<strong>10:00–21:00・Tax-Free 免稅</strong>）→ ${pLink("1F NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")}（¥110 起鄉村雜貨），並順買晴空塔限定外盒（晴空戀巧、Tokyo Banana 限定盒、Sugar Butter Tree 聯名；常態伴手禮留 D5 羽田買免稅 95 折）。</li>
             </ul>`,
             lat: 35.7101, lng: 139.8107
           },
@@ -1504,9 +1504,9 @@ __LEAFLET_JS__
       { item: "祇園辻利抹茶捲＆晴空塔限定點心", price: "含稅約 ¥2,200（一般直購）", time: "D2 3/5 14:00–14:40",
         shops: pLink("東京晴空塔 Solamachi", "Tokyo Solamachi"),
         note: "未滿免稅門檻直接含稅買，專買晴空塔限定外盒款（晴空戀巧、Tokyo Banana 限定、6F 祇園辻利）。" },
-      { item: "動漫周邊與模型 (EVA / 柯南 / 烏薩奇)", price: "¥6,600 → 退稅 ¥6,000", time: "D3 3/6 12:15 / D4 3/7 17:15",
-        shops: `${pLink("澀谷 PARCO RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} / ${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
-        note: "澀谷主攻 RADIO EVA 官方潮牌；秋葉原主攻模型公仔與扭蛋（滿額退稅）。" },
+      { item: "動漫周邊與模型 (吉卜力 / EVA / 柯南 / 烏薩奇)", price: "¥6,600 → 退稅 ¥6,000", time: "D2 3/5 14:00 / D3 3/6 12:15 / D4 3/7 17:15",
+        shops: `${pLink("晴空塔 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")} / ${pLink("澀谷 PARCO RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} / ${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
+        note: "晴空塔東館 2F 橡子共和國(10:00–21:00)為宮崎駿吉卜力官方專賣且支援免稅；澀谷主攻 RADIO EVA；秋葉原主攻模型公仔與扭蛋。" },
       { item: "STEP SPORTS 能量膠・鹽錠・BCAA", price: "約 ¥3,000（賽用不退稅）", time: "D1 3/4 17:05–17:45",
         shops: pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
         note: "正賽期間即拆封食用故直接結含稅價不退稅；未用完之液態能量膠返台須放托運行李。" },
