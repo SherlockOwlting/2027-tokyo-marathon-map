@@ -1,4 +1,4 @@
-const APP_CACHE = "tokyo2027-app-v2";
+const APP_CACHE = "tokyo2027-app-v3";
 const TILE_CACHE = "tokyo2027-tiles-v1";
 const APP_SHELL = [
   "./",

@@ -12,11 +12,11 @@
       --border: #d8dee6;
       --text: #111827;
       --muted: #4b5563;
-      --d1: #0F2C59;
-      --d2: #145A32;
-      --d3: #8B1E24;
-      --d4: #8A4300;
-      --d5: #5B2C6F;
+      --d1: #1D4ED8;
+      --d2: #15803D;
+      --d3: #DC2626;
+      --d4: #D97706;
+      --d5: #7E22CE;
       --warn: #B91C1C;
     }
 
@@ -84,22 +84,16 @@
       user-select: none;
     }
 
-    .day-pill .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 2px solid var(--c);
-      background: #ffffff;
+    .day-pill .shape-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
     }
 
     .day-pill.active {
       background: var(--c);
       color: #ffffff;
-    }
-
-    .day-pill.active .dot {
-      background: #ffffff;
-      border-color: #ffffff;
     }
 
     .action-btn {
@@ -166,6 +160,9 @@
     }
 
     .day-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 14px;
       font-weight: 700;
       color: var(--c);
@@ -208,6 +205,13 @@
 
     .item-row:hover {
       background: #f1f5f9;
+    }
+
+    .item-shape {
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      flex-shrink: 0;
     }
 
     .item-time {
@@ -292,15 +296,10 @@
     }
 
     .custom-pin {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      font-weight: 800;
-      font-size: 11px;
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.36));
     }
 
     .hub-pin {
@@ -309,7 +308,7 @@
       justify-content: center;
       border-radius: 50%;
       background: #0F2C59;
-      color: #ffffff;
+      color: #FDE047;
       font-size: 14px;
       font-weight: 800;
       border: 3px solid #ffffff;
@@ -434,13 +433,35 @@
       query: "Belmont Hotel Tokyo Asakusabashi"
     };
 
+    function shapeSvg(shape, color, num = "", size = 26, strokeColor = "#ffffff", strokeW = 2.2) {
+      let geom = "";
+      let textY = 18.2;
+      if (shape === "circle") {
+        geom = `<circle cx="14" cy="14" r="11.5" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}"/>`;
+      } else if (shape === "square") {
+        geom = `<rect x="3" y="3" width="22" height="22" rx="3" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}"/>`;
+      } else if (shape === "triangle") {
+        geom = `<polygon points="14,1.5 26.5,24.8 1.5,24.8" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+        textY = 21.2;
+      } else if (shape === "diamond") {
+        geom = `<polygon points="14,1.2 26.8,14 14,26.8 1.2,14" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+        textY = 18.4;
+      } else if (shape === "pentagon") {
+        geom = `<polygon points="14,1.4 26.4,10.5 21.7,25.2 6.3,25.2 1.6,10.5" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+        textY = 19.0;
+      }
+      const label = num !== "" ? `<text x="14" y="${textY}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="PingFang TC, Noto Sans TC, sans-serif">${num}</text>` : "";
+      return `<svg width="${size}" height="${size}" viewBox="0 0 28 28" aria-hidden="true" style="display:block;flex:none;">${geom}${label}</svg>`;
+    }
+
     const ITINERARY = [
       {
         id: "D1",
         col: "left",
         short: "Day 1｜3/4(四)",
         title: "Day 1｜3/4(四) 入住・搶跑鞋・烤雞御徒町",
-        color: "#0F2C59",
+        color: "#1D4ED8",
+        shape: "circle",
         dashArray: null,
         stops: [
           { time: "13:00", name: "羽田機場 T3", desc: "華航 CI 220 著陸，通關領行李至 2F 單軌約 35–50 分；2F 閘口旁買 Welcome Suica 或刷 Apple Pay，上 3F 2番線搭區間快速／普通（勿搭空港快速）往天王洲轉臨海線", lat: 35.5446, lng: 139.7676, query: "Haneda Airport Terminal 3" },
@@ -457,7 +478,8 @@
         col: "left",
         short: "Day 2｜3/5(五)",
         title: "Day 2｜3/5(五) 淺草晴空塔・六本木雙館",
-        color: "#145A32",
+        color: "#15803D",
+        shape: "square",
         dashArray: "10, 6",
         stops: [
           { time: "08:30", name: "淺草寺・雷門・隅田公園", desc: "參拜雷門與隅田公園早櫻", lat: 35.7148, lng: 139.7967, query: "Senso-ji Temple Asakusa" },
@@ -475,7 +497,8 @@
         col: "right",
         short: "Day 3｜3/6(六)",
         title: "Day 3｜3/6(六) 競技場・賞梅・錯峰都廳",
-        color: "#8B1E24",
+        color: "#DC2626",
+        shape: "triangle",
         dashArray: "12, 5, 3, 5",
         stops: [
           { time: "07:00", name: "皇居 5K 試跑／太太睡飽", desc: "跑者皇居試跑盥洗；太太飯店休息", lat: 35.6852, lng: 139.7528, query: "Imperial Palace Running Station Tokyo" },
@@ -494,7 +517,8 @@
         col: "right",
         short: "Day 4｜3/7(日)",
         title: "Day 4｜3/7(日) 東馬正賽・高輪・秋葉原上野",
-        color: "#8A4300",
+        color: "#D97706",
+        shape: "diamond",
         dashArray: "5, 6",
         stops: [
           { time: "07:00", name: "都廳起跑正賽／太太東京站大丸・3COINS", desc: "09:10 東馬開跑；太太逛一番街、八重洲地下街 3COINS 與大丸東京", lat: 35.6896, lng: 139.6917, query: "Tokyo Metropolitan Government Building" },
@@ -511,7 +535,8 @@
         col: "right",
         short: "Day 5｜3/8(一)",
         title: "Day 5｜3/8(一) 羽田退稅・花山烏龍・返台",
-        color: "#5B2C6F",
+        color: "#7E22CE",
+        shape: "pentagon",
         dashArray: "2, 6",
         stops: [
           { time: "09:30", name: "淺草橋退房直達羽田 T3", desc: "都營淺草線直通京急快特 38 分免換車", lat: 35.6974, lng: 139.7860, query: "Asakusabashi Station" },
@@ -591,17 +616,18 @@
         dashArray: day.dashArray
       }).addTo(group);
 
-      // 各站編號圓點
+      // 各站專屬形狀編號標記
       const markers = [];
       day.stops.forEach((stop, idx) => {
         const icon = L.divIcon({
           className: "",
-          html: `<div class="custom-pin" style="width:24px;height:24px;background:${day.color};">${idx + 1}</div>`,
-          iconSize: [24, 24],
-          iconAnchor: [12, 12]
+          html: `<div class="custom-pin">${shapeSvg(day.shape, day.color, idx + 1, 26, "#ffffff", 2.2)}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
         });
+        const badgeTitle = `<span style="display:inline-flex;align-items:center;gap:5px;">${shapeSvg(day.shape, day.color, idx + 1, 18, "#ffffff", 1.5)}<span>${stop.name}</span></span>`;
         const m = L.marker([stop.lat, stop.lng], { icon })
-          .bindPopup(makePopupHtml(`${day.short}｜${stop.time}`, day.color, `${idx + 1}. ${stop.name}`, stop.desc, stop.query));
+          .bindPopup(makePopupHtml(`${day.short}｜${stop.time}`, day.color, badgeTitle, stop.desc, stop.query));
         m.addTo(group);
         markers.push(m);
       });
@@ -623,7 +649,7 @@
       pill.className = "day-pill";
       pill.dataset.day = day.id;
       pill.style.setProperty("--c", day.color);
-      pill.innerHTML = `<span class="dot"></span>${day.short}`;
+      pill.innerHTML = `<span class="shape-slot">${shapeSvg(day.shape, "currentColor", "", 11, "none", 0)}</span>${day.short}`;
       pill.addEventListener("click", () => toggleDay(day.id));
       controlsEl.insertBefore(pill, btnAll);
 
@@ -635,9 +661,10 @@
 
       const listItems = day.stops.map((s, i) => `
         <li class="item-row" data-day="${day.id}" data-idx="${i}">
+          <span class="item-shape">${shapeSvg(day.shape, day.color, i + 1, 18, "#ffffff", 1.5)}</span>
           <span class="item-time">${s.time}</span>
           <div>
-            <span class="item-name">${i + 1}. ${s.name}</span>
+            <span class="item-name">${s.name}</span>
             <span class="${s.warn ? "warn-tag" : "item-desc"}">（${s.desc}）</span>
           </div>
         </li>
@@ -645,7 +672,7 @@
 
       card.innerHTML = `
         <div class="day-header">
-          <div class="day-title">${day.title}</div>
+          <div class="day-title">${shapeSvg(day.shape, day.color, "", 14, "none", 0)}<span>${day.title}</span></div>
           <span class="status-badge">點選顯示</span>
         </div>
         <ul class="item-list">${listItems}</ul>

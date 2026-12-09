@@ -32,11 +32,11 @@ __LEAFLET_CSS__
       --border: #d8dee6;
       --text: #111827;
       --muted: #4b5563;
-      --d1: #0F2C59;
-      --d2: #145A32;
-      --d3: #8B1E24;
-      --d4: #8A4300;
-      --d5: #5B2C6F;
+      --d1: #1D4ED8;
+      --d2: #15803D;
+      --d3: #DC2626;
+      --d4: #D97706;
+      --d5: #7E22CE;
       --warn: #B91C1C;
       --in-color: #0284C7;
       --out-color: #EA580C;
@@ -149,22 +149,16 @@ __LEAFLET_CSS__
       flex-shrink: 0;
     }
 
-    .day-pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 2px solid var(--c);
-      background: #ffffff;
+    .day-pill .shape-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
     }
 
     .day-pill.active {
       background: var(--c);
       color: #ffffff;
-    }
-
-    .day-pill.active .dot {
-      background: #ffffff;
-      border-color: #ffffff;
     }
 
     .action-btn {
@@ -236,6 +230,9 @@ __LEAFLET_CSS__
     }
 
     .day-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 14px;
       font-weight: 800;
       color: var(--c);
@@ -285,6 +282,13 @@ __LEAFLET_CSS__
     .item-row.focused {
       background: #eef6ff;
       border-color: var(--in-color);
+    }
+
+    .item-shape {
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      flex-shrink: 0;
     }
 
     .item-time {
@@ -575,21 +579,15 @@ __LEAFLET_CSS__
     .dock-warn { font-weight: 800; color: #B91C1C; }
 
     .custom-pin {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      font-weight: 800;
-      font-size: 11px;
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.38));
     }
 
     .custom-pin.pin-selected {
-      transform: scale(1.22);
-      border: 3px solid #FEF08A;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.5), 0 3px 10px rgba(0, 0, 0, 0.45);
+      transform: scale(1.24);
+      filter: drop-shadow(0 0 3px #FEF08A) drop-shadow(0 3px 8px rgba(2, 132, 199, 0.72));
     }
 
     .hub-pin {
@@ -598,7 +596,7 @@ __LEAFLET_CSS__
       justify-content: center;
       border-radius: 50%;
       background: #0F2C59;
-      color: #ffffff;
+      color: #FDE047;
       font-size: 14px;
       font-weight: 800;
       border: 3px solid #ffffff;
@@ -1060,13 +1058,35 @@ __LEAFLET_JS__
       return `<a class="gmap-route" href="${gmapDirUrl(fromLat, fromLng, toLat, toLng, mode)}" target="_blank" rel="noopener">${label}</a>`;
     }
 
+    function shapeSvg(shape, color, num = "", size = 26, strokeColor = "#ffffff", strokeW = 2.2) {
+      let geom = "";
+      let textY = 18.2;
+      if (shape === "circle") {
+        geom = `<circle cx="14" cy="14" r="11.5" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}"/>`;
+      } else if (shape === "square") {
+        geom = `<rect x="3" y="3" width="22" height="22" rx="3" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}"/>`;
+      } else if (shape === "triangle") {
+        geom = `<polygon points="14,1.5 26.5,24.8 1.5,24.8" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+        textY = 21.2;
+      } else if (shape === "diamond") {
+        geom = `<polygon points="14,1.2 26.8,14 14,26.8 1.2,14" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+        textY = 18.4;
+      } else if (shape === "pentagon") {
+        geom = `<polygon points="14,1.4 26.4,10.5 21.7,25.2 6.3,25.2 1.6,10.5" fill="${color}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+        textY = 19.0;
+      }
+      const label = num !== "" ? `<text x="14" y="${textY}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="PingFang TC, Noto Sans TC, sans-serif">${num}</text>` : "";
+      return `<svg width="${size}" height="${size}" viewBox="0 0 28 28" aria-hidden="true" style="display:block;flex:none;">${geom}${label}</svg>`;
+    }
+
     const ITINERARY = [
       {
         id: "D1",
         col: "left",
         short: "D1 3/4",
         title: "Day 1｜3/4(四) 入住・搶跑鞋・烤雞御徒町",
-        color: "#0F2C59",
+        color: "#1D4ED8",
+        shape: "circle",
         stops: [
           {
             time: "13:00", name: "羽田機場 T3（華航 CI 220 著陸）", query: "Haneda Airport Terminal 3",
@@ -1142,7 +1162,8 @@ __LEAFLET_JS__
         col: "left",
         short: "D2 3/5",
         title: "Day 2｜3/5(五) 淺草晴空塔・六本木雙館",
-        color: "#145A32",
+        color: "#15803D",
+        shape: "square",
         stops: [
           {
             time: "08:30", name: "淺草寺・雷門・隅田公園", query: "Senso-ji Temple Asakusa",
@@ -1210,7 +1231,8 @@ __LEAFLET_JS__
         col: "right",
         short: "D3 3/6",
         title: "Day 3｜3/6(六) 競技場・賞梅・錯峰都廳",
-        color: "#8B1E24",
+        color: "#DC2626",
+        shape: "triangle",
         stops: [
           {
             time: "07:00", name: "皇居 5K 試跑／太太睡飽", query: "Imperial Palace Running Station Tokyo",
@@ -1292,7 +1314,8 @@ __LEAFLET_JS__
         col: "right",
         short: "D4 3/7",
         title: "Day 4｜3/7(日) 東馬正賽・高輪・秋葉原上野",
-        color: "#8A4300",
+        color: "#D97706",
+        shape: "diamond",
         stops: [
           {
             time: "07:00", name: "都廳起跑正賽／太太東京站大丸・3COINS", query: "Tokyo Metropolitan Government Building",
@@ -1359,7 +1382,8 @@ __LEAFLET_JS__
         col: "right",
         short: "D5 3/8",
         title: "Day 5｜3/8(一) 羽田退稅・花山烏龍・返台",
-        color: "#5B2C6F",
+        color: "#7E22CE",
+        shape: "pentagon",
         stops: [
           {
             time: "09:30", name: "淺草橋退房直達羽田 T3", query: "Asakusabashi Station",
@@ -1820,7 +1844,7 @@ __LEAFLET_JS__
 
         html += `
           <div class="dock-step current">
-            <div class="dock-line"><span class="dock-time cur">${stop.time} ${idx + 1}.</span>${stop.dockTitleHtml}</div>
+            <div class="dock-line" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${shapeSvg(day.shape, day.color, idx + 1, 18, "#ffffff", 1.5)}<span class="dock-time cur" style="color:${day.color};">${stop.time}</span><span>${stop.dockTitleHtml}</span></div>
             <div class="dock-subline">${stop.dockDescHtml}</div>
           </div>
         `;
@@ -1959,9 +1983,9 @@ __LEAFLET_JS__
       day.stops.forEach((stop, idx) => {
         const icon = L.divIcon({
           className: "",
-          html: `<div class="custom-pin" data-pin-id="${day.id}_${idx}" style="width:24px;height:24px;background:${day.color};">${idx + 1}</div>`,
-          iconSize: [24, 24],
-          iconAnchor: [12, 12]
+          html: `<div class="custom-pin" data-pin-id="${day.id}_${idx}">${shapeSvg(day.shape, day.color, idx + 1, 26, "#ffffff", 2.2)}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
         });
         const m = L.marker([stop.lat, stop.lng], { icon });
         m.on("click", () => {
@@ -1989,7 +2013,7 @@ __LEAFLET_JS__
       pill.className = "day-pill";
       pill.dataset.day = day.id;
       pill.style.setProperty("--c", day.color);
-      pill.innerHTML = `<span class="dot"></span>${day.short}`;
+      pill.innerHTML = `<span class="shape-slot">${shapeSvg(day.shape, "currentColor", "", 11, "none", 0)}</span>${day.short}`;
       pill.addEventListener("click", () => toggleDay(day.id));
       controlsEl.insertBefore(pill, btnAll);
 
@@ -1998,12 +2022,13 @@ __LEAFLET_JS__
       card.dataset.day = day.id;
       card.style.setProperty("--c", day.color);
 
-      // 下方行程卡片維持極簡「幾點＋在哪裡＋做什麼」呈現
+      // 下方行程卡片維持極簡「幾點＋在哪裡＋做什麼」呈現，並標示對應形狀編號
       const listItems = day.stops.map((s, i) => `
         <li class="item-row" data-day="${day.id}" data-idx="${i}">
+          <span class="item-shape">${shapeSvg(day.shape, day.color, i + 1, 18, "#ffffff", 1.5)}</span>
           <span class="item-time">${s.time}</span>
           <div>
-            <span class="item-name">${i + 1}. ${s.name}</span>
+            <span class="item-name">${s.name}</span>
             <span class="${s.warn ? "warn-tag" : "item-desc"}">（${s.desc}）</span>
           </div>
         </li>
@@ -2011,7 +2036,7 @@ __LEAFLET_JS__
 
       card.innerHTML = `
         <div class="day-header">
-          <div class="day-title">${day.title}</div>
+          <div class="day-title">${shapeSvg(day.shape, day.color, "", 14, "none", 0)}<span>${day.title}</span></div>
           <span class="status-badge">點選顯示</span>
         </div>
         <ul class="item-list">${listItems}</ul>
