@@ -7,6 +7,7 @@ tools/osm_routes.json
 tools/osm_stations.json
 tools/walk_cache.json
 tools/offline_geo_raw.json
+tools/tokyo_admin_geo.json
 google_sheets_sync_batch.json
 google_docs_a4_batch.json
 2027_tokyo_route_map_embed.png
