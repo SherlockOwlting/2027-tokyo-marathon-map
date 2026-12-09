@@ -40,16 +40,47 @@ def run(
     underline: bool = False,
     font_size: int = 11,
     color: str = C_TEXT,
+    font_family: str = FONT_FAMILY,
 ) -> dict[str, object]:
     return {
         "text": text,
         "bold": bold,
         "italic": False,
         "underline": underline,
-        "font_family": FONT_FAMILY,
+        "font_family": font_family,
         "font_size": font_size,
         "text_color": color,
     }
+
+
+def append_badge_runs(
+    runs: list[dict[str, object]],
+    text: str,
+    *,
+    bold: bool = True,
+    underline: bool = False,
+    font_size: float | int = 10.5,
+    color: str = C_TEXT,
+) -> None:
+    """拆分包含 U+2B1F (⬟) 的文字，為 ⬟ 套用 Noto Sans Symbols 2 以正確顯示指定紫色。"""
+    if "⬟" not in text:
+        runs.append(run(text, bold=bold, underline=underline, font_size=font_size, color=color))
+        return
+    parts = text.split("⬟")
+    for idx, part in enumerate(parts):
+        if part:
+            runs.append(run(part, bold=bold, underline=underline, font_size=font_size, color=color))
+        if idx < len(parts) - 1:
+            runs.append(
+                run(
+                    "⬟",
+                    bold=bold,
+                    underline=underline,
+                    font_size=font_size,
+                    color=color,
+                    font_family="Noto Sans Symbols 2",
+                )
+            )
 
 
 def make_day_runs(
@@ -66,11 +97,11 @@ def make_day_runs(
     runs: list[dict[str, object]] = []
     if leading_newline:
         runs.append(run("\n", font_size=5, color=C_TEXT))
-    runs.append(run(title + "\n", bold=True, underline=True, font_size=12.5, color=day_color))
+    append_badge_runs(runs, title + "\n", bold=True, underline=True, font_size=12.5, color=day_color)
     for idx, (badge, t_str, place, desc) in enumerate(items):
         suffix = "\n" if idx < len(items) - 1 else ""
         badge_col = "#0F2C59" if badge == "★" else day_color
-        runs.append(run(f"{badge} ", bold=True, font_size=10.5, color=badge_col))
+        append_badge_runs(runs, f"{badge} ", bold=True, font_size=10.5, color=badge_col)
         runs.append(run(f"{t_str} ", bold=True, font_size=10.5, color=day_color))
         runs.append(run(place, bold=True, font_size=10.5, color=C_TEXT))
         if desc:
@@ -89,9 +120,9 @@ def build_batch_ops() -> list[dict[str, object]]:
             "● Day 1｜3/4(四) 入住・搶跑鞋・烤雞御徒町",
             C_D1,
             [
-                ("●1", "13:00", "羽田機場 T3", "（CI 220抵・13:45進單軌）"),
-                ("●2a/b", "14:20", "台場 EXPO・DiverCity", "（區間快速轉臨海線）"),
-                ("★", "16:35", "淺草橋飯店", "（入住；備案計程車約¥5.3k–6.4k）"),
+                ("●1", "13:00", "羽田機場 T3", "（CI 220抵・13:45單軌）"),
+                ("●2a/b", "14:20", "台場 EXPO・DiverCity", "（轉臨海線）"),
+                ("★", "16:35", "淺草橋飯店", "（入住；計程車¥5.3–6.4k）"),
                 ("●3", "17:05", "本鄉 STEP SPORTS", "（先搶跑鞋跑裝）"),
                 ("●4", "18:00", "上野 LA COCORICO", "（預約法式烤雞）"),
                 ("●5", "19:05", "御徒町＆Seria上野丸井", "（19:30關）"),
@@ -146,7 +177,7 @@ def build_batch_ops() -> list[dict[str, object]]:
             "◆ Day 4｜3/7(日) 東馬正賽・高輪・秋葉原上野",
             C_D4,
             [
-                ("◆1/2", "07:00", "都廳東馬正賽", "／太太東京站大丸・3COINS"),
+                ("◆1/2", "07:00", "都廳東馬正賽", "／太太東京站・3COINS"),
                 ("◆2", "12:45", "丸之內會合喝一保堂", " → ★ 飯店午休"),
                 ("◆3", "15:35", "新橋 Y's Road", "（226三鐵/車褲）"),
                 ("◆4", "16:25", "NEWoMan高輪", "（排逾15分停損）"),
