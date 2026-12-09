@@ -1149,10 +1149,10 @@ __LEAFLET_JS__
           {
             time: "14:20", name: "台場 EXPO・DiverCity", query: "Tokyo Big Sight DiverCity Tokyo Plaza",
             dockTitleHtml: `${pLink("台場 EXPO (Tokyo Big Sight)", "Tokyo Big Sight")}・${pLink("DiverCity", "DiverCity Tokyo Plaza")}`,
-            desc: "馬拉松 EXPO 領物資、獨角獸鋼彈（15:45 取行李出發）",
+            desc: "馬拉松 EXPO 領物資、2F 哆啦A夢未來百貨、獨角獸鋼彈（15:45 取行李出發）",
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">行李與動線：</span>先將大行李暫寄${pLink("東京電訊港站大型置物櫃", "Tokyo Teleport Station")}（改札內外皆有）轉臨海線 1 站至${pLink("國際展示場站", "Kokusai-Tenjijo Station")}（步 3–7 分）進 ${pLink("Tokyo Big Sight 南展館", "Tokyo Big Sight")} 領物資（週四 10:00–21:00，領物資至 20:30；<strong>務必攜帶實體護照＋報到交換 QR</strong>）。</li>
-              <li><span class="dock-k">順遊與撤離：</span>領完回${pLink("DiverCity", "DiverCity Tokyo Plaza")} 看 2F ${pLink("獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}／7F 鋼彈基地（鄰近另有有明 ${pLink("small worlds EVA 彈射台", "SMALL WORLDS TOKYO")}）。<strong>15:45 準時取行李</strong>步往${pLink("お台場海浜公園站", "Odaiba-kaihinkoen Station")}搭百合海鷗號赴飯店（約 ¥550）。</li>
+              <li><span class="dock-k">順遊與撤離：</span>領完回${pLink("DiverCity", "DiverCity Tokyo Plaza")} 逛 ${pLink("2F 哆啦A夢未來百貨公司", "ドラえもん未来デパート ダイバーシティ東京 プラザ店")}（<strong>平日 11:00–20:00</strong>・2026/12 改裝新裝・東京唯一常設官方店・支援館內免稅）與 2F ${pLink("獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}／7F 鋼彈基地（鄰近另有有明 ${pLink("small worlds EVA 彈射台", "SMALL WORLDS TOKYO")}）。<strong>15:45 準時取行李</strong>步往${pLink("お台場海浜公園站", "Odaiba-kaihinkoen Station")}搭百合海鷗號赴飯店（約 ¥550）。</li>
               <li><span class="dock-k">計程車備案：</span>若逾 16:00 遇下班尖峰，可直接至 DiverCity 1F 排班站（挑 JPN TAXI 免迎車費，約 <strong>¥5,300–¥5,800</strong>）或以 <strong>GO / Uber</strong> 叫車（約 <strong>¥5,800–¥6,400</strong>，走首都高另加 ETC 約 ¥500–¥700），22–35 分直達飯店（出示地址：<code>東京都台東区柳橋1-2-8 ベルモントホテル</code>）。</li>
             </ul>`,
             lat: 35.6298, lng: 139.7755
@@ -1312,7 +1312,7 @@ __LEAFLET_JS__
             dockTitleHtml: `${pLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}・${pLink("原宿運動三店", "PUMA STORE HARAJUKU CAT STREET")}`,
             desc: "PARCO EVA、宮下 adidas、Oakley、PUMA",
             dockDescHtml: `<ul class="dock-bullets">
-              <li><span class="dock-k">① ${pLink("澀谷 PARCO 5F RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}：</span>EVA 官方潮牌（另竹下通口 Kiddyland 可看吉伊卡哇）。</li>
+              <li><span class="dock-k">① ${pLink("澀谷 PARCO 5F RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}：</span>EVA 官方潮牌。</li>
               <li><span class="dock-k">② ${pLink("MIYASHITA PARK adidas", "adidas Brand Flagship Store MIYASHITA PARK")}：</span>South 2F 辦館內免稅；找 Adizero <strong>KU8449 (¥12,100) / IX8976 (¥15,400)</strong>。</li>
               <li><span class="dock-k">③ ${pLink("Oakley Store 原宿", "OAKLEY STORE HARAJUKU")}：</span>看 Sutro / Radar EV / Sphaera（鎖定 <strong>Low Bridge Fit 亞洲版</strong>，約 ¥33,000 退稅價 ¥30,000）或 Meta Vanguard ¥96,580 起 / HSTN ¥77,220 起（注意台灣無保固且 AI 限區英文）。結帳問店內免稅。</li>
               <li><span class="dock-k">④ ${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")}：</span>Fast-R Nitro Elite 4（¥35,200 退稅 ¥32,000，鞋盒可拆留電子憑單）。</li>
@@ -1348,10 +1348,10 @@ __LEAFLET_JS__
             lat: 35.6901, lng: 139.6976
           },
           {
-            time: "17:50", name: "新宿 Alpen・adidas・Seria → 19:45 返房", query: "Alpen TOKYO Shinjuku",
-            dockTitleHtml: `${pLink("新宿 Alpen TOKYO", "Alpen TOKYO Shinjuku")}・${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}・${pLink("Seria 新宿丸井 Annex", "Seria 新宿マルイアネックス店")} → 19:45 返${pLink("飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            desc: "逛 10 層旗艦館、Seria 丸井 Annex 4F(20:00關)，補早餐後 19:45 早休",
-            dockDescHtml: `飯後逛 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")}（至 22:00，觀光 5% 券＋Smart Detax 約 2% 手續費）、${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}，並步行 3 分至 ${pLink("Seria 新宿丸井 Annex 4F", "Seria 新宿マルイアネックス店")}（<strong>20:00 關</strong>，品項極齊的高質感 ¥110 文具雜貨）；搭 JR 總武線 18 分直達淺草橋（¥210），出 A1 至 ${pLink("まいばすけっと 淺草橋1丁目店", "まいばすけっと 浅草橋1丁目店")}（07:00–23:00）買明日早餐香蕉/飯糰後 19:45 返房整裝。`,
+            time: "17:50", name: "新宿 Alpen・KIDDY LAND・Seria → 19:45 返房", query: "Alpen TOKYO Shinjuku",
+            dockTitleHtml: `${pLink("新宿 Alpen TOKYO", "Alpen TOKYO Shinjuku")}・${pLink("KIDDY LAND 新宿", "キデイランド 新宿店")}・${pLink("Seria 新宿丸井 Annex", "Seria 新宿マルイアネックス店")} → 19:45 返${pLink("飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "20:00 關 Seria、20:30 關 KIDDY LAND 新宿 1–4F、Alpen 旗艦館，19:45 早休",
+            dockDescHtml: `飯後步行 3 分先逛 ${pLink("Seria 新宿丸井 Annex 4F", "Seria 新宿マルイアネックス店")}（<strong>20:00 關</strong>，品項極齊的高質感 ¥110 文具雜貨），接著步 2 分赴 ${pLink("KIDDY LAND 新宿店", "キデイランド 新宿店")}（新宿オカダヤビル 1F–4F，<strong>10:30–20:30・支援免稅</strong>，吉伊卡哇／史努比日系角色旗艦）與 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")}（至 22:00，觀光 5% 券＋Smart Detax 約 2% 手續費）、${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}；搭 JR 總武線 18 分直達淺草橋（¥210），出 A1 至 ${pLink("まいばすけっと 淺草橋1丁目店", "まいばすけっと 浅草橋1丁目店")}（07:00–23:00）買明日早餐香蕉/飯糰後 19:45 返房整裝。`,
             lat: 35.6908, lng: 139.7024
           }
         ]
@@ -1365,12 +1365,12 @@ __LEAFLET_JS__
         shape: "diamond",
         stops: [
           {
-            time: "07:00", name: "都廳起跑正賽／太太東京站大丸・3COINS", query: "Tokyo Metropolitan Government Building",
-            dockTitleHtml: `${pLink("都廳起跑正賽", "Tokyo Metropolitan Government Building")}／${pLink("東京車站大丸", "Daimaru Tokyo Department Store")}・${pLink("3COINS 八重洲", "3COINS ヤエチカ店")}`,
-            desc: "08:30 寄物截止・09:10 開跑；太太逛一番街、八重洲 3COINS 與大丸", warn: true,
+            time: "07:00", name: "都廳起跑正賽／太太東京站 KIDDY・3COINS・大丸", query: "Tokyo Metropolitan Government Building",
+            dockTitleHtml: `${pLink("都廳起跑正賽", "Tokyo Metropolitan Government Building")}／${pLink("東京車站大丸", "Daimaru Tokyo Department Store")}・${pLink("KIDDY LAND 東京駅", "KIDDY LAND POP UP SHOP 東京駅店")}・${pLink("3COINS 八重洲", "3COINS ヤエチカ店")}`,
+            desc: "08:30 寄物截止・09:10 開跑；太太逛一番街 KIDDY LAND、八重洲 3COINS 與大丸", warn: true,
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">跑者時間表：</span>06:00 完食低纖早餐＋配戴 Insta360 GO Ultra（12 分快充艙放腰包）＋帶透明寄物袋＋防寒舊衣；07:00 搭 JR 赴新宿（¥210）；07:40 進${pLink("都廳起點", "Tokyo Metropolitan Government Building")}安檢 → <span class="dock-warn">08:30 寄物截止（嚴禁逾時）</span> → <strong>08:45 起跑區關門</strong> → <strong>09:10 起跑（目標 Sub-330）</strong>。</li>
-              <li><span class="dock-k">太太行程：</span>08:30 起床帶<strong>實體護照＋行動電源</strong>，09:10 出發（¥170）；09:30 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")}（NEWYORK PERFECT CHEESE / Butter Butler）＆一番街動漫街 → 10:00 ${pLink("八重洲地下街 3COINS (ヤエチカ店)", "3COINS ヤエチカ店")} ＆ ${pLink("大丸東京", "Daimaru Tokyo Department Store")}（Global Blue 扣 2.3%，常態伴手禮留 D5 羽田買）；用追蹤 App 掌握配速，12:30 至行幸通迎衝線。</li>
+              <li><span class="dock-k">太太行程：</span>08:30 起床帶<strong>實體護照＋行動電源</strong>，09:10 出發（¥170）；09:30 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")}（NEWYORK PERFECT CHEESE / Butter Butler）→ 10:00 一番街 B1 ${pLink("KIDDY LAND POP UP SHOP 東京駅店", "KIDDY LAND POP UP SHOP 東京駅店")}（10:00–20:30・支援一番街一括免稅）＆ ${pLink("八重洲地下街 3COINS (ヤエチカ店)", "3COINS ヤエチカ店")} ＆ ${pLink("大丸東京", "Daimaru Tokyo Department Store")}（Global Blue 扣 2.3%，常態伴手禮留 D5 羽田買）；用追蹤 App 掌握配速，12:30 至行幸通迎衝線。</li>
             </ul>`,
             lat: 35.6896, lng: 139.6917
           },
@@ -1504,9 +1504,9 @@ __LEAFLET_JS__
       { item: "祇園辻利抹茶捲＆晴空塔限定點心", price: "含稅約 ¥2,200（一般直購）", time: "D2 3/5 14:00–14:40",
         shops: pLink("東京晴空塔 Solamachi", "Tokyo Solamachi"),
         note: "未滿免稅門檻直接含稅買，專買晴空塔限定外盒款（晴空戀巧、Tokyo Banana 限定、6F 祇園辻利）。" },
-      { item: "動漫周邊與模型 (吉卜力 / EVA / 柯南 / 烏薩奇)", price: "¥6,600 → 退稅 ¥6,000", time: "D2 3/5 14:00 / D3 3/6 12:15 / D4 3/7 17:15",
-        shops: `${pLink("晴空塔 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")} / ${pLink("澀谷 PARCO RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} / ${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
-        note: "晴空塔東館 2F 橡子共和國(10:00–21:00)為宮崎駿吉卜力官方專賣且支援免稅；澀谷主攻 RADIO EVA；秋葉原主攻模型公仔與扭蛋。" },
+      { item: "動漫周邊與模型 (哆啦A夢 / 吉卜力 / KIDDY LAND / EVA)", price: "¥6,600 → 退稅 ¥6,000", time: "D1 14:20・D2 14:00・D3 12:15 & 17:50・D4 10:00 & 17:15",
+        shops: `${pLink("台場 2F 哆啦A夢未來百貨", "ドラえもん未来デパート ダイバーシティ東京 プラザ店")} / ${pLink("晴空塔 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")} / ${pLink("新宿 KIDDY LAND", "キデイランド 新宿店")} / ${pLink("東京站 KIDDY LAND", "KIDDY LAND POP UP SHOP 東京駅店")} / ${pLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} / ${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
+        note: "D1 DiverCity 2F 哆啦A夢未來百貨(平日 11:00–20:00・免稅)為東京唯一常設官方店；D2 晴空塔東館 2F 橡子共和國(10:00–21:00・免稅)；D3 新宿 KIDDY LAND(10:30–20:30・免稅)；D4 太太上午順逛一番街 B1 東京站 KIDDY LAND(10:00–20:30)；秋葉原主攻模型與扭蛋。" },
       { item: "STEP SPORTS 能量膠・鹽錠・BCAA", price: "約 ¥3,000（賽用不退稅）", time: "D1 3/4 17:05–17:45",
         shops: pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
         note: "正賽期間即拆封食用故直接結含稅價不退稅；未用完之液態能量膠返台須放托運行李。" },
@@ -1684,14 +1684,14 @@ __LEAFLET_JS__
               <li><strong>13:00 著陸 → 13:40–13:55 進單軌：</strong>下機入境證照（15–25 分，備妥 Visit Japan Web QR）＋等行李與海關（15–25 分）＋出 2F 入境大廳直行 2–3 分抵單軌 2F 閘口。</li>
               <li><strong>買票／IC 卡：</strong>有 <strong>Apple Pay Suica</strong> 直接感應進閘。若需購實體票或卡，2F 單軌閘口旁即有<strong>紅色 Welcome Suica 專用發賣機</strong>（免押金，可用現金／信用卡）、一般藍白購票機與 JR EAST 服務中心。</li>
               <li><strong>乘車月台與警告：</strong>上 <strong>3F「2番線（濱松町方向）」</strong>，<span style="color:#B91C1C;font-weight:800;">千萬勿搭「空港快速」（過站不停天王洲アイル）</span>；搭<strong>區間快速或普通</strong> 14–17 分抵天王洲アイル → <strong>南口</strong>出閘過路口走 6–10 分 → 轉<strong>臨海線 2 番線（新木場行）</strong>：1 站東京電訊港（IC ¥546 / 紙票 ¥550，寄行李、DiverCity）或 2 站國際展示場（IC ¥660 / 紙票 ¥670，步 3–7 分進 Big Sight EXPO；須帶護照＋QR，領至 20:30）。</li>
-              <li><strong>14:20–15:45 停留台場（約 85 分）：</strong>領物資與看鋼彈後，15:45 準時取行李搭百合海鷗號轉淺草線 16:35 抵飯店入住；若逾 16:00 遇下班尖峰，可搭計程車 22–35 分直達飯店（DiverCity 1F 排班站挑 JPN TAXI 約 ¥5,300–¥5,800、GO/Uber 約 ¥5,800–¥6,400；走首都高另加 ETC 約 ¥500–¥700）。</li>
+              <li><strong>14:20–15:45 停留台場（約 85 分）：</strong>領物資與逛 DiverCity 2F 哆啦A夢未來百貨(平日 11:00–20:00・免稅)／看鋼彈後，15:45 準時取行李搭百合海鷗號轉淺草線 16:35 抵飯店入住；若逾 16:00 遇下班尖峰，可搭計程車 22–35 分直達飯店（DiverCity 1F 排班站挑 JPN TAXI 約 ¥5,300–¥5,800、GO/Uber 約 ¥5,800–¥6,400；走首都高另加 ETC 約 ¥500–¥700）。</li>
             </ul>
           </div>
           <div class="g-card">
             <h3>Day 3 (3/6) ＆ Day 4 (3/7) 跑者 vs 太太分流與會合點</h3>
             <ul class="g-list">
               <li><strong>D3 07:00–09:00：</strong>跑者 07:00 赴皇居試跑 5K＋Raffine 盥洗（¥1,000）；太太於飯店睡飽吃早餐，08:30 搭淺草線→日本橋轉銀座線（¥210），<strong>09:00 於外苑前會合</strong>，09:15 前抵競技場 Gate E。</li>
-              <li><strong>D4 06:00–12:45：</strong>跑者 06:00 吃早餐、07:00 搭 JR 赴新宿都廳、07:40 安檢、<strong>08:30 寄物截止（嚴禁逾時）</strong>、08:45 分區關門、09:10 起跑；太太 09:10 帶實體護照出發，09:30 Gift Palette ＆ 一番街、10:00 大丸東京，<strong>12:30 至丸之內行幸通終點會合</strong>。</li>
+              <li><strong>D4 06:00–12:45：</strong>跑者 06:00 吃早餐、07:00 搭 JR 赴新宿都廳、07:40 安檢、<strong>08:30 寄物截止（嚴禁逾時）</strong>、08:45 分區關門、09:10 起跑；太太 09:10 帶實體護照出發，09:30 Gift Palette、10:00 一番街 B1 KIDDY LAND 東京駅店＆八重洲 3COINS＆大丸東京，<strong>12:30 至丸之內行幸通終點會合</strong>。</li>
               <li><strong>D4 19:35 鳥光國餐後：</strong>太太搭 JR 回淺草橋（¥160），20:20 前 7-11 買補給早休；跑者搭銀座線赴淺草（¥180），20:00 現場排隊看 ROCKZA 第 4 回（20:30–22:20，<strong>帶實體護照・禁攝影</strong>），22:50 返飯店。</li>
             </ul>
           </div>

@@ -68,7 +68,7 @@ STOPS: list[dict[str, object]] = [
         "b_dx": -13, "b_dy": -7, "l_dx": -28, "l_dy": -26, "anchor": "end", "leader": True,
     },
     {
-        "day": "D1", "num": "2a", "name": "台場 DiverCity(鋼彈)",
+        "day": "D1", "num": "2a", "name": "台場 DiverCity(鋼彈/哆啦)",
         "lat": 35.6251, "lng": 139.7756,
         "b_dx": 0, "b_dy": 0, "l_dx": -18, "l_dy": -4, "anchor": "end", "leader": True,
     },
@@ -165,7 +165,7 @@ STOPS: list[dict[str, object]] = [
         "b_dx": 0, "b_dy": -11, "l_dx": 16, "l_dy": -42, "anchor": "start", "leader": True,
     },
     {
-        "day": "D3", "num": "9", "name": "新宿 Alpen・adidas・Seria",
+        "day": "D3", "num": "9", "name": "新宿 Alpen・Kiddy・Seria",
         "lat": 35.6908, "lng": 139.7024,
         "b_dx": 11, "b_dy": 6, "l_dx": 26, "l_dy": 22, "anchor": "start", "leader": True,
     },
@@ -176,7 +176,7 @@ STOPS: list[dict[str, object]] = [
         "b_dx": 11, "b_dy": 14, "l_dx": 0, "l_dy": 0, "anchor": "start", "leader": False,
     },
     {
-        "day": "D4", "num": "2", "name": "東京站・大丸・3COINS・丸之內",
+        "day": "D4", "num": "2", "name": "東京站・大丸・Kiddy・3COINS",
         "lat": 35.6812, "lng": 139.7671,
         "b_dx": 0, "b_dy": 0, "l_dx": 18, "l_dy": 14, "anchor": "start", "leader": True,
     },
