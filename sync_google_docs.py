@@ -25,15 +25,11 @@ MAP_EMBED_PNG = PROJECT_ROOT / "2027_tokyo_route_map_embed.png"
 FONT_FAMILY = "Noto Sans TC"
 SIDE_TITLE_FONT_SIZE = 10.0
 SIDE_BODY_FONT_SIZE = 8.5
-SIDE_GAP_FONT_SIZE = 4
-# 第 1 頁（橫式 A4：841.89 x 595.28 pt）三欄配置
+SIDE_LINE_SPACING_PCT = 130  # 1.3 倍行高
+# 單頁橫式 A4（841.89 x 595.28 pt）三欄配置
 P1_COL_WIDTHS_PT = [232, 350, 234]
 P1_MAP_WIDTH_PT = 330
 P1_MAP_HEIGHT_PT = 516
-# 第 2 頁（直式 A4：595.28 x 841.89 pt）兩欄配置（左地圖｜右五天行程）
-P2_COL_WIDTHS_PT = [336, 234]
-P2_MAP_WIDTH_PT = 328
-P2_MAP_HEIGHT_PT = 513
 
 C_D1 = "#1D4ED8"     # 深寶藍（對應地圖 ●）
 C_D2 = "#15803D"     # 濃森林綠（對應地圖 ■）
@@ -107,7 +103,9 @@ def make_day_runs(
     """
     runs: list[dict[str, object]] = []
     if leading_newline:
-        runs.append(run("\n", font_size=SIDE_GAP_FONT_SIZE, color=C_TEXT))
+        # 先結束前一日最後一項，再空出完整一整行（至少一行高度）
+        runs.append(run("\n", font_size=SIDE_BODY_FONT_SIZE, color=C_TEXT))
+        runs.append(run("\n", font_size=SIDE_TITLE_FONT_SIZE, color=C_TEXT))
     append_badge_runs(runs, title + "\n", bold=True, underline=True, font_size=SIDE_TITLE_FONT_SIZE, color=day_color)
     for idx, (badge, t_str, place, desc) in enumerate(items):
         suffix = "\n" if idx < len(items) - 1 else ""
@@ -160,8 +158,8 @@ def build_batch_ops() -> list[dict[str, object]]:
         )
     )
 
-    # 中欄：第 1 頁地圖定位錨點
-    center_runs = [run("[[MAP_ANCHOR_1]]", font_size=11, color=C_TEXT)]
+    # 中欄：地圖定位錨點
+    center_runs = [run("[[MAP_ANCHOR]]", font_size=11, color=C_TEXT)]
 
     # 右欄：Day 3 (全9項完整條列) + Day 4 (全7項) + Day 5 (全2點3段)
     right_runs: list[dict[str, object]] = []
@@ -212,16 +210,8 @@ def build_batch_ops() -> list[dict[str, object]]:
         )
     )
 
-    # 第 2 頁直式右欄：完整五天行程（Day 1–5 垂直串接）
-    all_five_days_runs: list[dict[str, object]] = []
-    all_five_days_runs.extend(left_runs)
-    all_five_days_runs.append(run("\n", font_size=SIDE_GAP_FONT_SIZE, color=C_TEXT))
-    all_five_days_runs.extend(right_runs)
-
-    p2_left_runs = [run("[[MAP_ANCHOR_2]]", font_size=11, color=C_TEXT)]
-
     p1_ops: list[dict[str, object]] = [
-        # 1. 設定橫式 A4 頁面尺寸（841.89 x 595.28 pt）、純白底與緊湊邊距（移除頂部大標題）
+        # 1. 設定橫式 A4 頁面尺寸（841.89 x 595.28 pt）、純白底與緊湊邊距（無頂部大標題）
         {
             "op": "raw",
             "raw_request": {
@@ -243,7 +233,7 @@ def build_batch_ops() -> list[dict[str, object]]:
                 }
             },
         },
-        # 2. 第 1 頁（橫式 A4）：1x3 無底色三欄排版表（左欄2天｜中欄裁切後大字地圖｜右欄3天）
+        # 2. 單頁橫式 A4：1x3 無底色三欄排版表（左欄2天｜中欄裁切後大字地圖｜右欄3天）
         {
             "op": "insert-table",
             "rows": 1,
@@ -258,21 +248,7 @@ def build_batch_ops() -> list[dict[str, object]]:
             "table_font_size": SIDE_BODY_FONT_SIZE,
         },
     ]
-
-    p2_table_op: dict[str, object] = {
-        "op": "insert-table",
-        "rows": 1,
-        "cols": 2,
-        "table_rich_data": [[p2_left_runs, all_five_days_runs]],
-        "table_col_widths": P2_COL_WIDTHS_PT,
-        "table_cell_colors": [["#FFFFFF", "#FFFFFF"]],
-        "table_cell_alignments": [["CENTER", "START"]],
-        "table_border_color": "#FFFFFF",
-        "table_border_width": 0.5,
-        "table_font_family": FONT_FAMILY,
-        "table_font_size": SIDE_BODY_FONT_SIZE,
-    }
-    return p1_ops, p2_table_op
+    return p1_ops
 
 
 def find_anchor_range(doc_id: str, anchor: str) -> tuple[int, int]:
@@ -347,74 +323,47 @@ def main() -> None:
     parser.add_argument("--image-url", default="", help="直接插入指定公開圖片 URL（可略過 Drive 暫存上傳）")
     args = parser.parse_args()
 
-    p1_ops, p2_table_op = build_batch_ops()
+    p1_ops = build_batch_ops()
 
     # 準備嵌入用圖片
     with Image.open(MAP_PNG) as im:
         im.save(MAP_EMBED_PNG, dpi=(235, 235))
 
-    # 1. 寫入第 1 頁（橫式 A4 三欄結構）
+    # 1. 寫入單頁橫式 A4 三欄結構
     run_batch(p1_ops, BATCH_JSON.name, replace_all=True)
 
-    # 2. 在第 1 頁尾端插入 NEXT_PAGE 分節符，切換第 2 頁為直式 A4（flipPageOrientation=true）並寫入兩欄表
+    # 2. 將兩側行程每項行高設定為 1.3 倍（lineSpacing = 130）
     end_idx = get_body_end_index(DOC_ID)
-    break_idx = end_idx - 1
-    run_batch(
-        [
-            {
-                "op": "raw",
-                "raw_request": {
-                    "insertSectionBreak": {
-                        "sectionType": "NEXT_PAGE",
-                        "location": {"index": break_idx},
-                    }
-                },
-            }
-        ],
-        "google_docs_sec_break.json",
-    )
-
-    p2_ops: list[dict[str, object]] = [
-        p2_table_op,
+    a_start, a_end = find_anchor_range(DOC_ID, "[[MAP_ANCHOR]]")
+    spacing_ops: list[dict[str, object]] = [
+        {
+            "op": "raw",
+            "raw_request": {
+                "updateParagraphStyle": {
+                    "range": {"startIndex": 2, "endIndex": a_start - 1},
+                    "paragraphStyle": {"lineSpacing": SIDE_LINE_SPACING_PCT},
+                    "fields": "lineSpacing",
+                }
+            },
+        },
+        {
+            "op": "raw",
+            "raw_request": {
+                "updateParagraphStyle": {
+                    "range": {"startIndex": a_end + 1, "endIndex": end_idx - 1},
+                    "paragraphStyle": {"lineSpacing": SIDE_LINE_SPACING_PCT},
+                    "fields": "lineSpacing",
+                }
+            },
+        },
+        {"op": "delete-range", "start": a_start, "end": a_end},
     ]
-    run_batch(p2_ops, "google_docs_p2_table.json")
+    run_batch(spacing_ops, "google_docs_spacing_and_del.json")
 
-    end_idx_after = get_body_end_index(DOC_ID)
-    run_batch(
-        [
-            {
-                "op": "raw",
-                "raw_request": {
-                    "updateSectionStyle": {
-                        "range": {"startIndex": break_idx + 1, "endIndex": end_idx_after - 1},
-                        "sectionStyle": {
-                            "flipPageOrientation": True,
-                            "marginTop": {"magnitude": 8, "unit": "PT"},
-                            "marginBottom": {"magnitude": 8, "unit": "PT"},
-                            "marginLeft": {"magnitude": 12, "unit": "PT"},
-                            "marginRight": {"magnitude": 12, "unit": "PT"},
-                        },
-                        "fields": "flipPageOrientation,marginTop,marginBottom,marginLeft,marginRight",
-                    }
-                },
-            }
-        ],
-        "google_docs_p2_orient.json",
-    )
-
-    # 3. 取得地圖圖片 contentUri（若未傳 --image-url，先於錨點 1 上傳一次取得 URI）
-    a1_start, a1_end = find_anchor_range(DOC_ID, "[[MAP_ANCHOR_1]]")
+    # 3. 取得地圖圖片 contentUri 並以精準尺寸 (330 x 516 PT) 嵌入中欄
     if args.image_url:
         content_uri = args.image_url
-        run_batch(
-            [{"op": "delete-range", "start": a1_start, "end": a1_end}],
-            "google_docs_del_a1.json",
-        )
     else:
-        run_batch(
-            [{"op": "delete-range", "start": a1_start, "end": a1_end}],
-            "google_docs_del_a1.json",
-        )
         subprocess.run(
             [
                 "gdocs",
@@ -423,7 +372,7 @@ def main() -> None:
                 DOC_ID,
                 str(MAP_EMBED_PNG),
                 "--index",
-                str(a1_start),
+                str(a_start),
             ],
             check=True,
         )
@@ -438,46 +387,31 @@ def main() -> None:
         content_uri = imgs_list[-1].get("contentUri") or imgs_list[-1].get("uri")
         if not content_uri:
             raise RuntimeError(f"無法從 list-images 取得 contentUri: {imgs_data}")
-        # 刪除剛剛暫時插入的未縮放圖片，改由下一步統一精準尺寸插入
         run_batch(
-            [{"op": "delete-range", "start": a1_start, "end": a1_start + 1}],
+            [{"op": "delete-range", "start": a_start, "end": a_start + 1}],
             "google_docs_del_tmp_img.json",
         )
 
-    # 4. 找出第 2 頁錨點並從後往前精準插入兩張指定尺寸的地圖（避免索引偏移）
-    a2_start, a2_end = find_anchor_range(DOC_ID, "[[MAP_ANCHOR_2]]")
-    insert_imgs_ops = [
-        {"op": "delete-range", "start": a2_start, "end": a2_end},
-        {
-            "op": "raw",
-            "raw_request": {
-                "insertInlineImage": {
-                    "uri": content_uri,
-                    "location": {"index": a2_start},
-                    "objectSize": {
-                        "width": {"magnitude": P2_MAP_WIDTH_PT, "unit": "PT"},
-                        "height": {"magnitude": P2_MAP_HEIGHT_PT, "unit": "PT"},
-                    },
-                }
-            },
-        },
-        {
-            "op": "raw",
-            "raw_request": {
-                "insertInlineImage": {
-                    "uri": content_uri,
-                    "location": {"index": a1_start},
-                    "objectSize": {
-                        "width": {"magnitude": P1_MAP_WIDTH_PT, "unit": "PT"},
-                        "height": {"magnitude": P1_MAP_HEIGHT_PT, "unit": "PT"},
-                    },
-                }
-            },
-        },
-    ]
-    run_batch(insert_imgs_ops, "google_docs_insert_both_imgs.json")
+    run_batch(
+        [
+            {
+                "op": "raw",
+                "raw_request": {
+                    "insertInlineImage": {
+                        "uri": content_uri,
+                        "location": {"index": a_start},
+                        "objectSize": {
+                            "width": {"magnitude": P1_MAP_WIDTH_PT, "unit": "PT"},
+                            "height": {"magnitude": P1_MAP_HEIGHT_PT, "unit": "PT"},
+                        },
+                    }
+                },
+            }
+        ],
+        "google_docs_insert_img.json",
+    )
 
-    print(f"✅ 已同步雙頁文件（P1橫式三欄＋P2直式兩欄）：https://docs.google.com/document/d/{DOC_ID}/edit")
+    print(f"✅ 已同步單頁橫式 A4 文件（1.3倍行高＋日間空行＋裁切大字地圖）：https://docs.google.com/document/d/{DOC_ID}/edit")
 
 
 if __name__ == "__main__":
