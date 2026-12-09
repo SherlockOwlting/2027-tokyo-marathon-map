@@ -785,8 +785,17 @@ __LEAFLET_CSS__
 
     .g-kv {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .g-kv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      .g-kv { grid-template-columns: 1fr; }
     }
 
     .g-item-box {
@@ -795,29 +804,49 @@ __LEAFLET_CSS__
       border-radius: 8px;
       padding: 8px 10px;
       background: #fafcff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .g-item-box.g-item-wide {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 540px) {
+      .g-item-box.g-item-wide { grid-column: auto; }
     }
 
     .g-item-head {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      margin-bottom: 5px;
+    }
+
+    .g-item-title {
+      font-size: 13px;
       font-weight: 800;
-      color: #111827;
-      margin-bottom: 3px;
+      color: #0F2C59;
+      line-height: 1.35;
+      width: 100%;
     }
 
     .g-price {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #145A32;
       font-weight: 800;
-      white-space: nowrap;
+      background: #ecfdf5;
+      padding: 2px 6px;
+      border-radius: 5px;
+      line-height: 1.35;
+      white-space: normal;
     }
 
     .g-meta {
       font-size: 12px;
       color: #374151;
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
     .offline-panel {
@@ -1470,49 +1499,55 @@ __LEAFLET_JS__
       }
     ];
 
+    // 依內容高度由短至長分列排序，使同列三張卡片高度齊平、減少空白浪費
     const SHOPPING_ITEMS = [
+      // Row 1：精簡短卡（3 張等高）
       { item: "PUMA Fast-R Nitro Elite 4", price: "¥35,200 → 退稅 ¥32,000 (NT$7,146)", time: "D3 3/6 12:15–13:30 / 17:50",
         shops: `${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
         note: "原宿 PUMA 營業至 20:00；一般物品可在日本穿用，鞋盒可拆留電子憑單。" },
-      { item: "adidas Adizero 壓縮短褲 (KU8449 / IX8976)", price: "¥12,100–¥15,400 → 退稅約 ¥14,000", time: "D1 3/4 17:05 / D3 3/6 12:15 & 17:50",
-        shops: `${pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷")} / ${pLink("宮下 adidas", "adidas Brand Flagship Store MIYASHITA PARK")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
-        note: "均具後腰 3 口袋：RUN EVO (KU8449 ¥12,100 含拉鍊袋)、コントロール (IX8976 ¥15,400 RHEON 抑振、台灣未賣)。STEP SPORTS 店內 0% 費免稅＋5–7% 券最優。" },
-      { item: "226 三鐵褲 & 北高長程神褲", price: "¥14,300–¥19,580 → 退稅 ¥13,000–¥17,800", time: "D4 3/7 15:35–16:15",
-        shops: pLink("Y's Road 新橋三鐵館", "Y's Road Shimbashi Triathlon"),
-        note: "226 三鐵：2XU Aero 9\"(約 ¥19,580 排水墊＋強壓縮)／HUUB 日本限定 Long Course(約 ¥14,300)；北高神褲：PEARL iZUMi T230MEGA II(¥15,400 300km+極厚墊)。全店免稅＋5–8% 觀光條碼券。" },
-      { item: "Oakley 運動太陽眼鏡 / Oakley Meta AI", price: "常規 ¥33,000(退稅 ¥30,000) / AI ¥77,220 起", time: "D3 3/6 12:15–13:30",
-        shops: `${pLink("Oakley 原宿直營", "OAKLEY STORE HARAJUKU")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
-        note: "常規鎖定 Low Bridge Fit 亞洲版試戴版型與限定色；AI 款 Vanguard ¥96,580 起 / HSTN ¥77,220 起，台灣無本地保固且 Meta AI 具區域與英文語音限制。" },
       { item: "Sony FE 全幅鏡頭", price: "參考 ¥88,000 → 退稅 ¥80,000", time: "D4 3/7 17:15–17:55",
         shops: pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara"),
         note: "BicCamera 退稅 0% 手續費（Yodobashi 扣 Global Blue 2.3%）；鏡頭務必隨身手提登機。" },
-      { item: "日牌專業泳具 (arena / Mizuno / SWANS)", price: "¥15,400 → 退稅 ¥14,000", time: "D1 3/4 19:05–19:30",
-        shops: `${pLink("上野 Sports Juen アメ横館", "スポーツジュエン アメ横館 上野")} / ${pLink("BENEX 館", "スポーツジュエン BENEX館 上野")}`,
-        note: "19:30 關門需排第一站！免費 App 享 9 折＋免稅；旁 BENEX 館 3F 可看跑服。排除台牌。" },
       { item: "mont-bell 輕量防風外套／雨衣", price: "¥13,200 → 退稅 ¥12,000", time: "D1 3/4 19:45–20:15",
         shops: pLink("mont-bell 御徒町", "mont-bell 御徒町"),
         note: "走 PIE VAT 退稅系統（扣約 2.5%–3%，建議先裝 App）；一般物品旅途可直接穿用。" },
+      // Row 2：中短卡（3 張等高）
       { item: "UNIQLO 超極暖發熱衣＆防風衣", price: "¥8,800 → 退稅 ¥8,000", time: "D1 3/4 19:45–20:30",
         shops: pLink("UNIQLO 吉池本店", "UNIQLO Okachimachi Yoshiike"),
         note: "營業至 21:00；走 J-TaxRefund（抽退稅額約 10%，須於 180 天內線上登錄）。" },
-      { item: "常備藥妝・合利他命・EVE・貼布", price: "¥5,500 → 退稅 ¥5,000", time: "D1 3/4 19:30–19:45 / D4 3/7 17:15",
-        shops: `${pLink("OS Drug 上野店", "OSドラッグ 上野店")} / ${pLink("多慶屋", "多慶屋 御徒町")} / ${pLink("唐吉秋葉原", "ドン・キホーテ 秋葉原店")}`,
-        note: "OS Drug(19:45關) 現金含稅常更便宜；滿額大宗選多慶屋或唐吉用 5–7% 動態券＋0% 退稅手續費。消耗品離境前不可拆封！" },
-      { item: "一保堂抹茶＆東京車站限定銘菓", price: "¥4,400 → 退稅 ¥4,000", time: "D4 3/7 上午 / D5 3/8 TIAT 提貨",
-        shops: `${pLink("一保堂丸之內", "一保堂茶舗 東京丸の内店")} / ${pLink("大丸東京", "Daimaru Tokyo Department Store")} / 羽田 TIAT`,
-        note: "大丸退稅抽 2.3% 手續費，僅買限定款；N.Y.C.SAND / ROYCE' / YOKU MOKU 等留 D5 羽田 TIAT 事前預約免稅再 95 折。" },
-      { item: "祇園辻利抹茶捲＆晴空塔限定點心", price: "含稅約 ¥2,200（一般直購）", time: "D2 3/5 14:00–14:40",
-        shops: pLink("東京晴空塔 Solamachi", "Tokyo Solamachi"),
-        note: "未滿免稅門檻直接含稅買，專買晴空塔限定外盒款（晴空戀巧、Tokyo Banana 限定、6F 祇園辻利）。" },
-      { item: "動漫周邊與模型 (哆啦A夢 / 吉卜力 / KIDDY LAND / EVA)", price: "¥6,600 → 退稅 ¥6,000", time: "D1 14:20・D2 14:00・D3 12:15 & 17:50・D4 10:00 & 17:15",
-        shops: `${pLink("台場 2F 哆啦A夢未來百貨", "ドラえもん未来デパート ダイバーシティ東京 プラザ店")} / ${pLink("晴空塔 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")} / ${pLink("新宿 KIDDY LAND", "キデイランド 新宿店")} / ${pLink("東京站 KIDDY LAND", "KIDDY LAND POP UP SHOP 東京駅店")} / ${pLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} / ${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
-        note: "D1 DiverCity 2F 哆啦A夢未來百貨(平日 11:00–20:00・免稅)為東京唯一常設官方店；D2 晴空塔東館 2F 橡子共和國(10:00–21:00・免稅)；D3 新宿 KIDDY LAND(10:30–20:30・免稅)；D4 太太上午順逛一番街 B1 東京站 KIDDY LAND(10:00–20:30)；秋葉原主攻模型與扭蛋。" },
       { item: "STEP SPORTS 能量膠・鹽錠・BCAA", price: "約 ¥3,000（賽用不退稅）", time: "D1 3/4 17:05–17:45",
         shops: pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
         note: "正賽期間即拆封食用故直接結含稅價不退稅；未用完之液態能量膠返台須放托運行李。" },
+      { item: "祇園辻利抹茶捲＆晴空塔限定點心", price: "含稅約 ¥2,200（一般直購）", time: "D2 3/5 14:00–14:40",
+        shops: pLink("東京晴空塔 Solamachi", "Tokyo Solamachi"),
+        note: "未滿免稅門檻直接含稅買，專買晴空塔限定外盒款（晴空戀巧、Tokyo Banana 限定、6F 祇園辻利）。" },
+      // Row 3：標準卡（3 張等高）
+      { item: "日牌專業泳具 (arena / Mizuno / SWANS)", price: "¥15,400 → 退稅 ¥14,000", time: "D1 3/4 19:05–19:30",
+        shops: `${pLink("上野 Sports Juen アメ横館", "スポーツジュエン アメ横館 上野")} / ${pLink("BENEX 館", "スポーツジュエン BENEX館 上野")}`,
+        note: "19:30 關門需排第一站！免費 App 享 9 折＋免稅；旁 BENEX 館 3F 可看跑服。排除台牌。" },
+      { item: "一保堂抹茶＆東京車站限定銘菓", price: "¥4,400 → 退稅 ¥4,000", time: "D4 3/7 上午 / D5 3/8 TIAT 提貨",
+        shops: `${pLink("一保堂丸之內", "一保堂茶舗 東京丸の内店")} / ${pLink("大丸東京", "Daimaru Tokyo Department Store")} / 羽田 TIAT`,
+        note: "大丸退稅抽 2.3% 手續費，僅買限定款；N.Y.C.SAND / ROYCE' / YOKU MOKU 等留 D5 羽田 TIAT 事前預約免稅再 95 折。" },
+      { item: "常備藥妝・合利他命・EVE・貼布", price: "¥5,500 → 退稅 ¥5,000", time: "D1 3/4 19:30–19:45 / D4 3/7 17:15",
+        shops: `${pLink("OS Drug 上野店", "OSドラッグ 上野店")} / ${pLink("多慶屋", "多慶屋 御徒町")} / ${pLink("唐吉秋葉原", "ドン・キホーテ 秋葉原店")}`,
+        note: "OS Drug(19:45關) 現金含稅常更便宜；滿額大宗選多慶屋或唐吉用 5–7% 動態券＋0% 退稅手續費。消耗品離境前不可拆封！" },
+      // Row 4：中高卡（3 張等高）
+      { item: "Oakley 運動太陽眼鏡 / Oakley Meta AI", price: "常規 ¥33,000(退稅 ¥30,000) / AI ¥77,220 起", time: "D3 3/6 12:15–13:30",
+        shops: `${pLink("Oakley 原宿直營", "OAKLEY STORE HARAJUKU")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
+        note: "常規鎖定 Low Bridge Fit 亞洲版試戴版型與限定色；AI 款 Vanguard ¥96,580 起 / HSTN ¥77,220 起，台灣無本地保固且 Meta AI 具區域與英文語音限制。" },
+      { item: "226 三鐵褲 & 北高長程神褲", price: "¥14,300–¥19,580 → 退稅 ¥13,000–¥17,800", time: "D4 3/7 15:35–16:15",
+        shops: pLink("Y's Road 新橋三鐵館", "Y's Road Shimbashi Triathlon"),
+        note: "226 三鐵：2XU Aero 9\"(約 ¥19,580 排水墊＋強壓縮)／HUUB 日本限定 Long Course(約 ¥14,300)；北高神褲：PEARL iZUMi T230MEGA II(¥15,400 300km+極厚墊)。全店免稅＋5–8% 觀光條碼券。" },
       { item: "日本限定高質感百元／300円文具與生活雜貨 (太太精選)", price: "¥3,300（一般含稅不退稅）", time: "D1 19:05・D2 14:00・D3 17:50・D4 10:00",
         shops: `${pLink("Seria 上野丸井7F", "Seria 上野マルイ店")} / ${pLink("Solamachi NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")} / ${pLink("Seria 新宿丸井Annex", "Seria 新宿マルイアネックス店")} / ${pLink("東京站 3COINS ヤエチカ", "3COINS ヤエチカ店")}`,
-        note: "Seria（¥110 均一，台灣無分店）主打高顏值日系文具手帳與收納；NATURAL KITCHEN &（¥110 起）與 3COINS（¥330）全在行程商場內零繞路。" }
+        note: "Seria（¥110 均一，台灣無分店）主打高顏值日系文具手帳與收納；NATURAL KITCHEN &（¥110 起）與 3COINS（¥330）全在行程商場內零繞路。" },
+      // Row 5：最長卡配對（1 欄＋2 欄滿格齊平）
+      { item: "adidas Adizero 壓縮短褲 (KU8449 / IX8976)", price: "¥12,100–¥15,400 → 退稅約 ¥14,000", time: "D1 3/4 17:05 / D3 3/6 12:15 & 17:50",
+        shops: `${pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷")} / ${pLink("宮下 adidas", "adidas Brand Flagship Store MIYASHITA PARK")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
+        note: "均具後腰 3 口袋：RUN EVO (KU8449 ¥12,100 含拉鍊袋)、コントロール (IX8976 ¥15,400 RHEON 抑振、台灣未賣)。STEP SPORTS 店內 0% 費免稅＋5–7% 券最優。" },
+      { item: "動漫周邊與模型 (哆啦A夢 / 吉卜力 / KIDDY LAND / EVA)", price: "¥6,600 → 退稅 ¥6,000", time: "D1 14:20・D2 14:00・D3 12:15 & 17:50・D4 10:00 & 17:15", wide: true,
+        shops: `${pLink("台場 2F 哆啦A夢未來百貨", "ドラえもん未来デパート ダイバーシティ東京 プラザ店")} / ${pLink("晴空塔 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")} / ${pLink("新宿 KIDDY LAND", "キデイランド 新宿店")} / ${pLink("東京站 KIDDY LAND", "KIDDY LAND POP UP SHOP 東京駅店")} / ${pLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} / ${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
+        note: "D1 DiverCity 2F 哆啦A夢未來百貨(平日 11:00–20:00・免稅)為東京唯一常設官方店；D2 晴空塔東館 2F 橡子共和國(10:00–21:00・免稅)；D3 新宿 KIDDY LAND(10:30–20:30・免稅)；D4 太太上午順逛一番街 B1 東京站 KIDDY LAND(10:00–20:30)；秋葉原主攻模型與扭蛋。" }
     ];
 
     const guideModal = document.getElementById("guideModal");
@@ -1626,8 +1661,8 @@ __LEAFLET_JS__
             <h3>推薦採購清單（14 項參考行情＆指定門市｜合計 ¥253,580 / 退稅後 ¥231,300） <span class="g-tag">點擊藍字直開 GMAP</span></h3>
             <div class="g-kv">
               ${SHOPPING_ITEMS.map((x) => `
-                <div class="g-item-box">
-                  <div class="g-item-head"><span>${x.item}</span><span class="g-price">${x.price}</span></div>
+                <div class="g-item-box${x.wide ? " g-item-wide" : ""}">
+                  <div class="g-item-head"><div class="g-item-title">${x.item}</div><div class="g-price">${x.price}</div></div>
                   <div class="g-meta"><strong>時段：</strong>${x.time}<br/><strong>門市：</strong>${x.shops}<br/>${x.note}</div>
                 </div>
               `).join("")}
