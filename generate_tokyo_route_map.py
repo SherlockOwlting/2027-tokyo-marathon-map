@@ -21,6 +21,22 @@ GEO_JSON = PROJECT_ROOT / "tools" / "doc_map_geo.json"
 SVG_PATH = PROJECT_ROOT / "2027_tokyo_route_map_portrait.svg"
 PNG_PATH = PROJECT_ROOT / "2027_tokyo_route_map_portrait.png"
 
+# 畫布字級常數（景點文字大兩級、說明文字大一級，供 A4 橫式中欄清晰閱讀）
+TITLE_FONT_SIZE = 24.0
+COMPASS_FONT_SIZE = 19.5
+HUB_LABEL_FONT_SIZE = 20.5
+STOP_LABEL_FONT_SIZE = 19.0
+STOP_LABEL_STROKE_W = 6.2
+WARD_LABEL_FONT_SIZE = 16.0
+BAY_LABEL_FONT_SIZE = 18.5
+PARK_LABEL_FONT_SIZE = 14.5
+RAIL_TAG_FONT_SIZE = 13.8
+SCALE_FONT_SIZE = 15.5
+LEGEND_DAY_FONT_SIZE = 18.5
+LEGEND_LINE_R2_FONT_SIZE = 17.0
+LEGEND_LINE_R3_FONT_SIZE = 17.5
+LEGEND_FOOTNOTE_FONT_SIZE = 17.0
+
 # 直式畫布尺寸（適配橫式 A4 中央欄 282 x 470 pt）
 W = 900
 H = 1500
@@ -59,7 +75,7 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "HUB", "num": "★", "name": "淺草橋飯店(基地)",
         "lat": 35.6974, "lng": 139.7860,
-        "b_dx": 0, "b_dy": 0, "l_dx": 14, "l_dy": 22, "anchor": "start", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": 10, "l_dy": 26, "anchor": "start", "leader": True,
     },
     # --- Day 1 (#1D4ED8 實心圓形 ●) ---
     {
@@ -80,33 +96,33 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D1", "num": "3", "name": "本鄉 STEP SPORTS",
         "lat": 35.7042, "lng": 139.7568,
-        "b_dx": 0, "b_dy": 0, "l_dx": -18, "l_dy": -24, "anchor": "end", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": -24, "l_dy": -32, "anchor": "end", "leader": True,
     },
     {
         "day": "D1", "num": "4", "name": "上野 LA COCORICO",
         "lat": 35.7138, "lng": 139.7773,
-        "b_dx": 8, "b_dy": -8, "l_dx": -34, "l_dy": -64, "anchor": "end", "leader": True,
+        "b_dx": 8, "b_dy": -8, "l_dx": -66, "l_dy": -68, "anchor": "end", "leader": True,
     },
     {
         "day": "D1", "num": "5", "name": "御徒町泳具・Seria丸井",
         "lat": 35.7074, "lng": 139.7747,
-        "b_dx": 0, "b_dy": 4, "l_dx": -104, "l_dy": 36, "anchor": "end", "leader": True,
+        "b_dx": 0, "b_dy": 4, "l_dx": -106, "l_dy": 16, "anchor": "end", "leader": True,
     },
     # --- Day 2 (#15803D 實心正方形 ■) ---
     {
         "day": "D2", "num": "1", "name": "淺草寺・雷門",
         "lat": 35.7148, "lng": 139.7967,
-        "b_dx": 7, "b_dy": -9, "l_dx": 22, "l_dy": -52, "anchor": "start", "leader": True,
+        "b_dx": 7, "b_dy": -9, "l_dx": 112, "l_dy": -56, "anchor": "end", "leader": True,
     },
     {
         "day": "D2", "num": "2", "name": "龜十銅鑼燒",
         "lat": 35.7111, "lng": 139.7960,
-        "b_dx": 8, "b_dy": 9, "l_dx": 32, "l_dy": -18, "anchor": "start", "leader": True,
+        "b_dx": 8, "b_dy": 9, "l_dx": 114, "l_dy": -10, "anchor": "end", "leader": True,
     },
     {
         "day": "D2", "num": "3", "name": "晴空塔・Solamachi・千房",
         "lat": 35.7101, "lng": 139.8107,
-        "b_dx": 0, "b_dy": 0, "l_dx": 42, "l_dy": 36, "anchor": "end", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": 42, "l_dy": 48, "anchor": "end", "leader": True,
     },
     {
         "day": "D2", "num": "4", "name": "國立新美術館",
@@ -122,7 +138,7 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D3", "num": "1", "name": "皇居 5K 試跑",
         "lat": 35.6852, "lng": 139.7528,
-        "b_dx": 0, "b_dy": 0, "l_dx": 14, "l_dy": -24, "anchor": "start", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": 14, "l_dy": -28, "anchor": "start", "leader": True,
     },
     {
         "day": "D3", "num": "2", "name": "外苑＆國立競技場",
@@ -142,7 +158,7 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D3", "num": "4b", "name": "原宿運動三店(宮下/Oakley/PUMA)",
         "lat": 35.6666, "lng": 139.7068,
-        "b_dx": 0, "b_dy": 0, "l_dx": -12, "l_dy": -26, "anchor": "end", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": -296, "l_dy": -26, "anchor": "start", "leader": True,
     },
     {
         "day": "D3", "num": "5", "name": "羽根木公園賞梅",
@@ -157,17 +173,17 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D3", "num": "7", "name": "東京都廳 45F / 東馬起點",
         "lat": 35.6896, "lng": 139.6917,
-        "b_dx": -13, "b_dy": 11, "l_dx": -28, "l_dy": 36, "anchor": "end", "leader": True,
+        "b_dx": -13, "b_dy": 11, "l_dx": -228, "l_dy": 38, "anchor": "start", "leader": True,
     },
     {
         "day": "D3", "num": "8", "name": "三國一烏龍麵",
         "lat": 35.6901, "lng": 139.6976,
-        "b_dx": 0, "b_dy": -11, "l_dx": 16, "l_dy": -42, "anchor": "start", "leader": True,
+        "b_dx": 0, "b_dy": -11, "l_dx": 12, "l_dy": -46, "anchor": "start", "leader": True,
     },
     {
         "day": "D3", "num": "9", "name": "新宿 Alpen・Kiddy・Seria",
         "lat": 35.6908, "lng": 139.7024,
-        "b_dx": 11, "b_dy": 6, "l_dx": 26, "l_dy": 22, "anchor": "start", "leader": True,
+        "b_dx": 11, "b_dy": 6, "l_dx": 22, "l_dy": 22, "anchor": "start", "leader": True,
     },
     # --- Day 4 (#D97706 實心菱形 ◆) ---
     {
@@ -178,7 +194,7 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D4", "num": "2", "name": "東京站・大丸・Kiddy・3COINS",
         "lat": 35.6812, "lng": 139.7671,
-        "b_dx": 0, "b_dy": 0, "l_dx": 18, "l_dy": 14, "anchor": "start", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": 256, "l_dy": 24, "anchor": "end", "leader": True,
     },
     {
         "day": "D4", "num": "3", "name": "新橋 Y's Road 三鐵館",
@@ -193,7 +209,7 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D4", "num": "5", "name": "秋葉原 Bic・唐吉・Animate",
         "lat": 35.6984, "lng": 139.7731,
-        "b_dx": 0, "b_dy": 0, "l_dx": -24, "l_dy": 20, "anchor": "end", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": -18, "l_dy": 20, "anchor": "end", "leader": True,
     },
     {
         "day": "D4", "num": "6", "name": "上野 鳥光國",
@@ -203,7 +219,7 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D4", "num": "7", "name": "淺草 ROCKZA",
         "lat": 35.7135, "lng": 139.7932,
-        "b_dx": -12, "b_dy": 0, "l_dx": -14, "l_dy": -52, "anchor": "end", "leader": True,
+        "b_dx": -12, "b_dy": 0, "l_dx": -6, "l_dy": -52, "anchor": "end", "leader": True,
     },
     # --- Day 5 (#7E22CE 實心正五邊形 ⬟) ---
     {
@@ -361,15 +377,15 @@ def build_svg() -> str:
     for wname, lon, lat in ward_label_coords:
         wx, wy = proj(lon, lat)
         bg_label_elems.append(
-            f'<text x="{wx}" y="{wy}" text-anchor="middle" font-size="14" font-weight="600" '
-            f'fill="#7A828C" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke" opacity="0.88">'
+            f'<text x="{wx}" y="{wy}" text-anchor="middle" font-size="{WARD_LABEL_FONT_SIZE}" font-weight="600" '
+            f'fill="#7A828C" stroke="#FFFFFF" stroke-width="3.8" paint-order="stroke" opacity="0.88">'
             f'{wname}</text>'
         )
 
     bx, by_sea = proj(139.7980, 35.5880)
     bg_label_elems.append(
-        f'<text x="{bx}" y="{by_sea}" text-anchor="middle" font-size="16.5" font-weight="700" '
-        f'fill="#64748B" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" opacity="0.85">東京灣</text>'
+        f'<text x="{bx}" y="{by_sea}" text-anchor="middle" font-size="{BAY_LABEL_FONT_SIZE}" font-weight="700" '
+        f'fill="#64748B" stroke="#FFFFFF" stroke-width="4.2" paint-order="stroke" opacity="0.85">東京灣</text>'
     )
 
     park_labels = [
@@ -380,15 +396,15 @@ def build_svg() -> str:
     for txt, lon, lat in park_labels:
         px, py = proj(lon, lat)
         bg_label_elems.append(
-            f'<text x="{px}" y="{py}" text-anchor="middle" font-size="12.5" font-weight="600" '
-            f'fill="#4B5563" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke" opacity="0.88">{txt}</text>'
+            f'<text x="{px}" y="{py}" text-anchor="middle" font-size="{PARK_LABEL_FONT_SIZE}" font-weight="600" '
+            f'fill="#4B5563" stroke="#FFFFFF" stroke-width="3.8" paint-order="stroke" opacity="0.88">{txt}</text>'
         )
 
     # 4b. 實際搭乘各路線名稱小標牌（空心白底色框，與實心形狀景點清楚區分）
     rail_label_elems: list[str] = []
     # (名稱, 文字lon, 文字lat, 顏色, 對齊, 可選導線終點(lon, lat))
     rail_tags = [
-        ("JR中央・總武線", 139.7080, 35.7015, "#1F2937", "middle", (139.7250, 35.6920)),
+        ("JR中央・總武線", 139.6900, 35.7155, "#1F2937", "middle", (139.7230, 35.6935)),
         ("JR山手・京濱東北線", 139.7425, 35.6415, "#1F2937", "end", (139.7505, 35.6465)),
         ("東京單軌電車", 139.7660, 35.5760, "#0369A1", "start", (139.7495, 35.5735)),
         ("臨海線", 139.7590, 35.6165, "#0369A1", "middle", (139.7580, 35.6238)),
@@ -396,7 +412,7 @@ def build_svg() -> str:
         ("京急線", 139.7180, 35.5840, "#0D9488", "end", (139.7305, 35.5830)),
         ("京王井之頭線", 139.6860, 35.6475, "#0D9488", "middle", (139.6860, 35.6585)),
         ("小田急線", 139.6690, 35.6655, "#0D9488", "middle", (139.6745, 35.6645)),
-        ("都營淺草線", 139.7715, 35.6545, "#0284C7", "start", (139.7575, 35.6570)),
+        ("都營淺草線", 139.7765, 35.6490, "#0284C7", "start", (139.7575, 35.6565)),
         ("都營大江戶線", 139.7485, 35.6505, "#0284C7", "end", (139.7455, 35.6552)),
         ("半藏門線", 139.8045, 35.6895, "#0284C7", "middle", (139.7995, 35.6860)),
         ("千代田線", 139.7145, 35.6582, "#0284C7", "middle", (139.7190, 35.6638)),
@@ -409,20 +425,20 @@ def build_svg() -> str:
             rail_label_elems.append(
                 f'<line x1="{rx_pt}" y1="{ry_pt-3}" x2="{tx}" y2="{ty}" stroke="{rcol}" stroke-width="0.95" opacity="0.72"/>'
             )
-        # 計算白底膠囊寬度（中文全形約 12px，英數半形約 7.5px）
-        est_w = sum(12.2 if ord(ch) > 127 else 7.6 for ch in rname) + 12
-        box_h = 18.5
+        # 計算白底膠囊寬度（中文全形約 14.2px，英數半形約 8.8px）
+        est_w = sum(14.2 if ord(ch) > 127 else 8.8 for ch in rname) + 12
+        box_h = 21.5
         if ranchor == "start":
             bx0 = rx_pt - 4
         elif ranchor == "end":
             bx0 = rx_pt - est_w + 4
         else:
             bx0 = rx_pt - est_w / 2.0
-        by0 = ry_pt - 13.0
+        by0 = ry_pt - 15.2
         rail_label_elems.append(
             f'<rect x="{bx0:.1f}" y="{by0:.1f}" width="{est_w:.1f}" height="{box_h}" rx="4" '
-            f'fill="#FFFFFF" stroke="{rcol}" stroke-width="1.15" opacity="0.95"/>'
-            f'<text x="{rx_pt}" y="{ry_pt}" text-anchor="{ranchor}" font-size="11.8" font-weight="700" '
+            f'fill="#FFFFFF" stroke="{rcol}" stroke-width="1.2" opacity="0.95"/>'
+            f'<text x="{rx_pt}" y="{ry_pt}" text-anchor="{ranchor}" font-size="{RAIL_TAG_FONT_SIZE}" font-weight="700" '
             f'fill="{rcol}">{rname}</text>'
         )
 
@@ -461,12 +477,12 @@ def build_svg() -> str:
                 f'<circle cx="{bx}" cy="{by}" r="12.5" fill="none" stroke="#111111" stroke-width="1.2"/>'
                 f'<text x="{bx}" y="{by+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#FDE047">★</text>'
             )
-            txt_size = 16.0
+            txt_size = HUB_LABEL_FONT_SIZE
             txt_col = "#0F2C59"
         else:
             dcfg = DAYS[day]
             badge_elems.append(shape_svg(dcfg["shape"], bx, by, color, num, dcfg["num_fill"], scale=1.0))
-            txt_size = 14.5
+            txt_size = STOP_LABEL_FONT_SIZE
             txt_col = color
 
         if anchor == "start":
@@ -477,67 +493,67 @@ def build_svg() -> str:
         if name:
             if stop.get("leader"):
                 tx_end = lx + (-4 if anchor == "start" else (4 if anchor == "end" else 0))
-                ty_end = ly - 4
+                ty_end = ly - 5
                 leader_elems.append(
                     f'<line x1="{bx}" y1="{by}" x2="{tx_end}" y2="{ty_end}" stroke="{color}" '
-                    f'stroke-width="1.05" opacity="0.68"/>'
+                    f'stroke-width="1.1" opacity="0.68"/>'
                 )
             label_elems.append(
                 f'<text x="{lx}" y="{ly}" text-anchor="{anchor}" font-size="{txt_size}" font-weight="700" '
-                f'fill="{txt_col}" stroke="#FFFFFF" stroke-width="5.2" stroke-linejoin="round" '
+                f'fill="{txt_col}" stroke="#FFFFFF" stroke-width="{STOP_LABEL_STROKE_W}" stroke-linejoin="round" '
                 f'paint-order="stroke">{name}</text>'
             )
 
     # 6. 底部圖例列（第 1 列：五日形狀與代表色｜第 2 列：底圖與 JR／電車｜第 3 列：地鐵／私鐵）
     legend_items: list[str] = []
     day_legend = [
-        ("HUB", "住宿基地", 24, 1344),
-        ("D1", "D1 3/4(四)", 162, 1344),
-        ("D2", "D2 3/5(五)", 306, 1344),
-        ("D3", "D3 3/6(六)", 450, 1344),
-        ("D4", "D4 3/7(日)", 594, 1344),
-        ("D5", "D5 3/8(一)", 738, 1344),
+        ("HUB", "住宿基地", 22, 1345),
+        ("D1", "D1 3/4(四)", 152, 1345),
+        ("D2", "D2 3/5(五)", 300, 1345),
+        ("D3", "D3 3/6(六)", 448, 1345),
+        ("D4", "D4 3/7(日)", 596, 1345),
+        ("D5", "D5 3/8(一)", 744, 1345),
     ]
     for dk, lbl, x0, y0 in day_legend:
         if dk == "HUB":
             legend_items.append(
-                f'<circle cx="{x0+11}" cy="{y0-5}" r="10" fill="#0F2C59"/>'
-                f'<text x="{x0+11}" y="{y0}" text-anchor="middle" font-size="13" font-weight="700" fill="#FDE047">★</text>'
-                f'<text x="{x0+27}" y="{y0}" font-size="16.5" font-weight="700" fill="#0F2C59">{lbl}</text>'
+                f'<circle cx="{x0+11}" cy="{y0-6}" r="10.5" fill="#0F2C59"/>'
+                f'<text x="{x0+11}" y="{y0-1}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FDE047">★</text>'
+                f'<text x="{x0+26}" y="{y0}" font-size="{LEGEND_DAY_FONT_SIZE}" font-weight="700" fill="#0F2C59">{lbl}</text>'
             )
         else:
             dcfg = DAYS[dk]
-            legend_items.append(shape_svg(dcfg["shape"], x0 + 12, y0 - 5, dcfg["color"], "", scale=0.82))
+            legend_items.append(shape_svg(dcfg["shape"], x0 + 11, y0 - 6, dcfg["color"], "", scale=0.84))
             legend_items.append(
-                f'<text x="{x0+29}" y="{y0}" font-size="16.5" font-weight="700" fill="{dcfg["color"]}">{lbl}</text>'
+                f'<text x="{x0+27}" y="{y0}" font-size="{LEGEND_DAY_FONT_SIZE}" font-weight="700" fill="{dcfg["color"]}">{lbl}</text>'
             )
 
     # 第 2 列：行政區界 ＋ 地理海岸/公園 ＋ JR線 ＋ 電車線
-    y_r2 = 1392
+    y_r2 = 1393
     legend_items.append(
-        f'<line x1="24" y1="{y_r2-5}" x2="58" y2="{y_r2-5}" stroke="#4B5563" stroke-width="1.4" stroke-dasharray="5,4"/>'
-        f'<text x="65" y="{y_r2}" font-size="15.5" font-weight="700" fill="#222222">行政分區</text>'
-        f'<line x1="158" y1="{y_r2-5}" x2="192" y2="{y_r2-5}" stroke="#111111" stroke-width="2.0"/>'
-        f'<text x="199" y="{y_r2}" font-size="15.5" font-weight="700" fill="#222222">地理海岸／公園</text>'
-        f'<line x1="342" y1="{y_r2-5}" x2="378" y2="{y_r2-5}" stroke="#1F2937" stroke-width="4.2"/>'
-        f'<line x1="342" y1="{y_r2-5}" x2="378" y2="{y_r2-5}" stroke="#FFFFFF" stroke-width="2.0" stroke-dasharray="6,6"/>'
-        f'<text x="385" y="{y_r2}" font-size="15.5" font-weight="700" fill="#1F2937">JR線 (山手/京濱/總武)</text>'
-        f'<line x1="598" y1="{y_r2-5}" x2="634" y2="{y_r2-5}" stroke="#0369A1" stroke-width="4.2"/>'
-        f'<line x1="598" y1="{y_r2-5}" x2="634" y2="{y_r2-5}" stroke="#BAE6FD" stroke-width="1.8"/>'
-        f'<text x="641" y="{y_r2}" font-size="15.5" font-weight="700" fill="#0369A1">電車線 (單軌/臨海/海鷗)</text>'
+        f'<line x1="22" y1="{y_r2-6}" x2="50" y2="{y_r2-6}" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="5,4"/>'
+        f'<text x="56" y="{y_r2}" font-size="{LEGEND_LINE_R2_FONT_SIZE}" font-weight="700" fill="#222222">行政分區</text>'
+        f'<line x1="142" y1="{y_r2-6}" x2="170" y2="{y_r2-6}" stroke="#111111" stroke-width="2.0"/>'
+        f'<text x="176" y="{y_r2}" font-size="{LEGEND_LINE_R2_FONT_SIZE}" font-weight="700" fill="#222222">地理海岸／公園</text>'
+        f'<line x1="316" y1="{y_r2-6}" x2="346" y2="{y_r2-6}" stroke="#1F2937" stroke-width="4.2"/>'
+        f'<line x1="316" y1="{y_r2-6}" x2="346" y2="{y_r2-6}" stroke="#FFFFFF" stroke-width="2.0" stroke-dasharray="6,6"/>'
+        f'<text x="352" y="{y_r2}" font-size="{LEGEND_LINE_R2_FONT_SIZE}" font-weight="700" fill="#1F2937">JR線 (山手/京濱/總武)</text>'
+        f'<line x1="576" y1="{y_r2-6}" x2="606" y2="{y_r2-6}" stroke="#0369A1" stroke-width="4.2"/>'
+        f'<line x1="576" y1="{y_r2-6}" x2="606" y2="{y_r2-6}" stroke="#BAE6FD" stroke-width="1.8"/>'
+        f'<text x="612" y="{y_r2}" font-size="{LEGEND_LINE_R2_FONT_SIZE}" font-weight="700" fill="#0369A1">電車線 (單軌/臨海/海鷗)</text>'
     )
 
     # 第 3 列：地鐵線 ＋ 私鐵線
-    y_r3 = 1432
+    y_r3 = 1433
     legend_items.append(
-        f'<line x1="24" y1="{y_r3-5}" x2="60" y2="{y_r3-5}" stroke="#0284C7" stroke-width="2.8"/>'
-        f'<text x="67" y="{y_r3}" font-size="15.5" font-weight="700" fill="#0284C7">地鐵線 (淺草/大江戶/半藏門/千代田/銀座)</text>'
-        f'<line x1="452" y1="{y_r3-5}" x2="488" y2="{y_r3-5}" stroke="#0D9488" stroke-width="2.8"/>'
-        f'<text x="495" y="{y_r3}" font-size="15.5" font-weight="700" fill="#0D9488">私鐵線 (京急/京王井之頭/小田急)</text>'
+        f'<line x1="22" y1="{y_r3-6}" x2="54" y2="{y_r3-6}" stroke="#0284C7" stroke-width="2.8"/>'
+        f'<text x="60" y="{y_r3}" font-size="{LEGEND_LINE_R3_FONT_SIZE}" font-weight="700" fill="#0284C7">地鐵線 (淺草/大江戶/半藏門/千代田/銀座)</text>'
+        f'<line x1="472" y1="{y_r3-6}" x2="504" y2="{y_r3-6}" stroke="#0D9488" stroke-width="2.8"/>'
+        f'<text x="510" y="{y_r3}" font-size="{LEGEND_LINE_R3_FONT_SIZE}" font-weight="700" fill="#0D9488">私鐵線 (京急/京王井之頭/小田急)</text>'
     )
 
     legend_items.append(
-        '<text x="450" y="1472" text-anchor="middle" font-size="15" font-weight="600" fill="#4B5563">'
+        f'<text x="450" y="1473" text-anchor="middle" font-size="{LEGEND_FOOTNOTE_FONT_SIZE}" font-weight="600" fill="#4B5563">'
         '各日實心形狀內數字＝造訪順序｜軌道僅顯示本行程實際搭乘段（尚未疊加跨站箭頭）</text>'
     )
 
@@ -545,11 +561,11 @@ def build_svg() -> str:
     km3_px = round(km3_deg_lon / (LON_MAX - LON_MIN) * MAP_W, 1)
     sx0, sy0 = MAP_X0 + 18, MAP_Y1 - 18
     scale_bar = (
-        f'<rect x="{sx0-6}" y="{sy0-22}" width="{km3_px+56}" height="28" rx="4" fill="#FFFFFF" opacity="0.88"/>'
+        f'<rect x="{sx0-6}" y="{sy0-24}" width="{km3_px+64}" height="30" rx="4" fill="#FFFFFF" opacity="0.88"/>'
         f'<line x1="{sx0}" y1="{sy0}" x2="{sx0+km3_px}" y2="{sy0}" stroke="#111111" stroke-width="2.2"/>'
         f'<line x1="{sx0}" y1="{sy0-5}" x2="{sx0}" y2="{sy0+2}" stroke="#111111" stroke-width="2"/>'
         f'<line x1="{sx0+km3_px}" y1="{sy0-5}" x2="{sx0+km3_px}" y2="{sy0+2}" stroke="#111111" stroke-width="2"/>'
-        f'<text x="{sx0+km3_px+6}" y="{sy0+2}" font-size="13.5" font-weight="700" fill="#111111">3 km</text>'
+        f'<text x="{sx0+km3_px+6}" y="{sy0+2}" font-size="{SCALE_FONT_SIZE}" font-weight="700" fill="#111111">3 km</text>'
     )
 
     svg = f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -568,8 +584,8 @@ def build_svg() -> str:
 
   <!-- 外框與標題列 -->
   <rect x="10" y="10" width="{W-20}" height="{H-20}" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.2"/>
-  <text x="26" y="45" font-size="21.5" font-weight="700" fill="#0F2C59">五天四夜東京鐵道與確切景點分布圖</text>
-  <text x="{W-26}" y="45" text-anchor="end" font-size="17.5" font-weight="700" fill="#333333">N ↑ 北</text>
+  <text x="26" y="46" font-size="{TITLE_FONT_SIZE}" font-weight="700" fill="#0F2C59">五天四夜東京鐵道與確切景點分布圖</text>
+  <text x="{W-26}" y="46" text-anchor="end" font-size="{COMPASS_FONT_SIZE}" font-weight="700" fill="#333333">N ↑ 北</text>
 
   <!-- 地圖框線與裁切區 -->
   <rect x="{MAP_X0}" y="{MAP_Y0}" width="{MAP_W}" height="{MAP_H}" fill="#FFFFFF" stroke="#444444" stroke-width="1.3"/>
