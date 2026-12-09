@@ -1,7 +1,8 @@
-"""Compile simplified vector basemap (ward boundaries, coastlines, waterways, parks) for generate_tokyo_route_map.py."""
+"""Compile simplified vector basemap (ward borders, coastlines, parks, and used transit rail lines) for generate_tokyo_route_map.py."""
 
 from __future__ import annotations
 
+import heapq
 import json
 import math
 from pathlib import Path
@@ -9,6 +10,9 @@ from pathlib import Path
 TOOLS_DIR = Path(__file__).resolve().parent
 ADMIN_RAW_FILE = TOOLS_DIR / "tokyo_admin_geo.json"
 BASEMAP_FILE = TOOLS_DIR / "offline_basemap.json"
+ROUTES_BUNDLE_FILE = TOOLS_DIR / "routes_bundle.json"
+RINKAI_CACHE_FILE = TOOLS_DIR / "tracks_cache" / "rinkai_3304256.json"
+STATIONS_FILE = TOOLS_DIR / "osm_stations.json"
 OUT_GEO_FILE = TOOLS_DIR / "doc_map_geo.json"
 
 LON_MIN, LON_MAX = 139.642, 139.822
@@ -47,7 +51,7 @@ def round_pts(coords: list[list[float]], digits: int = 4) -> list[list[float]]:
 
 
 def stitch_ways(way_list: list[list[list[float]]]) -> list[list[list[float]]]:
-    """Merge connected OpenStreetMap ways endpoint-to-endpoint into smooth continuous polylines."""
+    """Merge connected polylines endpoint-to-endpoint into smooth continuous chains."""
 
     def k(pt: list[float]) -> tuple[float, float]:
         return (round(pt[0], 5), round(pt[1], 5))
@@ -86,6 +90,147 @@ def stitch_ways(way_list: list[list[list[float]]]) -> list[list[list[float]]]:
     return chains
 
 
+def deduplicate_edges_and_stitch(lines: list[list[list[float]]]) -> list[list[list[float]]]:
+    """Deduplicate shared undirected segments across multi-day legs and stitch continuous chains."""
+    seen_edges: set[tuple[tuple[float, float], tuple[float, float]]] = set()
+    unique_segs: list[list[list[float]]] = []
+    for line in lines:
+        cur_run: list[list[float]] = []
+        for i in range(len(line) - 1):
+            p1, p2 = line[i], line[i + 1]
+            k1 = (round(p1[0], 4), round(p1[1], 4))
+            k2 = (round(p2[0], 4), round(p2[1], 4))
+            if k1 == k2:
+                continue
+            ekey = (k1, k2) if k1 < k2 else (k2, k1)
+            if ekey in seen_edges:
+                if len(cur_run) >= 2:
+                    unique_segs.append(cur_run)
+                cur_run = []
+            else:
+                seen_edges.add(ekey)
+                if not cur_run:
+                    cur_run = [p1, p2]
+                else:
+                    cur_run.append(p2)
+        if len(cur_run) >= 2:
+            unique_segs.append(cur_run)
+    return [round_pts(c) for c in stitch_ways(unique_segs) if len(c) >= 2]
+
+
+def rinkai_teleport_to_expo_pts() -> list[list[float]]:
+    """Compute Tokyo Teleport -> Kokusai-Tenjijo (Big Sight EXPO) track segment from cached OSM Rinkai data."""
+    if not RINKAI_CACHE_FILE.exists() or not STATIONS_FILE.exists():
+        return []
+    raw = json.loads(RINKAI_CACHE_FILE.read_text(encoding="utf-8"))
+    st_els = json.loads(STATIONS_FILE.read_text(encoding="utf-8")).get("elements", [])
+
+    def find_st(name: str) -> tuple[float, float] | None:
+        for e in st_els:
+            t = e.get("tags", {})
+            if t.get("name") == name and "臨海" in t.get("operator", ""):
+                return (e["lat"], e["lon"])
+        return None
+
+    s_tp = find_st("東京テレポート")
+    s_ex = find_st("国際展示場")
+    if not s_tp or not s_ex:
+        return []
+
+    adj: dict[tuple[float, float], list[tuple[tuple[float, float], float]]] = {}
+    pts: dict[tuple[float, float], tuple[float, float]] = {}
+
+    def key(lat: float, lon: float) -> tuple[float, float]:
+        return (round(lat, 5), round(lon, 5))
+
+    for el in raw.get("elements", []):
+        if el.get("type") != "way":
+            continue
+        geom = el.get("geometry", [])
+        prev_k = None
+        for p in geom:
+            k = key(p["lat"], p["lon"])
+            pts[k] = (p["lat"], p["lon"])
+            if prev_k is not None and prev_k != k:
+                d = math.hypot(pts[k][0] - pts[prev_k][0], pts[k][1] - pts[prev_k][1])
+                adj.setdefault(prev_k, []).append((k, d))
+                adj.setdefault(k, []).append((prev_k, d))
+            prev_k = k
+
+    if not pts:
+        return []
+
+    def snap(lat: float, lon: float) -> tuple[float, float]:
+        return min(pts.keys(), key=lambda pk: (pts[pk][0] - lat) ** 2 + (pts[pk][1] - lon) ** 2)
+
+    s = snap(*s_tp)
+    t = snap(*s_ex)
+    dist = {s: 0.0}
+    prev: dict[tuple[float, float], tuple[float, float]] = {}
+    pq: list[tuple[float, tuple[float, float]]] = [(0.0, s)]
+    while pq:
+        cd, u = heapq.heappop(pq)
+        if u == t:
+            break
+        if cd > dist.get(u, 1e18):
+            continue
+        for v, w in adj.get(u, ()):
+            nd = cd + w
+            if nd < dist.get(v, 1e18):
+                dist[v] = nd
+                prev[v] = u
+                heapq.heappush(pq, (nd, v))
+    if t not in prev:
+        return []
+    out: list[list[float]] = []
+    cur: tuple[float, float] | None = t
+    while cur is not None:
+        out.append([pts[cur][0], pts[cur][1]])
+        cur = prev.get(cur)
+    out.reverse()
+    return round_pts(douglas_peucker(out, 0.00012))
+
+
+def extract_used_rails() -> dict[str, list[list[list[float]]]]:
+    """Extract and categorize actual used transit segments into JR / 地鐵 / 私鐵 / 電車(單軌臨海海鷗)."""
+    rb = json.loads(ROUTES_BUNDLE_FILE.read_text(encoding="utf-8"))
+    raw_cats: dict[str, list[list[list[float]]]] = {"jr": [], "subway": [], "private": [], "tram": []}
+
+    for legs in rb.values():
+        for leg in legs:
+            for seg in leg.get("segments", []):
+                if seg.get("kind") != "rail":
+                    continue
+                lbl = str(seg.get("label", ""))
+                pts = seg.get("pts", [])
+                if "京急" in lbl:
+                    # 泉岳寺(lat ~35.6388) 以北為都營淺草線（地鐵），以南為京急線（私鐵）
+                    sengakuji = [35.6388, 139.7405]
+                    north = [p for p in pts if p[0] >= 35.6388]
+                    south = [p for p in pts if p[0] <= 35.6388]
+                    if north:
+                        north.append(sengakuji)
+                        raw_cats["subway"].append(north)
+                    if south:
+                        south.insert(0, sengakuji)
+                        raw_cats["private"].append(south)
+                elif lbl.startswith("JR"):
+                    raw_cats["jr"].append(pts)
+                elif "井之頭" in lbl or "小田急" in lbl:
+                    raw_cats["private"].append(pts)
+                elif "單軌" in lbl or "臨海線" in lbl or "海鷗" in lbl:
+                    raw_cats["tram"].append(pts)
+                else:
+                    raw_cats["subway"].append(pts)
+
+    # 臨海線補齊 東京電訊港 -> 國際展示場 (Big Sight EXPO) 段
+    rk_ext = rinkai_teleport_to_expo_pts()
+    if len(rk_ext) >= 2:
+        raw_cats["tram"].append(rk_ext)
+
+    return {k: deduplicate_edges_and_stitch(v) for k, v in raw_cats.items()}
+
+
 def main() -> None:
     raw = json.loads(ADMIN_RAW_FILE.read_text(encoding="utf-8"))
     basemap = json.loads(BASEMAP_FILE.read_text(encoding="utf-8"))
@@ -115,7 +260,6 @@ def main() -> None:
             continue
         pts: list[list[float]] = info["pts"]  # type: ignore[assignment]
         mid = pts[len(pts) // 2]
-        # Skip far open-bay maritime borders in Tokyo Bay (keep Tama River Ota-Kawasaki border)
         if mid[0] < 35.605 and mid[1] > 139.768 and "川崎市" not in wards:
             continue
         if wards & {"大田区"} and wards & {"江東区", "江戸川区"}:
@@ -145,102 +289,28 @@ def main() -> None:
         if len(c) >= 2
     ]
 
-    # 3. Waterways: major rivers + minor canals & Imperial Palace moats (blue hydrology)
-    MAJOR_RIVERS = {"隅田川", "荒川", "多摩川", "中川", "神田川", "目黒川"}
-    major_raw: list[list[list[float]]] = []
-    minor_raw: list[list[list[float]]] = []
-    moats_raw: list[list[list[float]]] = []
-    seen_ids: set[int] = set()
-
-    for e in raw.get("elements", []):
-        tags = e.get("tags", {})
-        if e.get("type") == "way" and e.get("geometry"):
-            eid = int(e["id"])
-            if eid in seen_ids:
-                continue
-            ww = tags.get("waterway", "")
-            nat = tags.get("natural", "")
-            wat = tags.get("water", "")
-            pts = [[p["lat"], p["lon"]] for p in e["geometry"]]
-            if not any(in_box(pt) for pt in pts):
-                continue
-            if ww in ("river", "canal"):
-                seen_ids.add(eid)
-                if tags.get("name", "") in MAJOR_RIVERS:
-                    major_raw.append(pts)
-                else:
-                    minor_raw.append(pts)
-            elif nat == "water" and wat in ("moat", "river", "canal"):
-                seen_ids.add(eid)
-                moats_raw.append(pts)
-        elif e.get("type") == "relation":
-            tags = e.get("tags", {})
-            if tags.get("natural") == "water" and tags.get("water") in ("moat", "river", "canal"):
-                for m in e.get("members", []):
-                    if m.get("type") == "way" and m.get("geometry"):
-                        mid_id = int(m["ref"])
-                        if mid_id in seen_ids:
-                            continue
-                        pts = [[p["lat"], p["lon"]] for p in m["geometry"]]
-                        if any(in_box(pt) for pt in pts):
-                            seen_ids.add(mid_id)
-                            moats_raw.append(pts)
-
-    major_rivers = [
-        round_pts(douglas_peucker(c, 0.00030))
-        for c in stitch_ways(major_raw)
-        if len(c) >= 2
-    ]
-    minor_water = [
-        round_pts(douglas_peucker(c, 0.00032))
-        for c in stitch_ways(minor_raw)
-        if len(c) >= 2
-    ]
-    moats = [
-        round_pts(douglas_peucker(c, 0.00025))
-        for c in stitch_ways(moats_raw)
-        if len(c) >= 2
-    ]
-
-    # 4. Iconic parks / palace outlines from existing offline_basemap.json
+    # 3. Iconic parks / palace outlines
     parks = [
         round_pts(p)
         for p in basemap.get("parks", [])
         if any(in_box(pt) for pt in p)
     ]
 
-    # Curated ward label positions inside the map frame
-    ward_labels = [
-        {"name": "台東区", "lat": 35.7165, "lng": 139.7845},
-        {"name": "墨田区", "lat": 35.7165, "lng": 139.8125},
-        {"name": "文京区", "lat": 35.7160, "lng": 139.7495},
-        {"name": "新宿区", "lat": 35.7025, "lng": 139.7080},
-        {"name": "千代田区", "lat": 35.6915, "lng": 139.7545},
-        {"name": "中央区", "lat": 35.6705, "lng": 139.7765},
-        {"name": "渋谷区", "lat": 35.6700, "lng": 139.6920},
-        {"name": "世田谷区", "lat": 35.6430, "lng": 139.6600},
-        {"name": "目黒区", "lat": 35.6355, "lng": 139.6920},
-        {"name": "港区", "lat": 35.6495, "lng": 139.7445},
-        {"name": "江東区", "lat": 35.6560, "lng": 139.8045},
-        {"name": "品川区", "lat": 35.6115, "lng": 139.7335},
-        {"name": "大田区", "lat": 35.5680, "lng": 139.7260},
-    ]
+    # 4. Used rail categories (JR / Subway / Private / Tram-Monorail)
+    rails = extract_used_rails()
 
     out = {
         "ward_borders": ward_borders,
         "coastlines": coastlines,
-        "major_rivers": major_rivers,
-        "minor_water": minor_water,
-        "moats": moats,
         "parks": parks,
-        "ward_labels": ward_labels,
+        "rails": rails,
     }
     OUT_GEO_FILE.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(
         f"Wrote {OUT_GEO_FILE} ({OUT_GEO_FILE.stat().st_size:,} bytes): "
-        f"wards={len(ward_borders)}, coast={len(coastlines)}, "
-        f"major_rivers={len(major_rivers)}, minor_water={len(minor_water)}, "
-        f"moats={len(moats)}, parks={len(parks)}"
+        f"wards={len(ward_borders)}, coast={len(coastlines)}, parks={len(parks)}, "
+        f"rails={{jr:{len(rails['jr'])}, subway:{len(rails['subway'])}, "
+        f"private:{len(rails['private'])}, tram:{len(rails['tram'])}}}"
     )
 
 

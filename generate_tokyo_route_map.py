@@ -1,12 +1,12 @@
-"""產生 2027 東京馬拉松五日行程「直式・純白底省墨高對比」地理與確切景點地圖（SVG -> PNG）。
+"""產生 2027 東京馬拉松五日行程「直式・純白底省墨高對比」交通軌道與確切景點地圖（SVG -> PNG）。
 
 專為「橫式 A4 中央欄」設計（900 x 1500 px）：
 1. 100% 純白底 (#FFFFFF)，零塗滿色塊，極致省墨。
-2. 參照 GitHub HTML 離線向量圖資（tools/doc_map_geo.json），呈現：
+2. 參照 GitHub HTML 離線圖資與實際搭乘軌道（tools/doc_map_geo.json），呈現：
    - 黑虛線：東京 23 區行政分區界線（去重拼接）
-   - 黑實線：東京灣真實海岸線（含台場／晴海／品川／羽田輪廓）與主要公園地理輪廓
-   - 藍實線：隅田川、多摩川、神田川、目黑川、運河與皇居護城河水文
-3. 依五日專屬高對比代表色標註確切景點與順序編號（本版先行檢視景點分布，不繪製箭頭路線）。
+   - 黑實線：東京灣真實海岸線與主要公園地理輪廓
+   - 實際用到之四大軌道系統（取代水文）：JR線（黑白枕木鐵軌）、電車線（單軌／臨海／百合海鷗雙軌）、地鐵線（Metro／都營藍實線）、私鐵線（京急／京王／小田急湖青線）
+3. 五日採用高區辨代表色搭配五種不同實心幾何形狀（● 圓形 / ■ 正方形 / ▲ 三角形 / ◆ 菱形 / ⬟ 五邊形）標記確切景點。
 """
 
 from __future__ import annotations
@@ -44,32 +44,33 @@ def proj(lon: float, lat: float) -> tuple[float, float]:
     return round(x, 1), round(y, 1)
 
 
+# 五日高對比代表色＋專屬實心形狀（徹底拉開 D3 紅▲ 與 D4 金橘◆、D1 寶藍● 與 D5 濃紫⬟ 辨識度）
 DAYS: dict[str, dict[str, str]] = {
-    "D1": {"label": "D1 3/4(四)", "color": "#0F2C59"},
-    "D2": {"label": "D2 3/5(五)", "color": "#145A32"},
-    "D3": {"label": "D3 3/6(六)", "color": "#8B1E24"},
-    "D4": {"label": "D4 3/7(日)", "color": "#8A4300"},
-    "D5": {"label": "D5 3/8(一)", "color": "#5B2C6F"},
+    "D1": {"label": "D1 3/4(四)", "color": "#1D4ED8", "shape": "circle", "num_fill": "#FFFFFF"},
+    "D2": {"label": "D2 3/5(五)", "color": "#15803D", "shape": "square", "num_fill": "#FFFFFF"},
+    "D3": {"label": "D3 3/6(六)", "color": "#DC2626", "shape": "triangle", "num_fill": "#FFFFFF"},
+    "D4": {"label": "D4 3/7(日)", "color": "#D97706", "shape": "diamond", "num_fill": "#FFFFFF"},
+    "D5": {"label": "D5 3/8(一)", "color": "#7E22CE", "shape": "pentagon", "num_fill": "#FFFFFF"},
 }
 
-# 確切景點標記清單（座標與 GitHub HTML 行程一致；b_dx/b_dy 為徽章微避讓，l_dx/l_dy 為文字放置）
+# 確切景點標記清單（座標與 GitHub HTML 行程一致）
 STOPS: list[dict[str, object]] = [
     # --- 共宿基地 ---
     {
         "day": "HUB", "num": "★", "name": "淺草橋飯店(基地)",
         "lat": 35.6974, "lng": 139.7860,
-        "b_dx": 0, "b_dy": 0, "l_dx": 14, "l_dy": 20, "anchor": "start", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": 14, "l_dy": 22, "anchor": "start", "leader": True,
     },
-    # --- Day 1 (#0F2C59) ---
+    # --- Day 1 (#1D4ED8 實心圓形 ●) ---
     {
         "day": "D1", "num": "1", "name": "羽田機場 T3 (D1抵/D5離)",
         "lat": 35.5446, "lng": 139.7676,
-        "b_dx": -11, "b_dy": -6, "l_dx": -26, "l_dy": -24, "anchor": "end", "leader": True,
+        "b_dx": -13, "b_dy": -7, "l_dx": -28, "l_dy": -26, "anchor": "end", "leader": True,
     },
     {
         "day": "D1", "num": "2a", "name": "台場 DiverCity(鋼彈)",
         "lat": 35.6251, "lng": 139.7756,
-        "b_dx": 0, "b_dy": 0, "l_dx": -16, "l_dy": -4, "anchor": "end", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": -18, "l_dy": -4, "anchor": "end", "leader": True,
     },
     {
         "day": "D1", "num": "2b", "name": "Big Sight(EXPO)",
@@ -84,23 +85,23 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D1", "num": "4", "name": "上野 LA COCORICO",
         "lat": 35.7138, "lng": 139.7773,
-        "b_dx": 6, "b_dy": -7, "l_dx": -34, "l_dy": -64, "anchor": "end", "leader": True,
+        "b_dx": 8, "b_dy": -8, "l_dx": -34, "l_dy": -64, "anchor": "end", "leader": True,
     },
     {
         "day": "D1", "num": "5", "name": "御徒町泳具・Seria丸井",
         "lat": 35.7074, "lng": 139.7747,
-        "b_dx": 0, "b_dy": 3, "l_dx": -98, "l_dy": 22, "anchor": "end", "leader": True,
+        "b_dx": 0, "b_dy": 4, "l_dx": -104, "l_dy": 36, "anchor": "end", "leader": True,
     },
-    # --- Day 2 (#145A32) ---
+    # --- Day 2 (#15803D 實心正方形 ■) ---
     {
         "day": "D2", "num": "1", "name": "淺草寺・雷門",
         "lat": 35.7148, "lng": 139.7967,
-        "b_dx": 6, "b_dy": -8, "l_dx": 22, "l_dy": -52, "anchor": "start", "leader": True,
+        "b_dx": 7, "b_dy": -9, "l_dx": 22, "l_dy": -52, "anchor": "start", "leader": True,
     },
     {
         "day": "D2", "num": "2", "name": "龜十銅鑼燒",
         "lat": 35.7111, "lng": 139.7960,
-        "b_dx": 6, "b_dy": 8, "l_dx": 32, "l_dy": -18, "anchor": "start", "leader": True,
+        "b_dx": 8, "b_dy": 9, "l_dx": 32, "l_dy": -18, "anchor": "start", "leader": True,
     },
     {
         "day": "D2", "num": "3", "name": "晴空塔・Solamachi・千房",
@@ -117,7 +118,7 @@ STOPS: list[dict[str, object]] = [
         "lat": 35.6608, "lng": 139.7299,
         "b_dx": 0, "b_dy": 0, "l_dx": 16, "l_dy": 22, "anchor": "start", "leader": True,
     },
-    # --- Day 3 (#8B1E24) ---
+    # --- Day 3 (#DC2626 實心正三角形 ▲) ---
     {
         "day": "D3", "num": "1", "name": "皇居 5K 試跑",
         "lat": 35.6852, "lng": 139.7528,
@@ -146,33 +147,33 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D3", "num": "5", "name": "羽根木公園賞梅",
         "lat": 35.6578, "lng": 139.6552,
-        "b_dx": 0, "b_dy": 0, "l_dx": -6, "l_dy": 34, "anchor": "start", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": -6, "l_dy": 36, "anchor": "start", "leader": True,
     },
     {
         "day": "D3", "num": "6", "name": "新宿希爾頓",
         "lat": 35.6924, "lng": 139.6911,
-        "b_dx": -4, "b_dy": -8, "l_dx": -22, "l_dy": -26, "anchor": "end", "leader": True,
+        "b_dx": -6, "b_dy": -11, "l_dx": -24, "l_dy": -28, "anchor": "end", "leader": True,
     },
     {
         "day": "D3", "num": "7", "name": "東京都廳 45F / 東馬起點",
         "lat": 35.6896, "lng": 139.6917,
-        "b_dx": -10, "b_dy": 8, "l_dx": -24, "l_dy": 32, "anchor": "end", "leader": True,
+        "b_dx": -13, "b_dy": 11, "l_dx": -28, "l_dy": 36, "anchor": "end", "leader": True,
     },
     {
         "day": "D3", "num": "8", "name": "三國一烏龍麵",
         "lat": 35.6901, "lng": 139.6976,
-        "b_dx": 0, "b_dy": -9, "l_dx": 14, "l_dy": -40, "anchor": "start", "leader": True,
+        "b_dx": 0, "b_dy": -11, "l_dx": 16, "l_dy": -42, "anchor": "start", "leader": True,
     },
     {
         "day": "D3", "num": "9", "name": "新宿 Alpen・adidas・Seria",
         "lat": 35.6908, "lng": 139.7024,
-        "b_dx": 8, "b_dy": 5, "l_dx": 22, "l_dy": 22, "anchor": "start", "leader": True,
+        "b_dx": 11, "b_dy": 6, "l_dx": 26, "l_dy": 22, "anchor": "start", "leader": True,
     },
-    # --- Day 4 (#8A4300) ---
+    # --- Day 4 (#D97706 實心菱形 ◆) ---
     {
         "day": "D4", "num": "1", "name": "",  # 與 D3⑦ 都廳同址共用標籤
         "lat": 35.6896, "lng": 139.6917,
-        "b_dx": 8, "b_dy": 11, "l_dx": 0, "l_dy": 0, "anchor": "start", "leader": False,
+        "b_dx": 11, "b_dy": 14, "l_dx": 0, "l_dy": 0, "anchor": "start", "leader": False,
     },
     {
         "day": "D4", "num": "2", "name": "東京站・大丸・3COINS・丸之內",
@@ -192,28 +193,28 @@ STOPS: list[dict[str, object]] = [
     {
         "day": "D4", "num": "5", "name": "秋葉原 Bic・唐吉・Animate",
         "lat": 35.6984, "lng": 139.7731,
-        "b_dx": 0, "b_dy": 0, "l_dx": -24, "l_dy": 14, "anchor": "end", "leader": True,
+        "b_dx": 0, "b_dy": 0, "l_dx": -24, "l_dy": 20, "anchor": "end", "leader": True,
     },
     {
         "day": "D4", "num": "6", "name": "上野 鳥光國",
         "lat": 35.7124, "lng": 139.7745,
-        "b_dx": -7, "b_dy": 4, "l_dx": -34, "l_dy": -26, "anchor": "end", "leader": True,
+        "b_dx": -9, "b_dy": 6, "l_dx": -34, "l_dy": -26, "anchor": "end", "leader": True,
     },
     {
         "day": "D4", "num": "7", "name": "淺草 ROCKZA",
         "lat": 35.7135, "lng": 139.7932,
-        "b_dx": -10, "b_dy": 0, "l_dx": -14, "l_dy": -52, "anchor": "end", "leader": True,
+        "b_dx": -12, "b_dy": 0, "l_dx": -14, "l_dy": -52, "anchor": "end", "leader": True,
     },
-    # --- Day 5 (#5B2C6F) ---
+    # --- Day 5 (#7E22CE 實心正五邊形 ⬟) ---
     {
         "day": "D5", "num": "1", "name": "",  # 與 D1① 羽田 T3 同址共用標籤
         "lat": 35.5446, "lng": 139.7676,
-        "b_dx": 11, "b_dy": -6, "l_dx": 0, "l_dy": 0, "anchor": "start", "leader": False,
+        "b_dx": 13, "b_dy": -7, "l_dx": 0, "l_dy": 0, "anchor": "start", "leader": False,
     },
     {
         "day": "D5", "num": "2", "name": "五代目花山烏龍麵",
         "lat": 35.5432, "lng": 139.7644,
-        "b_dx": -6, "b_dy": 12, "l_dx": -26, "l_dy": 28, "anchor": "end", "leader": True,
+        "b_dx": -7, "b_dy": 14, "l_dx": -28, "l_dy": 30, "anchor": "end", "leader": True,
     },
 ]
 
@@ -222,49 +223,125 @@ def pts_str(coords: list[list[float]]) -> str:
     return " ".join(f"{x},{y}" for x, y in (proj(c[1], c[0]) for c in coords))
 
 
+def shape_svg(
+    shape: str,
+    cx: float,
+    cy: float,
+    fill: str,
+    num: str,
+    num_fill: str = "#FFFFFF",
+    scale: float = 1.0,
+) -> str:
+    """繪製五種獨立實心幾何形狀徽章並居中顯示數字。"""
+    wide = len(num) > 1
+    f_size = (10.5 if wide else 12.8) * scale
+    sw = 2.0 if scale >= 0.9 else 1.5
+
+    if shape == "circle":
+        r = (12.0 if wide else 11.0) * scale
+        geom = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{fill}" stroke="#FFFFFF" stroke-width="{sw}"/>'
+        ty = cy + 4.3 * scale
+    elif shape == "square":
+        s = (11.5 if wide else 10.5) * scale
+        geom = (
+            f'<rect x="{cx-s:.1f}" y="{cy-s:.1f}" width="{2*s:.1f}" height="{2*s:.1f}" rx="{2.5*scale:.1f}" '
+            f'fill="{fill}" stroke="#FFFFFF" stroke-width="{sw}"/>'
+        )
+        ty = cy + 4.3 * scale
+    elif shape == "triangle":
+        top = (16.5 if wide else 15.0) * scale
+        half_w = (17.5 if wide else 15.5) * scale
+        bot = (12.0 if wide else 11.0) * scale
+        pts = f"{cx:.1f},{cy-top:.1f} {cx+half_w:.1f},{cy+bot:.1f} {cx-half_w:.1f},{cy+bot:.1f}"
+        geom = f'<polygon points="{pts}" fill="{fill}" stroke="#FFFFFF" stroke-width="{sw}" stroke-linejoin="round"/>'
+        f_size = (9.6 if wide else 11.8) * scale
+        ty = cy + 7.2 * scale
+    elif shape == "diamond":
+        hw = (15.5 if wide else 14.5) * scale
+        hh = (15.5 if wide else 14.5) * scale
+        pts = f"{cx:.1f},{cy-hh:.1f} {cx+hw:.1f},{cy:.1f} {cx:.1f},{cy+hh:.1f} {cx-hw:.1f},{cy:.1f}"
+        geom = f'<polygon points="{pts}" fill="{fill}" stroke="#FFFFFF" stroke-width="{sw}" stroke-linejoin="round"/>'
+        f_size = (10.0 if wide else 12.2) * scale
+        ty = cy + 4.3 * scale
+    elif shape == "pentagon":
+        r = 14.0 * scale
+        verts = []
+        for k in range(5):
+            ang = math.radians(-90 + k * 72)
+            verts.append(f"{cx + r * math.cos(ang):.1f},{cy + r * math.sin(ang):.1f}")
+        geom = f'<polygon points="{" ".join(verts)}" fill="{fill}" stroke="#FFFFFF" stroke-width="{sw}" stroke-linejoin="round"/>'
+        f_size = 12.2 * scale
+        ty = cy + 4.6 * scale
+    else:
+        geom = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{11*scale:.1f}" fill="{fill}" stroke="#FFFFFF" stroke-width="{sw}"/>'
+        ty = cy + 4.3 * scale
+
+    if num:
+        return (
+            geom
+            + f'<text x="{cx:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="{f_size:.1f}" '
+              f'font-weight="700" fill="{num_fill}">{num}</text>'
+        )
+    return geom
+
+
 def build_svg() -> str:
     geo = json.loads(GEO_JSON.read_text(encoding="utf-8"))
+    rails = geo.get("rails", {})
 
-    # 1. 水文層（藍實線）：主幹河川、中小河川運河、皇居護城河
-    water_elems: list[str] = []
-    for line in geo.get("moats", []):
-        water_elems.append(
-            f'<polyline points="{pts_str(line)}" fill="none" stroke="#3B82F6" '
-            f'stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.88"/>'
-        )
-    for line in geo.get("minor_water", []):
-        water_elems.append(
-            f'<polyline points="{pts_str(line)}" fill="none" stroke="#3B82F6" '
-            f'stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>'
-        )
-    for line in geo.get("major_rivers", []):
-        water_elems.append(
-            f'<polyline points="{pts_str(line)}" fill="none" stroke="#1D4ED8" '
-            f'stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" opacity="0.88"/>'
+    # 1. 黑虛線：行政分區（東京 23 區區界）
+    ward_elems: list[str] = []
+    for line in geo.get("ward_borders", []):
+        ward_elems.append(
+            f'<polyline points="{pts_str(line)}" fill="none" stroke="#4B5563" '
+            f'stroke-width="1.15" stroke-dasharray="5,4" stroke-linejoin="round" opacity="0.65"/>'
         )
 
-    # 2. 地理層（黑實線）：東京灣海岸線與大型公園綠地輪廓（純白零填色）
+    # 2. 黑實線：地理（海岸線與公園輪廓，純白零填色）
     geo_elems: list[str] = []
     for poly in geo.get("parks", []):
         geo_elems.append(
-            f'<polygon points="{pts_str(poly)}" fill="none" stroke="#222222" '
-            f'stroke-width="1.05" stroke-linejoin="round" opacity="0.72"/>'
+            f'<polygon points="{pts_str(poly)}" fill="none" stroke="#374151" '
+            f'stroke-width="1.0" stroke-linejoin="round" opacity="0.68"/>'
         )
     for line in geo.get("coastlines", []):
         geo_elems.append(
             f'<polyline points="{pts_str(line)}" fill="none" stroke="#111111" '
-            f'stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>'
         )
 
-    # 3. 行政分區層（黑虛線）：東京各區界線（去重拼接）
-    ward_elems: list[str] = []
-    for line in geo.get("ward_borders", []):
-        ward_elems.append(
-            f'<polyline points="{pts_str(line)}" fill="none" stroke="#222222" '
-            f'stroke-width="1.25" stroke-dasharray="6,4" stroke-linejoin="round" opacity="0.78"/>'
+    # 3. 實際用到之四大軌道系統（取代藍線水文）
+    rail_elems: list[str] = []
+    # (a) 電車線（東京單軌／臨海線／百合海鷗號）：雙軌高架天藍線
+    for line in rails.get("tram", []):
+        ps = pts_str(line)
+        rail_elems.append(
+            f'<polyline points="{ps}" fill="none" stroke="#0369A1" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<polyline points="{ps}" fill="none" stroke="#BAE6FD" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+    # (b) 私鐵線（京急線／京王井之頭線／小田急線）：青碧湖綠實線（帶細白襯邊防混淆）
+    for line in rails.get("private", []):
+        ps = pts_str(line)
+        rail_elems.append(
+            f'<polyline points="{ps}" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>'
+            f'<polyline points="{ps}" fill="none" stroke="#0D9488" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+    # (c) 地鐵線（東京Metro／都營地下鐵）：清澈天藍實線
+    for line in rails.get("subway", []):
+        ps = pts_str(line)
+        rail_elems.append(
+            f'<polyline points="{ps}" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" opacity="0.82"/>'
+            f'<polyline points="{ps}" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+    # (d) JR線（山手／京濱東北／中央・總武）：經典日本地圖黑白格枕木線
+    for line in rails.get("jr", []):
+        ps = pts_str(line)
+        rail_elems.append(
+            f'<polyline points="{ps}" fill="none" stroke="#1F2937" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<polyline points="{ps}" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-dasharray="6,6" stroke-linejoin="round"/>'
         )
 
-    # 4. 行政區名與重要地理水文標籤（低調輔助層，避開密集景點）
+    # 4. 行政區名與重要地理地名標籤（低調輔助層）
     bg_label_elems: list[str] = []
     ward_label_coords = [
         ("台東区", 139.7845, 35.7225),
@@ -289,19 +366,11 @@ def build_svg() -> str:
             f'{wname}</text>'
         )
 
-    water_labels = [
-        ("隅田川", 139.7960, 35.6765, "#1D4ED8", 14.5),
-        ("神田川", 139.7140, 35.7165, "#2563EB", 13.5),
-        ("目黒川", 139.7105, 35.6400, "#2563EB", 13.0),
-        ("多摩川", 139.7240, 35.5305, "#1D4ED8", 14.5),
-        ("東京灣", 139.7980, 35.5880, "#1E40AF", 17.0),
-    ]
-    for txt, lon, lat, col, sz in water_labels:
-        tx, ty = proj(lon, lat)
-        bg_label_elems.append(
-            f'<text x="{tx}" y="{ty}" text-anchor="middle" font-size="{sz}" font-weight="700" '
-            f'fill="{col}" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" opacity="0.90">{txt}</text>'
-        )
+    bx, by_sea = proj(139.7980, 35.5880)
+    bg_label_elems.append(
+        f'<text x="{bx}" y="{by_sea}" text-anchor="middle" font-size="16.5" font-weight="700" '
+        f'fill="#64748B" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" opacity="0.85">東京灣</text>'
+    )
 
     park_labels = [
         ("皇居", 139.7535, 35.6808),
@@ -315,7 +384,7 @@ def build_svg() -> str:
             f'fill="#4B5563" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke" opacity="0.88">{txt}</text>'
         )
 
-    # 5. 確切景點標記層（純座標點 + 導引線 + 編號色圓 + 標籤）
+    # 5. 確切景點標記層（純座標點 + 導引線 + 五日專屬實心形狀徽章 + 標籤）
     pin_elems: list[str] = []
     leader_elems: list[str] = []
     badge_elems: list[str] = []
@@ -333,7 +402,10 @@ def build_svg() -> str:
         anchor = str(stop["anchor"])
 
         is_hub = day == "HUB"
-        color = "#0F2C59" if is_hub else DAYS[day]["color"]
+        if is_hub:
+            color = "#0F2C59"
+        else:
+            color = DAYS[day]["color"]
 
         if bx != x or by != y:
             pin_elems.append(
@@ -350,16 +422,11 @@ def build_svg() -> str:
             txt_size = 16.0
             txt_col = "#0F2C59"
         else:
-            r_badge = 10.5 if len(num) == 1 else 11.5
-            f_num = 13.0 if len(num) == 1 else 11.2
-            badge_elems.append(
-                f'<circle cx="{bx}" cy="{by}" r="{r_badge}" fill="{color}" stroke="#FFFFFF" stroke-width="2"/>'
-                f'<text x="{bx}" y="{by+4.2}" text-anchor="middle" font-size="{f_num}" font-weight="700" fill="#FFFFFF">{num}</text>'
-            )
+            dcfg = DAYS[day]
+            badge_elems.append(shape_svg(dcfg["shape"], bx, by, color, num, dcfg["num_fill"], scale=1.0))
             txt_size = 14.5
             txt_col = color
 
-        # 避免標籤超出左右地圖內框（保留 8px 邊界）
         if anchor == "start":
             lx = min(lx, MAP_X1 - 8)
         elif anchor == "end":
@@ -379,45 +446,59 @@ def build_svg() -> str:
                 f'paint-order="stroke">{name}</text>'
             )
 
-    # 6. 底部圖例列（日別代表色 + 三層底圖圖例）
+    # 6. 底部圖例列（第 1 列：五日形狀與代表色｜第 2 列：底圖與 JR／電車｜第 3 列：地鐵／私鐵）
     legend_items: list[str] = []
     day_legend = [
-        ("住宿基地", "#0F2C59", 28, 1344, True),
-        ("D1 3/4(四)", DAYS["D1"]["color"], 172, 1344, False),
-        ("D2 3/5(五)", DAYS["D2"]["color"], 314, 1344, False),
-        ("D3 3/6(六)", DAYS["D3"]["color"], 456, 1344, False),
-        ("D4 3/7(日)", DAYS["D4"]["color"], 598, 1344, False),
-        ("D5 3/8(一)", DAYS["D5"]["color"], 740, 1344, False),
+        ("HUB", "住宿基地", 24, 1344),
+        ("D1", "D1 3/4(四)", 162, 1344),
+        ("D2", "D2 3/5(五)", 306, 1344),
+        ("D3", "D3 3/6(六)", 450, 1344),
+        ("D4", "D4 3/7(日)", 594, 1344),
+        ("D5", "D5 3/8(一)", 738, 1344),
     ]
-    for lbl, col, x0, y0, star in day_legend:
-        if star:
+    for dk, lbl, x0, y0 in day_legend:
+        if dk == "HUB":
             legend_items.append(
-                f'<circle cx="{x0+10}" cy="{y0-5}" r="10" fill="#0F2C59"/>'
-                f'<text x="{x0+10}" y="{y0}" text-anchor="middle" font-size="13" font-weight="700" fill="#FDE047">★</text>'
-                f'<text x="{x0+26}" y="{y0}" font-size="17" font-weight="700" fill="{col}">{lbl}</text>'
+                f'<circle cx="{x0+11}" cy="{y0-5}" r="10" fill="#0F2C59"/>'
+                f'<text x="{x0+11}" y="{y0}" text-anchor="middle" font-size="13" font-weight="700" fill="#FDE047">★</text>'
+                f'<text x="{x0+27}" y="{y0}" font-size="16.5" font-weight="700" fill="#0F2C59">{lbl}</text>'
             )
         else:
+            dcfg = DAYS[dk]
+            legend_items.append(shape_svg(dcfg["shape"], x0 + 12, y0 - 5, dcfg["color"], "", scale=0.82))
             legend_items.append(
-                f'<circle cx="{x0+10}" cy="{y0-5}" r="9" fill="{col}"/>'
-                f'<text x="{x0+24}" y="{y0}" font-size="17" font-weight="700" fill="{col}">{lbl}</text>'
+                f'<text x="{x0+29}" y="{y0}" font-size="16.5" font-weight="700" fill="{dcfg["color"]}">{lbl}</text>'
             )
 
-    base_legend = [
-        ("行政分區（區界）", "#222222", "6,4", 28, 1396, 1.5),
-        ("地理輪廓（海岸線／公園）", "#111111", "none", 248, 1396, 2.2),
-        ("水文（河川／運河／護城河）", "#1D4ED8", "none", 530, 1396, 2.8),
-    ]
-    for lbl, col, dash, x0, y0, sw in base_legend:
-        dash_attr = f' stroke-dasharray="{dash}"' if dash != "none" else ""
-        legend_items.append(
-            f'<line x1="{x0}" y1="{y0-5}" x2="{x0+34}" y2="{y0-5}" stroke="{col}" stroke-width="{sw}"{dash_attr}/>'
-            f'<text x="{x0+42}" y="{y0}" font-size="16" font-weight="700" fill="#222222">{lbl}</text>'
-        )
+    # 第 2 列：行政區界 ＋ 地理海岸/公園 ＋ JR線 ＋ 電車線
+    y_r2 = 1392
+    legend_items.append(
+        f'<line x1="24" y1="{y_r2-5}" x2="58" y2="{y_r2-5}" stroke="#4B5563" stroke-width="1.4" stroke-dasharray="5,4"/>'
+        f'<text x="65" y="{y_r2}" font-size="15.5" font-weight="700" fill="#222222">行政分區</text>'
+        f'<line x1="158" y1="{y_r2-5}" x2="192" y2="{y_r2-5}" stroke="#111111" stroke-width="2.0"/>'
+        f'<text x="199" y="{y_r2}" font-size="15.5" font-weight="700" fill="#222222">地理海岸／公園</text>'
+        f'<line x1="342" y1="{y_r2-5}" x2="378" y2="{y_r2-5}" stroke="#1F2937" stroke-width="4.2"/>'
+        f'<line x1="342" y1="{y_r2-5}" x2="378" y2="{y_r2-5}" stroke="#FFFFFF" stroke-width="2.0" stroke-dasharray="6,6"/>'
+        f'<text x="385" y="{y_r2}" font-size="15.5" font-weight="700" fill="#1F2937">JR線 (山手/京濱/總武)</text>'
+        f'<line x1="598" y1="{y_r2-5}" x2="634" y2="{y_r2-5}" stroke="#0369A1" stroke-width="4.2"/>'
+        f'<line x1="598" y1="{y_r2-5}" x2="634" y2="{y_r2-5}" stroke="#BAE6FD" stroke-width="1.8"/>'
+        f'<text x="641" y="{y_r2}" font-size="15.5" font-weight="700" fill="#0369A1">電車線 (單軌/臨海/海鷗)</text>'
+    )
+
+    # 第 3 列：地鐵線 ＋ 私鐵線
+    y_r3 = 1432
+    legend_items.append(
+        f'<line x1="24" y1="{y_r3-5}" x2="60" y2="{y_r3-5}" stroke="#0284C7" stroke-width="2.8"/>'
+        f'<text x="67" y="{y_r3}" font-size="15.5" font-weight="700" fill="#0284C7">地鐵線 (淺草/大江戶/半藏門/千代田/銀座)</text>'
+        f'<line x1="452" y1="{y_r3-5}" x2="488" y2="{y_r3-5}" stroke="#0D9488" stroke-width="2.8"/>'
+        f'<text x="495" y="{y_r3}" font-size="15.5" font-weight="700" fill="#0D9488">私鐵線 (京急/京王井之頭/小田急)</text>'
+    )
 
     legend_items.append(
-        '<text x="450" y="1442" text-anchor="middle" font-size="15.5" font-weight="600" fill="#4B5563">'
-        '圓圈數字＝各日景點造訪順序｜本版僅標示確切景點與真實地理圖資（尚未疊加箭頭路線）</text>'
+        '<text x="450" y="1472" text-anchor="middle" font-size="15" font-weight="600" fill="#4B5563">'
+        '各日實心形狀內數字＝造訪順序｜軌道僅顯示本行程實際搭乘段（尚未疊加跨站箭頭）</text>'
     )
+
     km3_deg_lon = 3.0 / (111.32 * COS_LAT)
     km3_px = round(km3_deg_lon / (LON_MAX - LON_MIN) * MAP_W, 1)
     sx0, sy0 = MAP_X0 + 18, MAP_Y1 - 18
@@ -445,21 +526,21 @@ def build_svg() -> str:
 
   <!-- 外框與標題列 -->
   <rect x="10" y="10" width="{W-20}" height="{H-20}" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="2.2"/>
-  <text x="26" y="45" font-size="21.5" font-weight="700" fill="#0F2C59">五天四夜東京實測地理與確切景點分布圖</text>
+  <text x="26" y="45" font-size="21.5" font-weight="700" fill="#0F2C59">五天四夜東京鐵道與確切景點分布圖</text>
   <text x="{W-26}" y="45" text-anchor="end" font-size="17.5" font-weight="700" fill="#333333">N ↑ 北</text>
 
   <!-- 地圖框線與裁切區 -->
   <rect x="{MAP_X0}" y="{MAP_Y0}" width="{MAP_W}" height="{MAP_H}" fill="#FFFFFF" stroke="#444444" stroke-width="1.3"/>
   <g clip-path="url(#map-clip)">
-    <!-- 1. 藍線：水文 -->
-    {''.join(water_elems)}
+    <!-- 1. 黑虛線：行政分區 -->
+    {''.join(ward_elems)}
     <!-- 2. 黑實線：海岸線與地理輪廓 -->
     {''.join(geo_elems)}
-    <!-- 3. 黑虛線：行政分區 -->
-    {''.join(ward_elems)}
-    <!-- 輔助區名與水文地名 -->
+    <!-- 3. 四大實搭鐵道網（JR / 電車 / 地鐵 / 私鐵） -->
+    {''.join(rail_elems)}
+    <!-- 輔助區名與地名 -->
     {''.join(bg_label_elems)}
-    <!-- 導引線與確切景點標記 -->
+    <!-- 導引線與五種形狀景點標記 -->
     {''.join(leader_elems)}
     {''.join(pin_elems)}
     {''.join(badge_elems)}
@@ -495,7 +576,7 @@ html, body {{ margin: 0; padding: 0; background: #FFFFFF; width: {W}px; height: 
 def main() -> None:
     SVG_PATH.write_text(build_svg(), encoding="utf-8")
     render_png(SVG_PATH, PNG_PATH)
-    print(f"✅ 已產生直式地理景點地圖：{PNG_PATH} ({PNG_PATH.stat().st_size:,} bytes)")
+    print(f"✅ 已產生直式軌道景點地圖：{PNG_PATH} ({PNG_PATH.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

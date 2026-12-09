@@ -23,13 +23,13 @@ MAP_EMBED_PNG = PROJECT_ROOT / "2027_tokyo_route_map_embed.png"
 
 FONT_FAMILY = "Noto Sans TC"
 
-C_D1 = "#0F2C59"     # 深海軍藍
-C_D2 = "#145A32"     # 深松墨綠
-C_D3 = "#8B1E24"     # 沉穩深酒紅
-C_D4 = "#8A4300"     # 深焦琥珀棕
-C_D5 = "#5B2C6F"     # 深紫羅蘭
+C_D1 = "#1D4ED8"     # 深寶藍（對應地圖 ●）
+C_D2 = "#15803D"     # 濃森林綠（對應地圖 ■）
+C_D3 = "#DC2626"     # 鮮赤紅（對應地圖 ▲）
+C_D4 = "#D97706"     # 濃金琥珀（對應地圖 ◆）
+C_D5 = "#7E22CE"     # 濃紫羅蘭（對應地圖 ⬟）
 C_TEXT = "#111111"   # 純深灰黑
-C_WARN = "#8B1E24"   # 開門死線提醒色
+C_WARN = "#DC2626"   # 開門死線提醒色
 
 
 def run(
