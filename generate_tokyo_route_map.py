@@ -177,9 +177,9 @@ STOPS: list[dict[str, object]] = [
         "b_dx": -13, "b_dy": 11, "l_dx": -220, "l_dy": 38, "anchor": "start", "leader": True,
     },
     {
-        "day": "D3", "num": "8", "name": "三國一烏龍麵",
+        "day": "D3", "num": "8", "name": "三國一＆Map Camera",
         "lat": 35.6901, "lng": 139.6976,
-        "b_dx": 0, "b_dy": -11, "l_dx": 12, "l_dy": -46, "anchor": "start", "leader": True,
+        "b_dx": 0, "b_dy": -11, "l_dx": -14, "l_dy": -56, "anchor": "start", "leader": True,
     },
     {
         "day": "D3", "num": "9", "name": "新宿 Alpen・Kiddy・Seria",

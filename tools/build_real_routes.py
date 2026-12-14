@@ -296,8 +296,8 @@ def main():
             ("羽根木公園賞梅", 35.6578, 139.6552, "Hanegi Park Setagaya"),
             ("東京新宿希爾頓活動", 35.6924, 139.6911, "Hilton Tokyo Nishi-Shinjuku"),
             ("東京都廳 45F（錯峰黃昏景）", 35.6896, 139.6917, "Tokyo Metropolitan Government Building Observatories"),
-            ("三國一烏龍麵（西口店）", 35.6901, 139.6976, "三国一 西口店 新宿"),
-            ("新宿 Alpen・adidas・Seria → 19:45 返房", 35.6908, 139.7024, "Alpen TOKYO Shinjuku"),
+            ("三國一烏龍麵＆17:40 Map Camera", 35.6901, 139.6976, "三国一 西口店 新宿"),
+            ("新宿 Alpen・KIDDY LAND・Seria → 20:15 返房", 35.6908, 139.7024, "Alpen TOKYO Shinjuku"),
         ],
         "D4": [
             ("都廳起跑正賽／太太東京站大丸・3COINS", 35.6896, 139.6917, "Tokyo Metropolitan Government Building"),
@@ -469,8 +469,8 @@ def main():
             make_leg("D3", 6, 7, "walking", "中央通徒步往新宿西口三國一 (約8分)", [
                 walk(pt("D3", 6), pt("D3", 7), "中央通步至西口三國一"),
             ]),
-            make_leg("D3", 7, 8, "walking", "穿越新宿西口→東口徒步至 Alpen TOKYO (約7分)", [
-                walk(pt("D3", 7), pt("D3", 8), "穿越西口往東口 Alpen TOKYO"),
+            make_leg("D3", 7, 8, "walking", "西口 Map Camera 徒步穿越至東口 Alpen TOKYO (約7分)", [
+                walk(pt("D3", 7), pt("D3", 8), "由西口 Map Camera 往東口 Alpen TOKYO"),
             ]),
             make_leg("D3", 8, 9, "transit", "新宿搭 JR 中央・總武線直達淺草橋返飯店 (車程22分)", [
                 walk(pt("D3", 8), st["shinjuku_jr"], "步入 JR 新宿站"),

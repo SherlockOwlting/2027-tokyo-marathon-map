@@ -1140,7 +1140,7 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
             ItineraryRowSpec(
                 kind="item",
                 date_label="3/6(六)",
-                time_range="16:55 - 17:50",
+                time_range="16:55 - 17:40",
                 category="飲食｜晚餐(肝醣超補2)",
                 location_text="三國一 西口店 (新宿西口手打烏龍麵)\n地點GMAP｜步行路線",
                 location_links=(
@@ -1158,7 +1158,24 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
             ItineraryRowSpec(
                 kind="item",
                 date_label="3/6(六)",
-                time_range="17:50 - 18:45",
+                time_range="17:40 - 18:20",
+                category="採買｜西新宿攝影專門店",
+                location_text="Map Camera 本館 (新宿西口)\n地點GMAP｜步行路線",
+                location_links=(
+                    ("地點GMAP", gmap_search_url("マップカメラ 本館 新宿")),
+                    ("步行路線", gmap_dir_url("三国一 西口店 新宿", "マップカメラ 本館 新宿", "walking")),
+                ),
+                details="• 動線：三國一餐後原地步行 1–2 分抵西新宿 1-12-5 ぶらんしぇビル（主看 Sony 鏡頭中古/新品＆ Nextorage / CFexpress 配件）\n• 提醒：官網標「ネット限定」品項門市無現貨；外部退稅平台（TAXREFUND JAPAN）將扣手續費，0% 費可至東口或 D4 BicCamera 採購",
+                notes="• 營業：11:00–19:00 準時閉館（須於餐後優先逛畢）；結帳須出示實體護照供先付後退登錄",
+                matcha_anime="無",
+                jpy=0,
+                underline_phrases=("11:00–19:00 準時閉館",),
+                shared_key="D3_MAP_CAMERA",
+            ),
+            ItineraryRowSpec(
+                kind="item",
+                date_label="3/6(六)",
+                time_range="18:25 - 19:20",
                 category="採買｜新宿運動旗艦雙店",
                 location_text="Alpen TOKYO ＆ adidas 新宿 ＆ KIDDY LAND 新宿店 ＆ Seria 新宿丸井 Annex\nAlpen GMAP｜adidas新宿GMAP｜KIDDY LAND新宿GMAP｜Seria新宿GMAP",
                 location_links=(
@@ -1167,8 +1184,8 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
                     ("KIDDY LAND新宿GMAP", gmap_search_url("キデイランド 新宿店")),
                     ("Seria新宿GMAP", gmap_search_url("Seria 新宿マルイアネックス店")),
                 ),
-                details="• 飯後順逛動線：步行 3 分赴「Seria 新宿丸井 Annex 4F」(營業至 20:00，百元文具雜貨) → 步 2 分赴「KIDDY LAND 新宿店」(新宿オカダヤビル 1F–4F，10:30–20:30・支援免稅) → 東口 Alpen TOKYO（1–2F 跑者區）＆ adidas 新宿",
-                notes="• Alpen 與 adidas 新宿皆營業至 22:00（Alpen 觀光 5% 券＋Smart Detax 退稅）；KIDDY LAND 新宿營業至 20:30",
+                details="• 順逛動線：西口穿地下道步約 7 分赴「Seria 新宿丸井 Annex 4F」(營業至 20:00，百元文具雜貨) → 步 2 分赴「KIDDY LAND 新宿店」(新宿オカダヤビル 1F–4F，10:30–20:30・支援免稅) → 東口 Alpen TOKYO（1–2F 跑者區）＆ adidas 新宿",
+                notes="• Alpen 與 adidas 新宿皆營業至 22:00（Alpen 觀光 5% 券＋Smart Detax 退稅）；同區 BicCamera 新宿東口店營業至 22:00（中文店員＋0% 退稅）",
                 matcha_anime="• 動漫：KIDDY LAND 新宿店 1F–4F（吉伊卡哇・史努比・日系角色旗艦）",
                 jpy=0,
                 bold_phrases=("1–2F 跑者區選購 Adizero", "adidas Brand Core Store 新宿"),
@@ -1177,7 +1194,7 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
             ItineraryRowSpec(
                 kind="item",
                 date_label="3/6(六)",
-                time_range="18:45 - 19:25",
+                time_range="19:20 - 19:55",
                 category="交通",
                 location_text="新宿東口 → 淺草橋 Belmont Hotel\n起點GMAP｜終點GMAP｜大眾交通路線",
                 location_links=(
@@ -1185,8 +1202,8 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
                     ("終點GMAP", gmap_search_url("Belmont Hotel Tokyo Asakusabashi")),
                     ("大眾交通路線", gmap_dir_url("Shinjuku Station", "Belmont Hotel Tokyo Asakusabashi", "transit")),
                 ),
-                details="• 路線：由 JR 新宿站搭中央・總武線各停一班車直達淺草橋站（車程 18 分免轉乘，合計約 35–40 分）",
-                notes="• 週六晚提早返抵淺草橋，充裕早休備戰明日 42.195K 全馬",
+                details="• 路線：由 JR 新宿站搭中央・總武線各停一班車直達淺草橋站（車程 18 分免轉乘，合計約 35 分）",
+                notes="• 週六晚返抵淺草橋，充裕早休備戰明日 42.195K 全馬",
                 matcha_anime="無",
                 jpy=210,
                 shared_key="D3_TO_HOTEL",
@@ -1194,11 +1211,11 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
             ItineraryRowSpec(
                 kind="item",
                 date_label="3/6(六)",
-                time_range="19:25 - 19:45",
+                time_range="19:55 - 20:15",
                 category="飲食｜賽前補給超市",
                 location_text="まいばすけっと 淺草橋1丁目店\n地點GMAP",
                 location_links=(("地點GMAP", gmap_search_url("まいばすけっと 浅草橋1丁目店")),),
-                details="• 採買：出 A1 出口順買隔日賽前早餐（香蕉/飯糰/蜂蜜蛋糕），19:45 前回飯店整理號碼布與能量膠早休",
+                details="• 採買：出 A1 出口順買隔日賽前早餐（香蕉/飯糰/蜂蜜蛋糕），20:15 前回飯店整理號碼布與能量膠早休",
                 notes="• 營業：07:00–23:00（第 3 晚專屬超市）",
                 matcha_anime="無",
                 jpy=650,
@@ -1207,13 +1224,13 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
             ItineraryRowSpec(
                 kind="subtotal",
                 date_label="Day 3 小計",
-                time_range="07:00 - 19:40",
+                time_range="07:00 - 20:15",
                 category="小計",
                 location_text="皇居或飯店 / 競技場 / 澀谷原宿 / 羽根木公園 / 新宿",
                 details=(
-                    "• 飯店睡飽會合、競技場、澀谷秘魯＆RADIO EVA、原宿、羽根木賞梅\n• 15:00希爾頓、Alpen、17:00三國一超補、都廳夜景（19:40早休）"
+                    "• 飯店睡飽會合、競技場、澀谷秘魯＆RADIO EVA、原宿、羽根木賞梅\n• 15:00希爾頓、都廳黃昏景、17:00三國一超補、Map Camera、東口旗艦（20:15早休）"
                     if for_wife
-                    else "• 皇居試跑、競技場、澀谷秘魯＆RADIO EVA、原宿、羽根木賞梅\n• 15:00希爾頓、Alpen、17:00三國一超補、都廳夜景（19:40早休）"
+                    else "• 皇居試跑、競技場、澀谷秘魯＆RADIO EVA、原宿、羽根木賞梅\n• 15:00希爾頓、都廳黃昏景、17:00三國一超補、Map Camera、東口旗艦（20:15早休）"
                 ),
                 notes="• 不含皇居試跑 ¥1,000" if for_wife else "• 僅跑者計皇居 ¥1,000",
                 matcha_anime="—",
@@ -2499,16 +2516,16 @@ def build_shopping_sheet_requests(sheet_budget: str = SHEET_BUDGET) -> list[dict
         ("adidas Adizero 壓縮短褲\n(RUN EVO / コントロール)", "STEP SPORTS 本鄉 /\nMIYASHITA PARK adidas /\nAlpen & adidas 新宿", "3/4(四) 19:15–20:00\n& 3/6(六) 12:30–15:40", "跑步服飾", 15400, "是", 0.10, "• 鎖定兩款(均具後腰3口袋)：\n  ① 日本開發 RUN EVO SHORT TIGHTS (KU8449，¥12,100，含拉鍊袋)\n  ② コントロール ショートレギンス (IX8976，¥15,400，RHEON 抑振、台灣官網無上架)\n• 主力首選：STEP SPORTS 本鄉(免稅+5–7%券約 NT$2,740–2,800)與 MIYASHITA PARK adidas(South 2F 館內免稅)貨最穩\n• Outlet 評估：木更津/幕張/南大澤 Outlet 少進當季 RUN EVO 且往返需 1–3 小時，市區店最穩"),
         ("226 三鐵褲 / 北高長程車褲\n(PEARL iZUMi T230MEGA II / HUUB)", "Y's Road 新橋店\n(新橋トライアスロン館)", "3/7(日) 15:35–16:25", "三鐵/自行車", 15400, "是", 0.10, "• 北高神褲主力：PEARL iZUMi T230MEGA II 吊帶極厚墊 (¥15,400，搭 Y's Road 退稅+5%券約 NT$2,798)／HUUB 日本限定 Long Course (約 ¥14,300)\n• 比價提醒：2XU Aero 9\" 台灣代理促銷約 NT$3,080–4,446，建議專攻台灣少見之 PEARL iZUMi 吊帶版與 HUUB"),
         ("Oakley 運動太陽眼鏡 /\nOakley Meta AI 眼鏡", "原宿 Oakley Store 直營店\n/ 新宿 Alpen・Y's Road 新橋", "3/6(六) 12:30–14:15\n& 3/7順路補看", "運動太陽眼鏡", 33000, "是", 0.10, "• 高價差主力：標準 Sutro Low Bridge Fit 亞洲版日本約 ¥18,000–25,000（退稅約 NT$3,443–4,782），大幅低於台灣定價 NT$7,450–7,900\n• AI 款看 Oakley Meta Vanguard (¥96,580 起) 或 HSTN (¥77,220 起)，台灣無本地保固且 Meta AI 限區英文"),
-        ("CFexpress 4.0 Type A 記憶卡 / 讀卡機\n(比價備選：Nextorage / Lexar)", "秋葉原 BicCamera AKIBA /\n新宿 Map Camera", "3/6 17:50 新宿 /\n3/7(日) 17:15 秋葉原", "攝影配件", 13990, "是", 0.10, "• 已備齊 70-200 GM II 鏡頭；讀卡機優先看 Nextorage NX-SA1PRO（USB 40Gbps 專門店免稅約 NT$2,272–2,676，MRW-G2 留作純 SD 機）\n• 記憶卡比價：Sony 原廠卡 / MRW-G3(不讀 SD) / Nextorage A2PRO 多數台灣買更穩；僅日本門市遇好價時比價 NX-SA1PRO 或 Lexar GOLD 4.0 512GB(VPG400，退稅+7%券約 NT$12,595)"),
+        ("CFexpress 4.0 Type A 記憶卡 / 讀卡機\n(比價備選：Nextorage / Lexar)", "秋葉原 BicCamera AKIBA /\n新宿 Map Camera・BicCamera 新宿東口", "3/6 17:40 新宿 /\n3/7(日) 17:15 秋葉原", "攝影配件", 13990, "是", 0.10, "• 已備齊 70-200 GM II 鏡頭；讀卡機優先看 Nextorage NX-SA1PRO（USB 40Gbps 專門店免稅約 NT$2,272–2,676，MRW-G2 留作純 SD 機）\n• 門市提醒：Map Camera(19:00關) 官網標「ネット限定」者現場無庫存且退稅抽費；0% 手續費＋中文店員可選 BicCamera 新宿東口(22:00關)或 AKIBA\n• 記憶卡比價：Sony 原廠卡 / MRW-G3(不讀 SD) / Nextorage A2PRO / Lexar GOLD 4.0 512GB 台灣公司貨（正成/捷元）通常更穩更省"),
         ("日牌專業泳具(排除台牌)\narena / Mizuno / SWANS / VIEW", "上野 Sports Juen アメ横館\n/ 原宿 ARENA / MIZUNO TOKYO", "3/5(五) 18:40–19:30\n(19:30關門)", "游泳裝備", 15400, "是", 0.10, "• 極高價差首選：日本 AQUA RACING 級距僅 ¥10,000–14,000（退稅約 NT$1,913–2,678），遠低於台灣專櫃 NT$4,200–5,700；上野 Sports Juen 免費 App 享 9 折+免稅\n• 原宿 ARENA SHOP 與神田 MIZUNO TOKYO 款式最齊"),
         ("mont-bell 輕量防風\n保暖夾克 / 雨衣", "御徒町 吉池本店大樓", "3/5(五) 19:45–20:20", "戶外服飾", 13200, "是", 0.10, "• 僅部分指定門市支援退稅且走 PIE VAT（約扣 2.5%–3%，建議先裝 App）；主要靠日本本體訂價優勢，退稅品離境須完整帶出備查"),
         ("UNIQLO 超極暖發熱衣\n與防風運動服", "御徒町 吉池本店 1F–4F", "3/5(五) 19:45–20:20", "休閒服飾", 8800, "是", 0.10, "• 營業至 21:00；2026/11 新制實測 UNIQLO/GU 約扣 1%–10% 不等手續費，仍依賴日本低訂價勝出"),
         ("綜合感冒藥、合利他命、\nEVE、酸痛貼布", "御徒町 OS Drug(19:45關)\n/ 多慶屋 / 秋葉原唐吉", "3/5(五) 19:30–19:45(OS)\n& 3/7(日) 17:20(秋葉原)", "藥妝保健", 5500, "是", 0.10, "• OS Drug 現金含稅價常更便宜\n• 大宗滿額於多慶屋/唐吉用 5–7% 動態券+0% 退稅費最划算"),
         ("一保堂茶舖 頂級抹茶粉\n＆ 東京車站熱門銘菓", "丸之內 / 大丸東京 /\n羽田 T3 管制區 TIAT", "3/7(日) 09:30–12:45\n& 3/8(一) 羽田提貨", "抹茶伴手禮", 4400, "是", 0.10, "• 大丸退稅抽 2.3% 手續費；羽田有售品項於 3/8 TIAT 事前預約享 95 折"),
         ("祇園辻利 抹茶捲心酥\n＆ 晴空塔限定點心", "東京晴空塔 Solamachi\n(6F / 2F–4F)", "3/5(五) 14:00–14:40", "抹茶伴手禮", 2200, "否", 0.00, "• 未滿門檻直接含稅購買；重點選晴空塔限定外盒 (晴空戀巧等)"),
-        ("動漫周邊與模型\n(哆啦A夢 / 吉卜力 / KIDDY LAND / EVA)", "D1 台場 2F 哆啦A夢未來百貨 /\nD2 晴空塔 2F 橡子共和國 /\nD3 澀谷 EVA ＆ 新宿 KIDDY LAND /\nD4 太太東京站 KIDDY LAND・秋葉原 Animate", "3/4 14:20・3/5 14:00\n3/6 12:15・3/6 17:50\n3/7 10:00(太太) 17:15", "動漫周邊", 6600, "是", 0.10, "• D1 台場 DiverCity 2F 哆啦A夢未來百貨(平日 11:00–20:00)為東京唯一常設官方店；D2 晴空塔東館 2F 橡子共和國(10:00–21:00)均提供免稅\n• D3 新宿 KIDDY LAND(10:30–20:30，支援免稅)；D4 太太上午順逛東京站一番街 KIDDY LAND(10:00–20:30)；秋葉原主攻模型與扭蛋"),
+        ("動漫周邊與模型\n(哆啦A夢 / 吉卜力 / KIDDY LAND / EVA)", "D1 台場 2F 哆啦A夢未來百貨 /\nD2 晴空塔 2F 橡子共和國 /\nD3 澀谷 EVA ＆ 新宿 KIDDY LAND /\nD4 太太東京站 KIDDY LAND・秋葉原 Animate", "3/4 14:20・3/5 14:00\n3/6 12:15・3/6 18:25\n3/7 10:00(太太) 17:15", "動漫周邊", 6600, "是", 0.10, "• D1 台場 DiverCity 2F 哆啦A夢未來百貨(平日 11:00–20:00)為東京唯一常設官方店；D2 晴空塔東館 2F 橡子共和國(10:00–21:00)均提供免稅\n• D3 新宿 KIDDY LAND(10:30–20:30，支援免稅)；D4 太太上午順逛東京站一番街 KIDDY LAND(10:00–20:30)；秋葉原主攻模型與扭蛋"),
         ("STEP SPORTS 能量膠、\n鹽錠與 BCAA 補給", "STEP SPORTS 本鄉本店", "3/4(四) 17:05–17:45", "跑步補給", 3000, "否", 0.00, "• 馬拉松正賽期間直接拆封食用，不辦退稅；多餘液態膠返台須托運"),
-        ("日本限定高質感百元/300円\n文具與生活雜貨 (太太精選)", "Seria 上野丸井7F & 新宿丸井Annex 4F /\nSolamachi NATURAL KITCHEN & 3COINS /\n東京站 3COINS ヤエチカ", "3/4 19:05・3/5 14:00\n3/6 17:50・3/7 10:00", "文具雜貨", 3300, "否", 0.00, "• Seria (¥110 均一，台灣無分店) 主攻高顏值日系文具手帳與收納\n• NATURAL KITCHEN & (¥110 起) 與 3COINS (¥330) 全在行程商場內零繞路"),
+        ("日本限定高質感百元/300円\n文具與生活雜貨 (太太精選)", "Seria 上野丸井7F & 新宿丸井Annex 4F /\nSolamachi NATURAL KITCHEN & 3COINS /\n東京站 3COINS ヤエチカ", "3/4 19:05・3/5 14:00\n3/6 18:25・3/7 10:00", "文具雜貨", 3300, "否", 0.00, "• Seria (¥110 均一，台灣無分店) 主攻高顏值日系文具手帳與收納\n• NATURAL KITCHEN & (¥110 起) 與 3COINS (¥330) 全在行程商場內零繞路"),
     ]
 
     shop_start_row = 12

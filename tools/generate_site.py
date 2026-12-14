@@ -1370,17 +1370,20 @@ __LEAFLET_JS__
             lat: 35.6896, lng: 139.6917
           },
           {
-            time: "16:55", name: "三國一烏龍麵（西口店）", query: "三国一 西口店 新宿",
-            dockTitleHtml: pLink("三國一烏龍麵（新宿西口店）", "三国一 西口店 新宿"),
-            desc: "嚴守 17:00 晚間開門第一波・肝醣超補", warn: true,
-            dockDescHtml: `無預約名店（週六晚 17:00–21:00），16:55 抵${pLink("西新宿昭和大樓三國一", "三国一 西口店 新宿")}第一波入座；點手打清湯烏龍麵大盛＋沙拉烏龍／溫煮時蔬（全熱低脂高碳水，約 ¥1,500/人・刷卡）。`,
+            time: "16:55", name: "三國一烏龍麵＆17:40 Map Camera", query: "三国一 西口店 新宿",
+            dockTitleHtml: `${pLink("三國一烏龍麵（新宿西口店）", "三国一 西口店 新宿")}・17:40 ${pLink("Map Camera 本館", "マップカメラ 本館 新宿")}`,
+            desc: "17:00 首波肝醣超補，17:40 步 1 分逛 Map Camera(19:00 關)", warn: true,
+            dockDescHtml: `<ul class="dock-bullets">
+              <li><span class="dock-k">16:55 晚餐：</span>無預約名店（週六晚 17:00–21:00），抵${pLink("西新宿昭和大樓三國一", "三国一 西口店 新宿")}第一波入座；點手打清湯烏龍麵大盛＋沙拉烏龍／溫煮時蔬（約 ¥1,500/人・刷卡）。</li>
+              <li><span class="dock-k">17:40–18:20 攝影：</span>餐畢步 1–2 分直入隔壁 ${pLink("Map Camera 本館", "マップカメラ 本館 新宿")}（<strong>11:00–19:00 準時關門</strong>）。提醒：官網標「ネット限定」者門市無現貨；退稅走外部系統會扣手續費（帶護照正本）。</li>
+            </ul>`,
             lat: 35.6901, lng: 139.6976
           },
           {
-            time: "17:50", name: "新宿 Alpen・KIDDY LAND・Seria → 19:45 返房", query: "Alpen TOKYO Shinjuku",
-            dockTitleHtml: `${pLink("新宿 Alpen TOKYO", "Alpen TOKYO Shinjuku")}・${pLink("KIDDY LAND 新宿", "キデイランド 新宿店")}・${pLink("Seria 新宿丸井 Annex", "Seria 新宿マルイアネックス店")} → 19:45 返${pLink("飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
-            desc: "20:00 關 Seria、20:30 關 KIDDY LAND 新宿 1–4F、Alpen 旗艦館，19:45 早休",
-            dockDescHtml: `飯後步行 3 分先逛 ${pLink("Seria 新宿丸井 Annex 4F", "Seria 新宿マルイアネックス店")}（<strong>20:00 關</strong>，品項極齊的高質感 ¥110 文具雜貨），接著步 2 分赴 ${pLink("KIDDY LAND 新宿店", "キデイランド 新宿店")}（新宿オカダヤビル 1F–4F，<strong>10:30–20:30・支援免稅</strong>，吉伊卡哇／史努比日系角色旗艦）與 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")}（至 22:00，觀光 5% 券＋Smart Detax 約 2% 手續費）、${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}；搭 JR 總武線 18 分直達淺草橋（¥210），出 A1 至 ${pLink("まいばすけっと 淺草橋1丁目店", "まいばすけっと 浅草橋1丁目店")}（07:00–23:00）買明日早餐香蕉/飯糰後 19:45 返房整裝。`,
+            time: "18:25", name: "新宿 Alpen・KIDDY LAND・Seria → 20:15 返房", query: "Alpen TOKYO Shinjuku",
+            dockTitleHtml: `${pLink("新宿 Alpen TOKYO", "Alpen TOKYO Shinjuku")}・${pLink("KIDDY LAND 新宿", "キデイランド 新宿店")}・${pLink("Seria 新宿丸井 Annex", "Seria 新宿マルイアネックス店")} → 20:15 返${pLink("飯店", "Belmont Hotel Tokyo Asakusabashi")}`,
+            desc: "20:00 關 Seria、20:30 關 KIDDY LAND 新宿 1–4F、Alpen 旗艦館，20:15 早休",
+            dockDescHtml: `由西口穿地下道步約 7 分赴東口先逛 ${pLink("Seria 新宿丸井 Annex 4F", "Seria 新宿マルイアネックス店")}（<strong>20:00 關</strong>，品項極齊的高質感 ¥110 文具雜貨），接著步 2 分赴 ${pLink("KIDDY LAND 新宿店", "キデイランド 新宿店")}（新宿オカダヤビル 1F–4F，<strong>10:30–20:30・支援免稅</strong>）與 10 層 ${pLink("Alpen TOKYO", "Alpen TOKYO Shinjuku")}（至 22:00，觀光 5% 券＋Smart Detax 約 2% 手續費）、${pLink("adidas 新宿", "adidas Brand Core Store Shinjuku")}；若要買記憶卡且需中文店員與 0% 退稅手續費可順逛同區 ${pLink("BicCamera 新宿東口店", "BicCamera Shinjuku East Store")}（至 22:00）；搭 JR 總武線直達淺草橋（¥210），出 A1 至 ${pLink("まいばすけっと 淺草橋1丁目店", "まいばすけっと 浅草橋1丁目店")}（07:00–23:00）買明日早餐後 20:15 返房整裝。`,
             lat: 35.6908, lng: 139.7024
           }
         ]
@@ -1522,7 +1525,7 @@ __LEAFLET_JS__
         shops: `${pLink("OS Drug 上野店", "OSドラッグ 上野店")} / ${pLink("多慶屋", "多慶屋 御徒町")} / ${pLink("唐吉秋葉原", "ドン・キホーテ 秋葉原店")}`,
         note: "OS Drug(19:45關) 現金含稅常更便宜；滿額大宗選多慶屋或唐吉用 5–7% 動態券＋0% 退稅手續費。消耗品離境前不可拆封！" },
       // Row 3：標準卡（3 張等高）
-      { item: "PUMA Fast-R 頂級競速跑鞋 (個人／搶黃金尺寸配色)", price: "¥35,200 → 退稅 ¥32,000（約 NT$6,733）", time: "D3 3/6 12:15–13:30 / 17:50",
+      { item: "PUMA Fast-R 頂級競速跑鞋 (個人／搶黃金尺寸配色)", price: "¥35,200 → 退稅 ¥32,000（約 NT$6,733）", time: "D3 3/6 12:15–13:30 / 18:25",
         shops: `${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
         note: "原宿 PUMA 至 20:00；台灣前代 Fast-R 3 促銷約 NT$5,000–6,980（匯率 0.2104 計價差縮小），主攻黃金尺寸或日本限定色，離境須完整帶出備查。" },
       { item: "日牌專業泳具 (arena / Mizuno / SWANS)", price: "¥15,400 → 退稅 ¥14,000（約 NT$1,913–2,678 起）", time: "D1 3/4 19:05–19:30",
@@ -1532,20 +1535,20 @@ __LEAFLET_JS__
         shops: `${pLink("Oakley 原宿直營", "OAKLEY STORE HARAJUKU")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
         note: "高價差主力：標準 Sutro Low Bridge Fit 亞洲版遠低於台灣定價 NT$7,450–7,900；AI 款 Vanguard ¥96,580 起 / HSTN ¥77,220 起台灣無保固且限區英文。" },
       // Row 4：中高卡（3 張等高）
-      { item: "CFexpress 4.0 Type A 記憶卡 / 讀卡機（比價備選）", price: "NX-SA1PRO 參考 ¥13,990 → 退稅約 NT$2,676", time: "D3 17:50 新宿 / D4 17:15 秋葉原",
-        shops: `${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")} / ${pLink("新宿 Map Camera", "マップカメラ 本館 新宿")}`,
-        note: "已備齊 70-200 GM II 鏡頭；MRW-G2 留作純 SD 機。MRW-G3(無 SD 槽)與 Nextorage A2PRO/Sony 原廠卡台灣買較穩；僅於專門店順看 NX-SA1PRO 或 BicCamera 比價 Lexar GOLD 4.0 512GB(VPG400)。" },
+      { item: "CFexpress 4.0 Type A 記憶卡 / 讀卡機（比價備選）", price: "NX-SA1PRO 參考 ¥13,990 → 退稅約 NT$2,676", time: "D3 17:40 Map Camera / D4 17:15 秋葉原",
+        shops: `${pLink("新宿 Map Camera", "マップカメラ 本館 新宿")} / ${pLink("BicCamera 新宿東口", "BicCamera Shinjuku East Store")} / ${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")}`,
+        note: "已備齊 70-200 GM II；MRW-G2 留作純 SD 機。D3 餐畢 17:40 先逛 Map Camera（19:00 關・注意『ネット限定』門市無現貨且退稅抽費）；0% 手續費＋中文店員可往東口或 AKIBA BicCamera 比價；Lexar GOLD 4.0 512GB 台灣公司貨更穩。" },
       { item: "226 三鐵／北高長程車褲 (PEARL iZUMi T230MEGA II / HUUB)", price: "¥15,400 → 退稅 ¥14,000（券後約 NT$2,798）", time: "D4 3/7 15:35–16:15",
         shops: pLink("Y's Road 新橋三鐵館", "Y's Road Shimbashi Triathlon"),
         note: "北高神褲主力：PEARL iZUMi T230MEGA II 吊帶 300km+ 極厚墊 (¥15,400)／HUUB 日本限定 Long Course (約 ¥14,300)。2XU Aero 9吋台灣促銷約 NT$3,080–4,446 不必日本扛；全店免稅＋5–8% 券。" },
-      { item: "日本限定高質感百元／300円文具與生活雜貨 (太太精選)", price: "¥3,300（一般含稅不退稅）", time: "D1 19:05・D2 14:00・D3 17:50・D4 10:00",
+      { item: "日本限定高質感百元／300円文具與生活雜貨 (太太精選)", price: "¥3,300（一般含稅不退稅）", time: "D1 19:05・D2 14:00・D3 18:25・D4 10:00",
         shops: `${pLink("Seria 上野丸井7F", "Seria 上野マルイ店")} / ${pLink("Solamachi NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")} / ${pLink("Seria 新宿丸井Annex", "Seria 新宿マルイアネックス店")} / ${pLink("東京站 3COINS ヤエチカ", "3COINS ヤエチカ店")}`,
         note: "Seria（¥110 均一，台灣無分店）主打高顏值日系文具手帳與收納；NATURAL KITCHEN &（¥110 起）與 3COINS（¥330）全在行程商場內零繞路。" },
       // Row 5：最長卡配對（1 欄＋2 欄滿格齊平）
-      { item: "adidas Adizero 壓縮短褲 (KU8449 / IX8976)", price: "¥12,100–¥15,400 → 退稅約 NT$2,946（券後約 NT$2,800）", time: "D1 3/4 17:05 / D3 3/6 12:15 & 17:50",
+      { item: "adidas Adizero 壓縮短褲 (KU8449 / IX8976)", price: "¥12,100–¥15,400 → 退稅約 NT$2,946（券後約 NT$2,800）", time: "D1 3/4 17:05 / D3 3/6 12:15 & 18:25",
         shops: `${pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷")} / ${pLink("宮下 adidas", "adidas Brand Flagship Store MIYASHITA PARK")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
         note: "均具後腰 3 口袋：RUN EVO (KU8449 ¥12,100 含拉鍊袋)、コントロール (IX8976 ¥15,400 RHEON 抑振、台灣未賣)。STEP SPORTS 店內 0% 費免稅＋5–7% 券最優。" },
-      { item: "動漫周邊與模型 (哆啦A夢 / 吉卜力 / KIDDY LAND / EVA)", price: "¥6,600 → 退稅 ¥6,000", time: "D1 14:20・D2 14:00・D3 12:15 & 17:50・D4 10:00 & 17:15", wide: true,
+      { item: "動漫周邊與模型 (哆啦A夢 / 吉卜力 / KIDDY LAND / EVA)", price: "¥6,600 → 退稅 ¥6,000", time: "D1 14:20・D2 14:00・D3 12:15 & 18:25・D4 10:00 & 17:15", wide: true,
         shops: `${pLink("台場 2F 哆啦A夢未來百貨", "ドラえもん未来デパート ダイバーシティ東京 プラザ店")} / ${pLink("晴空塔 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")} / ${pLink("新宿 KIDDY LAND", "キデイランド 新宿店")} / ${pLink("東京站 KIDDY LAND", "KIDDY LAND POP UP SHOP 東京駅店")} / ${pLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")} / ${pLink("Animate 秋葉原", "アニメイト秋葉原")}`,
         note: "D1 DiverCity 2F 哆啦A夢未來百貨(平日 11:00–20:00・免稅)為東京唯一常設官方店；D2 晴空塔東館 2F 橡子共和國(10:00–21:00・免稅)；D3 新宿 KIDDY LAND(10:30–20:30・免稅)；D4 太太上午順逛一番街 B1 東京站 KIDDY LAND(10:00–20:30)；秋葉原主攻模型與扭蛋。" }
     ];
