@@ -2080,10 +2080,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
           {
             time: "17:15", name: "秋葉原 BicCamera・唐吉・Animate", query: "BicCamera AKIBA Akihabara",
             dockTitleHtml: `秋葉原 ${pLink("BicCamera", "BicCamera AKIBA Akihabara")}・${pLink("唐吉", "ドン・キホーテ 秋葉原店")}・${pLink("Animate", "アニメイト秋葉原")}`,
-            desc: "Sony 鏡頭 0% 退稅費、EVA 模型與動漫",
+            desc: "攝影記憶卡/讀卡機比價、線上退信用卡 0% 費、EVA 模型與動漫",
             dockDescHtml: `<ul class="dock-bullets">
-              <li><span class="dock-k">電器／鏡頭：</span>${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")} 享 <strong>0% 退稅手續費</strong>＋5%–7% 券（鏡頭務必隨身手提登機，勿放託運）。</li>
-              <li><span class="dock-k">藥妝／動漫：</span>${pLink("唐吉訶德秋葉原店", "ドン・キホーテ 秋葉原店")}（24H，8F AKB48 劇場，0% 退稅費＋5/7% 動態券）、${pLink("Animate 秋葉原", "アニメイト秋葉原")}（柯南/EVA/烏薩奇；消耗品離境前嚴禁拆封）。</li>
+              <li><span class="dock-k">電器／攝影配件：</span>${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")} 選<strong>線上退回信用卡享 0% 手續費</strong>，可順看 <strong>Lexar GOLD 4.0 512GB (VPG400)</strong> 或 Nextorage（註：Sony 原廠純正配件多排除 7% 券且 <code>MRW-G3</code> 不支援 SD；高價記憶卡與相機請隨身登機）。</li>
+              <li><span class="dock-k">藥妝／動漫：</span>${pLink("唐吉訶德秋葉原店", "ドン・キホーテ 秋葉原店")}（24H，8F AKB48 劇場，線上退信用卡 0% 費＋5/7% 動態券）、${pLink("Animate 秋葉原", "アニメイト秋葉原")}（柯南/EVA/烏薩奇；消耗品離境前嚴禁拆封）。</li>
             </ul>`,
             lat: 35.6984, lng: 139.7731
           },
@@ -2155,47 +2155,47 @@ svg.leaflet-image-layer.leaflet-interactive path {
     // 依內容高度由短至長分列排序，使同列三張卡片高度齊平、減少空白浪費
     const SHOPPING_ITEMS = [
       // Row 1：精簡短卡（3 張等高）
-      { item: "PUMA Fast-R Nitro Elite 4", price: "¥35,200 → 退稅 ¥32,000 (NT$7,146)", time: "D3 3/6 12:15–13:30 / 17:50",
-        shops: `${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
-        note: "原宿 PUMA 營業至 20:00；一般物品可在日本穿用，鞋盒可拆留電子憑單。" },
-      { item: "Sony FE 全幅鏡頭", price: "參考 ¥88,000 → 退稅 ¥80,000", time: "D4 3/7 17:15–17:55",
-        shops: pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara"),
-        note: "BicCamera 退稅 0% 手續費（Yodobashi 扣 Global Blue 2.3%）；鏡頭務必隨身手提登機。" },
       { item: "mont-bell 輕量防風外套／雨衣", price: "¥13,200 → 退稅 ¥12,000", time: "D1 3/4 19:45–20:15",
         shops: pLink("mont-bell 御徒町", "mont-bell 御徒町"),
-        note: "走 PIE VAT 退稅系統（扣約 2.5%–3%，建議先裝 App）；一般物品旅途可直接穿用。" },
-      // Row 2：中短卡（3 張等高）
-      { item: "UNIQLO 超極暖發熱衣＆防風衣", price: "¥8,800 → 退稅 ¥8,000", time: "D1 3/4 19:45–20:30",
-        shops: pLink("UNIQLO 吉池本店", "UNIQLO Okachimachi Yoshiike"),
-        note: "營業至 21:00；走 J-TaxRefund（抽退稅額約 10%，須於 180 天內線上登錄）。" },
+        note: "僅部分門市可退且走 PIE VAT（約扣 2.5%–3%，須裝 App），主要靠日本本體訂價便宜；離境須完整帶出備查。" },
       { item: "STEP SPORTS 能量膠・鹽錠・BCAA", price: "約 ¥3,000（賽用不退稅）", time: "D1 3/4 17:05–17:45",
         shops: pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
         note: "正賽期間即拆封食用故直接結含稅價不退稅；未用完之液態能量膠返台須放托運行李。" },
       { item: "祇園辻利抹茶捲＆晴空塔限定點心", price: "含稅約 ¥2,200（一般直購）", time: "D2 3/5 14:00–14:40",
         shops: pLink("東京晴空塔 Solamachi", "Tokyo Solamachi"),
         note: "未滿免稅門檻直接含稅買，專買晴空塔限定外盒款（晴空戀巧、Tokyo Banana 限定、6F 祇園辻利）。" },
-      // Row 3：標準卡（3 張等高）
-      { item: "日牌專業泳具 (arena / Mizuno / SWANS)", price: "¥15,400 → 退稅 ¥14,000", time: "D1 3/4 19:05–19:30",
-        shops: `${pLink("上野 Sports Juen アメ横館", "スポーツジュエン アメ横館 上野")} / ${pLink("BENEX 館", "スポーツジュエン BENEX館 上野")}`,
-        note: "19:30 關門需排第一站！免費 App 享 9 折＋免稅；旁 BENEX 館 3F 可看跑服。排除台牌。" },
+      // Row 2：中短卡（3 張等高）
+      { item: "UNIQLO 超極暖發熱衣＆防風衣", price: "¥8,800 → 退稅 ¥8,000", time: "D1 3/4 19:45–20:30",
+        shops: pLink("UNIQLO 吉池本店", "UNIQLO Okachimachi Yoshiike"),
+        note: "營業至 21:00；2026/11 新制實測 UNIQLO/GU 約被扣 1%–10% 不等手續費，仍依賴日本低訂價勝出。" },
       { item: "一保堂抹茶＆東京車站限定銘菓", price: "¥4,400 → 退稅 ¥4,000", time: "D4 3/7 上午 / D5 3/8 TIAT 提貨",
         shops: `${pLink("一保堂丸之內", "一保堂茶舗 東京丸の内店")} / ${pLink("大丸東京", "Daimaru Tokyo Department Store")} / 羽田 TIAT`,
         note: "大丸退稅抽 2.3% 手續費，僅買限定款；N.Y.C.SAND / ROYCE' / YOKU MOKU 等留 D5 羽田 TIAT 事前預約免稅再 95 折。" },
       { item: "常備藥妝・合利他命・EVE・貼布", price: "¥5,500 → 退稅 ¥5,000", time: "D1 3/4 19:30–19:45 / D4 3/7 17:15",
         shops: `${pLink("OS Drug 上野店", "OSドラッグ 上野店")} / ${pLink("多慶屋", "多慶屋 御徒町")} / ${pLink("唐吉秋葉原", "ドン・キホーテ 秋葉原店")}`,
         note: "OS Drug(19:45關) 現金含稅常更便宜；滿額大宗選多慶屋或唐吉用 5–7% 動態券＋0% 退稅手續費。消耗品離境前不可拆封！" },
-      // Row 4：中高卡（3 張等高）
-      { item: "Oakley 運動太陽眼鏡 / Oakley Meta AI", price: "常規 ¥33,000(退稅 ¥30,000) / AI ¥77,220 起", time: "D3 3/6 12:15–13:30",
+      // Row 3：標準卡（3 張等高）
+      { item: "PUMA Fast-R 頂級競速跑鞋 (個人／搶黃金尺寸配色)", price: "¥35,200 → 退稅 ¥32,000（約 NT$6,733）", time: "D3 3/6 12:15–13:30 / 17:50",
+        shops: `${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
+        note: "原宿 PUMA 至 20:00；台灣前代 Fast-R 3 促銷約 NT$5,000–6,980（匯率 0.2104 計價差縮小），主攻黃金尺寸或日本限定色，離境須完整帶出備查。" },
+      { item: "日牌專業泳具 (arena / Mizuno / SWANS)", price: "¥15,400 → 退稅 ¥14,000（約 NT$1,913–2,678 起）", time: "D1 3/4 19:05–19:30",
+        shops: `${pLink("上野 Sports Juen アメ横館", "スポーツジュエン アメ横館 上野")} / ${pLink("BENEX 館", "スポーツジュエン BENEX館 上野")}`,
+        note: "極高價差（台灣專櫃常 NT$4,200–5,700）：19:30 關門須排第一站！免費 App 享 9 折＋免稅；旁 BENEX 館 3F 可看跑服。排除台牌。" },
+      { item: "Oakley 運動太陽眼鏡 / Oakley Meta AI", price: "常規 ¥18–25k (約 NT$3,443–4,782) / AI ¥77,220 起", time: "D3 3/6 12:15–13:30",
         shops: `${pLink("Oakley 原宿直營", "OAKLEY STORE HARAJUKU")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
-        note: "常規鎖定 Low Bridge Fit 亞洲版試戴版型與限定色；AI 款 Vanguard ¥96,580 起 / HSTN ¥77,220 起，台灣無本地保固且 Meta AI 具區域與英文語音限制。" },
-      { item: "226 三鐵褲 & 北高長程神褲", price: "¥14,300–¥19,580 → 退稅 ¥13,000–¥17,800", time: "D4 3/7 15:35–16:15",
+        note: "高價差主力：標準 Sutro Low Bridge Fit 亞洲版遠低於台灣定價 NT$7,450–7,900；AI 款 Vanguard ¥96,580 起 / HSTN ¥77,220 起台灣無保固且限區英文。" },
+      // Row 4：中高卡（3 張等高）
+      { item: "CFexpress 4.0 Type A 記憶卡 / 讀卡機（比價備選）", price: "NX-SA1PRO 參考 ¥13,990 → 退稅約 NT$2,676", time: "D3 17:50 新宿 / D4 17:15 秋葉原",
+        shops: `${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")} / ${pLink("新宿 Map Camera", "マップカメラ 本館 新宿")}`,
+        note: "已備齊 70-200 GM II 鏡頭；MRW-G2 留作純 SD 機。MRW-G3(無 SD 槽)與 Nextorage A2PRO/Sony 原廠卡台灣買較穩；僅於專門店順看 NX-SA1PRO 或 BicCamera 比價 Lexar GOLD 4.0 512GB(VPG400)。" },
+      { item: "226 三鐵／北高長程車褲 (PEARL iZUMi T230MEGA II / HUUB)", price: "¥15,400 → 退稅 ¥14,000（券後約 NT$2,798）", time: "D4 3/7 15:35–16:15",
         shops: pLink("Y's Road 新橋三鐵館", "Y's Road Shimbashi Triathlon"),
-        note: "226 三鐵：2XU Aero 9\"(約 ¥19,580 排水墊＋強壓縮)／HUUB 日本限定 Long Course(約 ¥14,300)；北高神褲：PEARL iZUMi T230MEGA II(¥15,400 300km+極厚墊)。全店免稅＋5–8% 觀光條碼券。" },
+        note: "北高神褲主力：PEARL iZUMi T230MEGA II 吊帶 300km+ 極厚墊 (¥15,400)／HUUB 日本限定 Long Course (約 ¥14,300)。2XU Aero 9吋台灣促銷約 NT$3,080–4,446 不必日本扛；全店免稅＋5–8% 券。" },
       { item: "日本限定高質感百元／300円文具與生活雜貨 (太太精選)", price: "¥3,300（一般含稅不退稅）", time: "D1 19:05・D2 14:00・D3 17:50・D4 10:00",
         shops: `${pLink("Seria 上野丸井7F", "Seria 上野マルイ店")} / ${pLink("Solamachi NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")} / ${pLink("Seria 新宿丸井Annex", "Seria 新宿マルイアネックス店")} / ${pLink("東京站 3COINS ヤエチカ", "3COINS ヤエチカ店")}`,
         note: "Seria（¥110 均一，台灣無分店）主打高顏值日系文具手帳與收納；NATURAL KITCHEN &（¥110 起）與 3COINS（¥330）全在行程商場內零繞路。" },
       // Row 5：最長卡配對（1 欄＋2 欄滿格齊平）
-      { item: "adidas Adizero 壓縮短褲 (KU8449 / IX8976)", price: "¥12,100–¥15,400 → 退稅約 ¥14,000", time: "D1 3/4 17:05 / D3 3/6 12:15 & 17:50",
+      { item: "adidas Adizero 壓縮短褲 (KU8449 / IX8976)", price: "¥12,100–¥15,400 → 退稅約 NT$2,946（券後約 NT$2,800）", time: "D1 3/4 17:05 / D3 3/6 12:15 & 17:50",
         shops: `${pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷")} / ${pLink("宮下 adidas", "adidas Brand Flagship Store MIYASHITA PARK")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
         note: "均具後腰 3 口袋：RUN EVO (KU8449 ¥12,100 含拉鍊袋)、コントロール (IX8976 ¥15,400 RHEON 抑振、台灣未賣)。STEP SPORTS 店內 0% 費免稅＋5–7% 券最優。" },
       { item: "動漫周邊與模型 (哆啦A夢 / 吉卜力 / KIDDY LAND / EVA)", price: "¥6,600 → 退稅 ¥6,000", time: "D1 14:20・D2 14:00・D3 12:15 & 17:50・D4 10:00 & 17:15", wide: true,
@@ -2301,17 +2301,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
       if (tabName === "shopping") {
         guideBody.innerHTML = `
           <div class="g-card">
-            <h3>日本「先付後退」制度與退稅五大守則 <span class="g-tag warn">D5 必先刷綠燈再託運</span></h3>
+            <h3>日本 2026/11「先付後退」新制＆林氏璧實測五大守則 <span class="g-tag warn">D5 先刷綠燈再託運</span></h3>
             <ul class="g-list">
-              <li><strong>規則 1｜市區先付含稅價：</strong>結帳先付 10%（食品 8%）含稅價並登記電子退稅資料，同日同店未稅滿 ¥5,000 可退。</li>
-              <li><strong>規則 2｜羽田 T3 先驗貨再託運：</strong>D5 10:15 先至 T3 出發大廳 3F 側邊自助機（24H 約 13 台）刷護照取得<strong>綠燈</strong>再去託運！未刷先託運直接喪失全額退稅。</li>
-              <li><strong>規則 3｜分類打包：</strong>一般物品（跑鞋／鏡頭／泳衣／mont-bell）可穿用拍照，離境帶出即可；消耗品（藥妝／伴手禮）離境前<strong>嚴禁拆封食用</strong>；液體放託運、鏡頭隨身登機。</li>
-              <li><strong>規則 4｜各店退稅實拿手續費：</strong><strong>0% 費：</strong>唐吉訶德、多慶屋、BicCamera（配 5–7% 券）、STEP SPORTS（店內免稅＋5–7% 券）。<strong>會扣費：</strong>Alpen 約 2% (Smart Detax)、大丸／Yodobashi Global Blue 抽 2.3%（市區領現另抽 5% 低消 ¥150）、mont-bell PIE VAT 約 2.5%–3%、UNIQLO 約抽退稅額 10%；小額常備藥在 OS Drug 現金買常更划算。</li>
+              <li><strong>規則 1｜已取消分類與上限：</strong>取消一般品/消耗品分類及 50 萬上限，同日同店未稅滿 ¥5,000 先付含稅全額並登錄護照（90 天內須帶出境）。</li>
+              <li><strong>規則 2｜羽田 T3 先掃紅綠燈再託運（連坐制）：</strong>D5 10:15 託運前先到 T3 3F 自助機（或連指定 Wi-Fi 用 VJW）刷護照取得<strong>綠燈</strong>！單張收據缺任一件即整單失效。嫌綁卡麻煩可採林氏璧「佛系退稅法」：留收據過安檢後在管制區機台領現（約扣 1% 費＋捨去零頭）。</li>
+              <li><strong>規則 3｜使用與隨身規定：</strong>服飾／3C 離境時須完整帶出（紅燈抽查若有明顯使用痕跡或缺件仍有風險）；消耗品離境前<strong>嚴禁拆封</strong>；液體託運、記憶卡與相機隨身。</li>
+              <li><strong>規則 4｜實測退稅手續費與資安：</strong><strong>0% 費（須選線上退回信用卡，領現仍扣費）：</strong>唐吉訶德、多慶屋、BicCamera（搭 5–7% 券）、鶴羽藥妝、STEP SPORTS；填卡號建議用低額度或可隨時鎖卡的卡片。<strong>會扣費：</strong>Alpen 約 2%、大丸／Yodobashi Global Blue 約 2%–2.3%、mont-bell PIE VAT 約 2.5%–3%、UNIQLO/GU 實測扣 1%–10%；OS Drug 現金常更便宜。</li>
               <li><strong>規則 5｜TIAT 95 折＋ROYCE' 保冷袋：</strong>起飛前 14 天–24H 於 <a class="gmap-route" href="https://duty-free-japan.jp/haneda/jp/" target="_blank" rel="noopener">TIAT 事前預約官網</a> 預訂伴手禮，享<strong>免稅再 95 折（0 手續費＋免排 3F 機台）</strong>，過安檢正前方 TIAT CENTRAL 24H 取貨。可自備空保冷袋過安檢，但<strong>保冷劑禁隨身</strong>，須過安檢後在免稅店購買。</li>
             </ul>
           </div>
           <div class="g-card">
-            <h3>推薦採購清單（14 項參考行情＆指定門市｜合計 ¥253,580 / 退稅後 ¥231,300） <span class="g-tag">點擊藍字直開 GMAP</span></h3>
+            <h3>推薦採購清單（14 項參考｜合計 ¥175,390 / 退稅 ¥160,218 ≈ NT$33,711 @0.2104） <span class="g-tag">點擊藍字直開 GMAP</span></h3>
             <div class="g-kv">
               ${SHOPPING_ITEMS.map((x) => `
                 <div class="g-item-box${x.wide ? " g-item-wide" : ""}">

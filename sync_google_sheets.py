@@ -1479,11 +1479,11 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
                     ("唐吉秋葉原GMAP", gmap_search_url("ドン・キホーテ 秋葉原店")),
                     ("BicCamera GMAP", gmap_search_url("BicCamera AKIBA Akihabara")),
                 ),
-                details="• 鏡頭：BicCamera AKIBA（退稅手續費 0 元）或 Yodobashi 購買 Sony 鏡頭\n• 激安殿堂：唐吉訶德 秋葉原店（24H，8F AKB48 劇場地標，免稅 0% 費＋5%/7% 券）",
-                notes="• 逛街時間約 40 分，鎖定鏡頭與必買模型動漫\n• 備妥護照辦理退稅",
+                details="• 攝影配件：BicCamera AKIBA（線上退信用卡 0 元手續費）比價 CFexpress 4.0 Type A 副廠記憶卡／讀卡機（如 Nextorage NX-SA1PRO 專門店約 ¥11,880–13,990；Sony 原廠純正配件常受限 7% 券）\n• 激安殿堂：唐吉訶德 秋葉原店（24H，8F AKB48 劇場地標，免稅線上退信用卡 0% 費＋5%/7% 券）",
+                notes="• 逛街時間約 40 分，鎖定攝影配件比價與必買模型動漫\n• 備妥護照辦理先付後退電子登錄（線上退稅建議填寫低額度或可鎖卡機制信用卡）",
                 matcha_anime="• 動漫：Animate、扭蛋會館、唐吉訶德秋葉原動漫層（柯南/EVA模型/烏薩奇）",
                 jpy=0,
-                underline_phrases=("退稅手續費 0 元",),
+                underline_phrases=("0 元手續費",),
                 shared_key="D4_AKIBA",
             ),
             ItineraryRowSpec(
@@ -2449,19 +2449,19 @@ def build_shopping_sheet_requests(sheet_budget: str = SHEET_BUDGET) -> list[dict
     rules = [
         (
             "規則 1：市區先付含稅價",
-            "• 流程：結帳時先付 10%（食品 8%）含稅價並取得退稅電子登錄資料。\n• 門檻：一般物品與消耗品合併計算，同日同店未稅滿 ¥5,000 即可退稅。",
+            "• 流程：結帳時先付 10%（食品 8%）含稅價並完成電子免稅登錄（90 天內須攜出境）。\n• 門檻：已取消一般品與消耗品分類及 50 萬日圓上限，同日同店未稅滿 ¥5,000 即可退稅。",
         ),
         (
             "規則 2：羽田 T3 先驗貨再托運\n【最關鍵】",
-            "• 時序：10:15 離峰先到 T3 3F 側邊退稅確認自助機（24H 13 台）刷護照取得綠燈，再去託運行李！\n• 警告：未刷機台就先托運會直接喪失全額退稅資格。",
+            "• 時序：10:15 先到 T3 3F 側邊退稅確認自助機（或連機場指定 Wi-Fi 用 VJW）刷護照取得綠燈，再去託運行李！\n• 警告：未刷先託運或單張收據缺任一件會直接喪失全額退稅資格（連坐制）；嫌綁卡繁瑣可留收據於過安檢後至管制區退稅機領現（約扣 1% 費與零頭捨去）。",
         ),
         (
             "規則 3：打包分類與旅途使用",
-            "• ① 一般物品 (跑鞋/鏡頭/泳衣/mont-bell)：可在日本穿用拍照，離境帶出日本備查即可。\n• ② 消耗品 (藥妝/伴手禮)：離境前嚴禁拆封食用；建議液體放托運、鏡頭隨身。",
+            "• ① 一般服飾/3C (跑鞋/讀卡機/泳衣/外套)：離境時須完整帶出國備查；若抽中紅燈人工查驗明顯使用痕跡或缺件仍有風險。\n• ② 消耗品 (藥妝/伴手禮)：雖已取消密封袋，離境前依然嚴禁拆封食用；液體放托運、記憶卡與相機隨身。",
         ),
         (
-            "規則 4：各店退稅手續費明細\n（實拿精算）",
-            "• 0 元/極低費：唐吉訶德、多慶屋、BicCamera（搭 5%–7% 券）、STEP SPORTS（店內免稅＋5%–7% 券）。\n• 會扣手續費明細：Alpen (Smart Detax/JPrefund 約 2% 商店費，可疊 5% 券)、大丸/Yodobashi (Global Blue 抽 2.3%，市區領現另抽 5% 低消 ¥150)、Y's Road (免稅＋觀光 5%–8% 券，是否扣系統費依結帳櫃檯為準)、mont-bell (PIE VAT 約 2.5%–3%)、UNIQLO (約抽退稅額 10%)。\n• 小額策略：剛滿 ¥5,400 的 8% 食品若被抽 2.3%–3% 實省不到 NT$65；常備藥於 OS Drug（19:45 關）現金買常比大店退稅後便宜。",
+            "規則 4：各店退稅手續費明細\n（實拿精算＋信用卡資安）",
+            "• 0 元手續費（須選線上退回信用卡）：唐吉訶德、多慶屋、BicCamera（搭 5%–7% 券）、鶴羽藥妝、STEP SPORTS（店內免稅＋5%–7% 券）；退稅網頁填卡號建議用低額度或可開關刷卡之卡片。\n• 會扣手續費明細：Alpen (Smart Detax/JPrefund 約 2%＋5% 券)、大丸/Yodobashi (Global Blue 約 2%–2.3%)、Y's Road (免稅＋5%–8% 券)、mont-bell (僅部分門市可退，PIE VAT 約 2.5%–3%)、UNIQLO/GU (實測約扣 1%–10%)。\n• 小額策略：OS Drug（19:45 關）現金含稅常比大店退稅後便宜。",
         ),
         (
             "規則 5：羽田事前預約 95 折\n＆ 自帶保冷袋規則",
@@ -2495,14 +2495,14 @@ def build_shopping_sheet_requests(sheet_budget: str = SHEET_BUDGET) -> list[dict
     heights.append(46)
 
     shop_items = [
-        ("PUMA Fast-R Nitro Elite 4\n頂級競速跑鞋(個人)", "原宿 PUMA /\n新宿 Alpen TOKYO", "3/6(六) 12:30–14:15\n& 14:35–15:40", "跑鞋裝備", 35200, "是", 0.10, "• 原宿 PUMA 營業至 20:00；新宿 Alpen 同日下午順訪\n• 一般物品可於日本試穿，鞋盒可拆，留電子憑單"),
-        ("adidas Adizero 壓縮短褲\n(RUN EVO / コントロール)", "STEP SPORTS 本鄉 /\nMIYASHITA PARK adidas /\nAlpen & adidas 新宿", "3/4(四) 19:15–20:00\n& 3/6(六) 12:30–15:40", "跑步服飾", 15400, "是", 0.10, "• 鎖定兩款(均具後腰3口袋)：\n  ① 日本開發 RUN EVO SHORT TIGHTS (KU8449，¥12,100，含拉鍊袋)\n  ② コントロール ショートレギンス (IX8976，¥15,400，RHEON 抑振、台灣官網無上架)\n• 主力首選：STEP SPORTS 本鄉(免稅+5–7%券)與 MIYASHITA PARK adidas(South 2F 館內免稅)貨最穩\n• Outlet 評估：木更津/幕張/南大澤 Outlet 少進當季 RUN EVO 且往返需 1–3 小時，市區店最穩"),
-        ("226 三鐵褲 / 北高長程車褲\n(2XU Aero / HUUB / 3D-MEGA II)", "Y's Road 新橋店\n(新橋トライアスロン館)", "3/7(日) 15:35–16:25", "三鐵/自行車", 19580, "是", 0.10, "• 226三鐵褲：2XU Aero 9\"(約 ¥19,580，90密度排水墊＋強壓縮)／HUUB 日本限定 Long Course(約 ¥14,300，溫和壓縮＋Coldblack)\n• 北高神褲：PEARL iZUMi T230MEGA II (¥15,400，300km+極厚神墊，退稅約 NT$3,126 遠低於台灣歐牌長途價)\n• 優惠提醒：全店免稅＋觀光條碼 5%–8% 券（Amazon.co.jp 無觀光退稅且無法現場試版型，實體店最穩）"),
-        ("Oakley 運動太陽眼鏡 /\nOakley Meta AI 眼鏡", "原宿 Oakley Store 直營店\n/ 新宿 Alpen・Y's Road 新橋", "3/6(六) 12:30–14:15\n& 3/7順路補看", "運動太陽眼鏡", 33000, "是", 0.10, "• 常規太陽眼鏡：Sutro / Radar EV / Sphaera 鎖定 Low Bridge Fit（亞洲版），日本退稅後約比台灣折價後接近，主力在試戴版型與限定色\n• AI 款看 Oakley Meta Vanguard (¥96,580 起，IP67＋9h續航＋Garmin/Strava) 或 HSTN (¥77,220 起)\n• 風險提醒：Oakley/Ray-Ban Meta 台灣未上市無本地保固，Meta AI 受區域限制且無繁中語音"),
-        ("Sony FE 全幅鏡頭\n(FE 24-70mm GM II 等)", "秋葉原 BicCamera AKIBA\n/ Yodobashi", "3/7(日) 17:20–18:05", "攝影器材", 88000, "是", 0.10, "• BicCamera 退稅 0% 手續費；Yodobashi 扣 Global Blue 2.3%\n• 鏡頭務必隨身手提登機備查"),
-        ("日牌專業泳具(排除台牌)\narena / Mizuno / SWANS / VIEW", "上野 Sports Juen アメ横館\n/ 原宿 ARENA / MIZUNO TOKYO", "3/5(五) 18:40–19:30\n(19:30關門)", "游泳裝備", 15400, "是", 0.10, "• 最划算首選：上野 Sports Juen 免費 App 享 9 折+免稅（緊鄰 BENEX 館 3F 可看 Adizero 跑服）\n• 原宿 ARENA SHOP 與神田 MIZUNO TOKYO 款式最齊"),
-        ("mont-bell 輕量防風\n保暖夾克 / 雨衣", "御徒町 吉池本店大樓", "3/5(五) 19:45–20:20", "戶外服飾", 13200, "是", 0.10, "• 走 PIE VAT 系統（約扣 2.5%–3%，建議事先裝 App）\n• 一般物品旅途中可直接穿，離境帶走即可"),
-        ("UNIQLO 超極暖發熱衣\n與防風運動服", "御徒町 吉池本店 1F–4F", "3/5(五) 19:45–20:20", "休閒服飾", 8800, "是", 0.10, "• 營業至 21:00；走 J-TaxRefund（抽退稅額約 10%，需 180 天內線上登錄）"),
+        ("PUMA Fast-R 頂級競速跑鞋\n(個人／搶黃金尺寸配色)", "原宿 PUMA /\n新宿 Alpen TOKYO", "3/6(六) 12:30–14:15\n& 14:35–15:40", "跑鞋裝備", 35200, "是", 0.10, "• 2026/12 最新比價：台灣電商前代 Fast-R 3 促銷約 NT$5,000–6,980，日本退稅後約 NT$5,356–6,628（匯率 0.2104），價差較小主攻黃金尺寸或日本限定配色\n• 留電子憑單且離境須完整帶出國備查"),
+        ("adidas Adizero 壓縮短褲\n(RUN EVO / コントロール)", "STEP SPORTS 本鄉 /\nMIYASHITA PARK adidas /\nAlpen & adidas 新宿", "3/4(四) 19:15–20:00\n& 3/6(六) 12:30–15:40", "跑步服飾", 15400, "是", 0.10, "• 鎖定兩款(均具後腰3口袋)：\n  ① 日本開發 RUN EVO SHORT TIGHTS (KU8449，¥12,100，含拉鍊袋)\n  ② コントロール ショートレギンス (IX8976，¥15,400，RHEON 抑振、台灣官網無上架)\n• 主力首選：STEP SPORTS 本鄉(免稅+5–7%券約 NT$2,740–2,800)與 MIYASHITA PARK adidas(South 2F 館內免稅)貨最穩\n• Outlet 評估：木更津/幕張/南大澤 Outlet 少進當季 RUN EVO 且往返需 1–3 小時，市區店最穩"),
+        ("226 三鐵褲 / 北高長程車褲\n(PEARL iZUMi T230MEGA II / HUUB)", "Y's Road 新橋店\n(新橋トライアスロン館)", "3/7(日) 15:35–16:25", "三鐵/自行車", 15400, "是", 0.10, "• 北高神褲主力：PEARL iZUMi T230MEGA II 吊帶極厚墊 (¥15,400，搭 Y's Road 退稅+5%券約 NT$2,798)／HUUB 日本限定 Long Course (約 ¥14,300)\n• 比價提醒：2XU Aero 9\" 台灣代理促銷約 NT$3,080–4,446，建議專攻台灣少見之 PEARL iZUMi 吊帶版與 HUUB"),
+        ("Oakley 運動太陽眼鏡 /\nOakley Meta AI 眼鏡", "原宿 Oakley Store 直營店\n/ 新宿 Alpen・Y's Road 新橋", "3/6(六) 12:30–14:15\n& 3/7順路補看", "運動太陽眼鏡", 33000, "是", 0.10, "• 高價差主力：標準 Sutro Low Bridge Fit 亞洲版日本約 ¥18,000–25,000（退稅約 NT$3,443–4,782），大幅低於台灣定價 NT$7,450–7,900\n• AI 款看 Oakley Meta Vanguard (¥96,580 起) 或 HSTN (¥77,220 起)，台灣無本地保固且 Meta AI 限區英文"),
+        ("CFexpress 4.0 Type A 記憶卡 / 讀卡機\n(比價備選：Nextorage / Lexar)", "秋葉原 BicCamera AKIBA /\n新宿 Map Camera", "3/6 17:50 新宿 /\n3/7(日) 17:15 秋葉原", "攝影配件", 13990, "是", 0.10, "• 已備齊 70-200 GM II 鏡頭；讀卡機優先看 Nextorage NX-SA1PRO（USB 40Gbps 專門店免稅約 NT$2,272–2,676，MRW-G2 留作純 SD 機）\n• 記憶卡比價：Sony 原廠卡 / MRW-G3(不讀 SD) / Nextorage A2PRO 多數台灣買更穩；僅日本門市遇好價時比價 NX-SA1PRO 或 Lexar GOLD 4.0 512GB(VPG400，退稅+7%券約 NT$12,595)"),
+        ("日牌專業泳具(排除台牌)\narena / Mizuno / SWANS / VIEW", "上野 Sports Juen アメ横館\n/ 原宿 ARENA / MIZUNO TOKYO", "3/5(五) 18:40–19:30\n(19:30關門)", "游泳裝備", 15400, "是", 0.10, "• 極高價差首選：日本 AQUA RACING 級距僅 ¥10,000–14,000（退稅約 NT$1,913–2,678），遠低於台灣專櫃 NT$4,200–5,700；上野 Sports Juen 免費 App 享 9 折+免稅\n• 原宿 ARENA SHOP 與神田 MIZUNO TOKYO 款式最齊"),
+        ("mont-bell 輕量防風\n保暖夾克 / 雨衣", "御徒町 吉池本店大樓", "3/5(五) 19:45–20:20", "戶外服飾", 13200, "是", 0.10, "• 僅部分指定門市支援退稅且走 PIE VAT（約扣 2.5%–3%，建議先裝 App）；主要靠日本本體訂價優勢，退稅品離境須完整帶出備查"),
+        ("UNIQLO 超極暖發熱衣\n與防風運動服", "御徒町 吉池本店 1F–4F", "3/5(五) 19:45–20:20", "休閒服飾", 8800, "是", 0.10, "• 營業至 21:00；2026/11 新制實測 UNIQLO/GU 約扣 1%–10% 不等手續費，仍依賴日本低訂價勝出"),
         ("綜合感冒藥、合利他命、\nEVE、酸痛貼布", "御徒町 OS Drug(19:45關)\n/ 多慶屋 / 秋葉原唐吉", "3/5(五) 19:30–19:45(OS)\n& 3/7(日) 17:20(秋葉原)", "藥妝保健", 5500, "是", 0.10, "• OS Drug 現金含稅價常更便宜\n• 大宗滿額於多慶屋/唐吉用 5–7% 動態券+0% 退稅費最划算"),
         ("一保堂茶舖 頂級抹茶粉\n＆ 東京車站熱門銘菓", "丸之內 / 大丸東京 /\n羽田 T3 管制區 TIAT", "3/7(日) 09:30–12:45\n& 3/8(一) 羽田提貨", "抹茶伴手禮", 4400, "是", 0.10, "• 大丸退稅抽 2.3% 手續費；羽田有售品項於 3/8 TIAT 事前預約享 95 折"),
         ("祇園辻利 抹茶捲心酥\n＆ 晴空塔限定點心", "東京晴空塔 Solamachi\n(6F / 2F–4F)", "3/5(五) 14:00–14:40", "抹茶伴手禮", 2200, "否", 0.00, "• 未滿門檻直接含稅購買；重點選晴空塔限定外盒 (晴空戀巧等)"),
@@ -2536,7 +2536,7 @@ def build_shopping_sheet_requests(sheet_budget: str = SHEET_BUDGET) -> list[dict
 
     rows.append({"values": [
         make_rich_text_cell("採購參考金額合計（另計於旅費外）", fmt_tot_l),
-        make_rich_text_cell("含跑鞋/短褲/Oakley/車褲/鏡頭/泳具/服飾/藥妝", fmt_tot_l),
+        make_rich_text_cell("含跑鞋/短褲/Oakley/車褲/讀卡機/泳具/服飾/藥妝", fmt_tot_l),
         make_rich_text_cell("僅供參考", fmt_tot_c),
         make_rich_text_cell(f"{len(shop_items)} 項採買", fmt_tot_c),
         make_formula_cell(f"=SUM(E{shop_start_row}:E{shop_end_row})", fmt_tot_jpy),
