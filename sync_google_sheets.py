@@ -1184,8 +1184,8 @@ def build_itinerary_specs(for_wife: bool = False) -> list[ItineraryRowSpec]:
                     ("KIDDY LAND新宿GMAP", gmap_search_url("キデイランド 新宿店")),
                     ("Seria新宿GMAP", gmap_search_url("Seria 新宿マルイアネックス店")),
                 ),
-                details="• 順逛動線：西口穿地下道步約 7 分赴「Seria 新宿丸井 Annex 4F」(營業至 20:00，百元文具雜貨) → 步 2 分赴「KIDDY LAND 新宿店」(新宿オカダヤビル 1F–4F，10:30–20:30・支援免稅) → 東口 Alpen TOKYO（1–2F 跑者區）＆ adidas 新宿",
-                notes="• Alpen 與 adidas 新宿皆營業至 22:00（Alpen 觀光 5% 券＋Smart Detax 退稅）；同區 BicCamera 新宿東口店營業至 22:00（中文店員＋0% 退稅）",
+                details="• 順逛動線：西口穿地下道步約 7 分赴「Seria 新宿丸井 Annex 4F」(營業至 20:00，百元文具雜貨) → 步 2 分赴「KIDDY LAND 新宿店」(新宿オカダヤビル 1F–4F，10:30–20:30・支援免稅) → 東口 Alpen TOKYO（1–2F 跑者區＆順看 Omius 導熱頭帶組，須未拆封帶回台・冷卻塊易碎隨身登機）＆ adidas 新宿",
+                notes="• Alpen 與 adidas 新宿皆營業至 22:00（Alpen 觀光 5% 券＋Smart Detax 約 2% 退稅；Omius 現貨依店內為準，備選飯店附近 Run boys! Run girls! 週五至 20:00/週末至 18:00）；同區 BicCamera 新宿東口店至 22:00（中文店員＋0% 退稅）",
                 matcha_anime="• 動漫：KIDDY LAND 新宿店 1F–4F（吉伊卡哇・史努比・日系角色旗艦）",
                 jpy=0,
                 bold_phrases=("1–2F 跑者區選購 Adizero", "adidas Brand Core Store 新宿"),
@@ -2246,9 +2246,9 @@ def build_budget_sheet_requests(
 
     cat_rows = [
         ("飲食", "• LA COCORICO法式烤雞、千房大阪燒、だし茶漬け えん、Miraflores秘魯餐\n• 三國一烏龍超補、鳥光國炭火燒鳥慶功、賽前超商、花山烏龍麵早午餐(2人)", "刷卡", sum_both("飲食*"), "• 午餐 11:00–11:25、晚餐 17:20–18:15（有訂位）入座\n• 週六低脂高碳水肝醣超補（含超商早餐）"),
-        ("交通", "• 羽田往返、台場→淺草橋→上野→本鄉、押上→六本木→池袋\n• 外苑→澀谷→原宿→新宿、跑者赴都廳起點、丸之內、新橋→秋葉原→上野＆各自回程", "刷卡", sum_both("交通*"), "• 以信用卡綁 Apple Pay Suica 計 1.5%\n• 現金儲值可將 C16 改「現金」"),
+        ("交通", "• 羽田往返、台場→淺草橋→上野→本鄉、押上→六本木\n• 外苑→澀谷→原宿→新宿、跑者赴都廳起點、丸之內、新橋→秋葉原→上野＆各自回程", "刷卡", sum_both("交通*"), "• 以信用卡綁 Apple Pay Suica 計 1.5%\n• 現金儲值可將 C16 改「現金」"),
         ("門票與體驗", "• 淺草寺、晴空塔(350+450m)、森美術館、國立競技場Tour、東京都廳45F夜景(免費)\n• 僅跑者1人：皇居驛站(¥1,000)、淺草 ROCKZA 第4回(¥6,000)", "刷卡", sum_both("門票與體驗*"), "• 由跑者版＋太太版明細加總\n• 皇居驛站(¥1,000)與 ROCKZA(¥6,000)僅列跑者版"),
-        ("採買商品(另計)", "• PUMA 跑鞋、Adizero 壓縮短褲、Oakley 眼鏡、226三鐵/車褲、Sony 鏡頭、泳具\n• mont-bell、UNIQLO、藥妝、抹茶、秋葉原唐吉與池袋 EVA", "採買另計", sum_both("採買*"), "• 行程表僅計交通車資；推薦單品行情與日本退稅實算見第 4 分頁"),
+        ("採買商品(另計)", "• PUMA 跑鞋、Adizero 壓縮短褲、Omius 頭帶、Oakley 眼鏡、226 三鐵/車褲、讀卡機比價、泳具\n• mont-bell、UNIQLO、藥妝、抹茶、秋葉原唐吉與澀谷 EVA", "採買另計", sum_both("採買*"), "• 行程表僅計交通車資；推薦單品行情與日本退稅實算見第 4 分頁"),
         ("飯店住宿(已付清)", "• Belmont Hotel Tokyo（淺草橋 4 晚雙人房，已全額結清）", "已付清", "0", "• 3/4–3/8 共 4 晚雙人房已完成線上結清"),
     ]
 
@@ -2516,6 +2516,7 @@ def build_shopping_sheet_requests(sheet_budget: str = SHEET_BUDGET) -> list[dict
         ("adidas Adizero 壓縮短褲\n(RUN EVO / コントロール)", "STEP SPORTS 本鄉 /\nMIYASHITA PARK adidas /\nAlpen & adidas 新宿", "3/4(四) 19:15–20:00\n& 3/6(六) 12:30–15:40", "跑步服飾", 15400, "是", 0.10, "• 鎖定兩款(均具後腰3口袋)：\n  ① 日本開發 RUN EVO SHORT TIGHTS (KU8449，¥12,100，含拉鍊袋)\n  ② コントロール ショートレギンス (IX8976，¥15,400，RHEON 抑振、台灣官網無上架)\n• 主力首選：STEP SPORTS 本鄉(免稅+5–7%券約 NT$2,740–2,800)與 MIYASHITA PARK adidas(South 2F 館內免稅)貨最穩\n• Outlet 評估：木更津/幕張/南大澤 Outlet 少進當季 RUN EVO 且往返需 1–3 小時，市區店最穩"),
         ("226 三鐵褲 / 北高長程車褲\n(PEARL iZUMi T230MEGA II / HUUB)", "Y's Road 新橋店\n(新橋トライアスロン館)", "3/7(日) 15:35–16:25", "三鐵/自行車", 15400, "是", 0.10, "• 北高神褲主力：PEARL iZUMi T230MEGA II 吊帶極厚墊 (¥15,400，搭 Y's Road 退稅+5%券約 NT$2,798)／HUUB 日本限定 Long Course (約 ¥14,300)\n• 比價提醒：2XU Aero 9\" 台灣代理促銷約 NT$3,080–4,446，建議專攻台灣少見之 PEARL iZUMi 吊帶版與 HUUB"),
         ("Oakley 運動太陽眼鏡 /\nOakley Meta AI 眼鏡", "原宿 Oakley Store 直營店\n/ 新宿 Alpen・Y's Road 新橋", "3/6(六) 12:30–14:15\n& 3/7順路補看", "運動太陽眼鏡", 33000, "是", 0.10, "• 高價差主力：標準 Sutro Low Bridge Fit 亞洲版日本約 ¥18,000–25,000（退稅約 NT$3,443–4,782），大幅低於台灣定價 NT$7,450–7,900\n• AI 款看 Oakley Meta Vanguard (¥96,580 起) 或 HSTN (¥77,220 起)，台灣無本地保固且 Meta AI 限區英文"),
+        ("Omius 導熱頭帶＋20入 SF5\n冷卻塊 (比價備選)", "新宿 Alpen TOKYO /\n馬喰町 Run boys! Run girls!", "3/6(六) 18:25 新宿\n(或飯店旁備選)", "降溫運動裝備", 40700, "是", 0.10, "• 日本由 Rufus & Co. 代理（定價 ¥40,700，台灣整套常 NT$8,900–9,060；Y's Road 目前無販售）。Alpen TOKYO 屬官網授權經銷店（Smart Detax 約 2% 費＋視現場 5% 券，實支約 NT$7,543–7,940），現貨流動大須現場確認\n• 備選店：飯店旁日本橋馬喰町 B1F Run boys! Run girls!（週四至19:00 / 週五至20:00 / 週末至18:00・不定休）\n• 注意：退稅品須未拆封帶回台灣夏季用（2026/11 新制抽查使用痕跡恐失退稅資格）；石墨冷卻塊易碎，務必放隨身手提行李登機"),
         ("CFexpress 4.0 Type A 記憶卡 / 讀卡機\n(比價備選：Nextorage / Lexar)", "秋葉原 BicCamera AKIBA /\n新宿 Map Camera・BicCamera 新宿東口", "3/6 17:40 新宿 /\n3/7(日) 17:15 秋葉原", "攝影配件", 13990, "是", 0.10, "• 已備齊 70-200 GM II 鏡頭；讀卡機優先看 Nextorage NX-SA1PRO（USB 40Gbps 專門店免稅約 NT$2,272–2,676，MRW-G2 留作純 SD 機）\n• 門市提醒：Map Camera(19:00關) 官網標「ネット限定」者現場無庫存且退稅抽費；0% 手續費＋中文店員可選 BicCamera 新宿東口(22:00關)或 AKIBA\n• 記憶卡比價：Sony 原廠卡 / MRW-G3(不讀 SD) / Nextorage A2PRO / Lexar GOLD 4.0 512GB 台灣公司貨（正成/捷元）通常更穩更省"),
         ("日牌專業泳具(排除台牌)\narena / Mizuno / SWANS / VIEW", "上野 Sports Juen アメ横館\n/ 原宿 ARENA / MIZUNO TOKYO", "3/5(五) 18:40–19:30\n(19:30關門)", "游泳裝備", 15400, "是", 0.10, "• 極高價差首選：日本 AQUA RACING 級距僅 ¥10,000–14,000（退稅約 NT$1,913–2,678），遠低於台灣專櫃 NT$4,200–5,700；上野 Sports Juen 免費 App 享 9 折+免稅\n• 原宿 ARENA SHOP 與神田 MIZUNO TOKYO 款式最齊"),
         ("mont-bell 輕量防風\n保暖夾克 / 雨衣", "御徒町 吉池本店大樓", "3/5(五) 19:45–20:20", "戶外服飾", 13200, "是", 0.10, "• 僅部分指定門市支援退稅且走 PIE VAT（約扣 2.5%–3%，建議先裝 App）；主要靠日本本體訂價優勢，退稅品離境須完整帶出備查"),
@@ -2553,7 +2554,7 @@ def build_shopping_sheet_requests(sheet_budget: str = SHEET_BUDGET) -> list[dict
 
     rows.append({"values": [
         make_rich_text_cell("採購參考金額合計（另計於旅費外）", fmt_tot_l),
-        make_rich_text_cell("含跑鞋/短褲/Oakley/車褲/讀卡機/泳具/服飾/藥妝", fmt_tot_l),
+        make_rich_text_cell("含跑鞋/短褲/Omius/Oakley/車褲/讀卡機/泳具/服飾/藥妝", fmt_tot_l),
         make_rich_text_cell("僅供參考", fmt_tot_c),
         make_rich_text_cell(f"{len(shop_items)} 項採買", fmt_tot_c),
         make_formula_cell(f"=SUM(E{shop_start_row}:E{shop_end_row})", fmt_tot_jpy),

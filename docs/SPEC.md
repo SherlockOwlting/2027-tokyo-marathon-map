@@ -8,7 +8,7 @@
 
 | 序號 | 平台 / 服務 | 識別碼與線上連結 | 權威腳本 / 產出檔案 | 主要用途 |
 | :--- | :--- | :--- | :--- | :--- |
-| **1** | **Google Sheets** | ID：`1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E`<br>https://docs.google.com/spreadsheets/d/1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E/edit?gid=0#gid=0 | iCloud 工作區：`sync_google_sheets.py`<br>同步匯出：`2027_東京馬拉松_五日行程與預算表_線上同步版.xlsx` | 雙人五日行程細流、跨表預算總覽、14 項採購與退稅實算、餐廳訂位指南 |
+| **1** | **Google Sheets** | ID：`1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E`<br>https://docs.google.com/spreadsheets/d/1tO1nGoNXGXjsc0_GDdnSm1aQlkwDh_9wEl3BjrX5S9E/edit?gid=0#gid=0 | iCloud 工作區：`sync_google_sheets.py`<br>同步匯出：`2027_東京馬拉松_五日行程與預算表_線上同步版.xlsx` | 雙人五日行程細流、跨表預算總覽、15 項採購與退稅實算、餐廳訂位指南 |
 | **2** | **Google Docs** | ID：`1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8`<br>https://docs.google.com/document/d/1Jhe5JQnjOpyJPzxr92cugnfdNu6FwAicwsCQKFJeum8/edit | iCloud 工作區：<br>`generate_tokyo_route_map.py`<br>`sync_google_docs.py`<br>`2027_tokyo_route_map_portrait.png` | 橫式 A4 單頁三欄列印精華版（左 Day 1–2｜中直式省墨地圖｜右 Day 3–5） |
 | **3** | **Google Drive / Sites** | Drive ID：`13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86`<br>https://drive.google.com/file/d/13PXwUNpjzT5gKyAjCDpblKYlTVLhfF86/view?usp=drivesdk<br>Google Sites：https://sites.google.com/view/2027-tokyo-marathon-map | iCloud 工作區：`2027_tokyo_interactive_map.html` | Google Drive 單檔儲存與 Google Sites 內嵌備份網頁 |
 | **4** | **GitHub Repo / Pages** | Repo：`SherlockOwlting/2027-tokyo-marathon-map`<br>Git Remote：`https://github.com/SherlockOwlting/2027-tokyo-marathon-map.git`<br>Pages：https://sherlockowlting.github.io/2027-tokyo-marathon-map/ | Git 倉庫根目錄：<br>`tools/build_real_routes.py`<br>`tools/build_offline_assets.py`<br>`tools/generate_site.py`<br>產出：`index.html`、`sw.js`、`manifest.webmanifest` | 主力手機版單層滿版實軌互動地圖＋PWA 離線手冊（內嵌 Leaflet、OSM/OSRM 實軌、矢量底圖、採購退稅手冊） |
@@ -112,7 +112,7 @@ python3 sync_google_docs.py           # 透過 gdocs 寫入文字、三欄表格
 | `tools/fetch_tracks.py` | 透過 Overpass API 快取東京各鐵道線真實幾何至 `tools/tracks_cache/` | 僅新增未快取的鐵道線時執行 |
 | `tools/build_real_routes.py` | 結合 OSM 鐵道 Dijkstra ＋ OSRM 街道步行 ＋ 東馬官方賽道 waypoints，編譯出 `tools/routes_bundle.json` | 行程站點座標、先後順序或路線變更時執行 |
 | `tools/build_offline_assets.py` | 簡化東京灣海岸線/河川/公園為 `tools/offline_basemap.json`、清理 Leaflet CSS 圖片引用、產生 `icon-192.png`／`icon-512.png` | 僅需更新離線底圖輪廓或 PWA 圖示時執行 |
-| `tools/generate_site.py` | 將內嵌 `LEAFLET_CSS`／`LEAFLET_JS`、`routes_bundle.json`、`offline_basemap.json`、五日 `ITINERARY`、站點攻略與 4 分頁 `攻略手冊`（14 項採購／退稅 5 守則／訂位名店／飯店超商／分流預算／離線管理）編譯進單一 `index.html` | **每次文字、時間、店家、攻略、連結或介面變更時必執行** |
+| `tools/generate_site.py` | 將內嵌 `LEAFLET_CSS`／`LEAFLET_JS`、`routes_bundle.json`、`offline_basemap.json`、五日 `ITINERARY`、站點攻略與 4 分頁 `攻略手冊`（15 項採購／退稅 5 守則／訂位名店／飯店超商／分流預算／離線管理）編譯進單一 `index.html` | **每次文字、時間、店家、攻略、連結或介面變更時必執行** |
 | `sw.js` ＋ `manifest.webmanifest` | PWA Service Worker 快取（快取 App Shell、`manifest`、PNG 圖示及 `tile.openstreetmap.org` CORS 圖磚） | 若更改檔案清單或強制升版快取時同步調整 `APP_CACHE` 版號 |
 
 ### 5.2 GitHub Pages UI 與離線 PWA 技術規範
@@ -159,6 +159,7 @@ gh api /repos/SherlockOwlting/2027-tokyo-marathon-map/pages/builds/latest --jq '
 - **採買與退稅重點**：
   - **adidas Adizero**：鎖定後腰 3 口袋 `KU8449`（RUN EVO ¥12,100）與 `IX8976`（コントロール ¥15,400），本鄉 `STEP SPORTS`（0% 費免稅＋5–7% 券）與 `MIYASHITA PARK` 首選。
   - **226 三鐵／北高車褲**：D4 `Y's Road 新橋三鐵館`（PEARL iZUMi T230MEGA II 約 ¥15,400、HUUB Long Course 約 ¥14,300；2XU Aero 9" 台灣促銷約 NT$3,080–4,446 不必日本扛），全店免稅＋5–8% 觀光條碼券。
+  - **Omius 導熱頭帶＋20 入 SF5 冷卻塊（比價備選）**：日本由 Rufus & Co. 代理（定價 ¥40,700，退稅 ¥37,000 約 NT$7,543–7,940 vs 台灣整套 NT$8,900–9,060；`Y's Road` 目前無販售）。D3 `18:25` `Alpen TOKYO` 屬官網授權店（Smart Detax 約 2% 費＋視現場 5% 券），備選飯店旁 `Run boys! Run girls!`（日本橋馬喰町 B1F；週四至 19:00、週五至 20:00、週末至 18:00 且不定休）；須未拆封帶回台灣夏季用、石墨冷卻塊易碎務必隨身手提登機。
   - **Oakley / Meta**：D3 `Oakley 原宿直營店` 試戴 Low Bridge Fit 亞洲版；AI 款（Vanguard ¥96,580 起 / HSTN ¥77,220 起）台灣無本地保固且具 AI 區域與英文語音限制。
   - **日牌泳具**：僅推日牌（`arena`、`Mizuno`、`SWANS`、`VIEW`），**排除台灣品牌**；D1 `19:30` 關門的 `Sports Juen` 列為晚餐後第一優先。
   - **文具生活與動漫雜貨**：`DiverCity 2F 哆啦A夢未來百貨`（D1 14:20，平日 11:00–20:00・免稅）、`Seria 上野丸井 7F`（D1 19:05，20:00關）、Solamachi `1F NATURAL KITCHEN & / 東館 2F 橡子共和國(10:00–21:00・宮崎駿吉卜力官方專賣免稅) / 東館 3F 3COINS`（D2 14:00）、西新宿 `Map Camera 本館`（D3 17:40，11:00–19:00 關・餐後先逛）、`KIDDY LAND 新宿店`（D3 18:25，10:30–20:30・免稅）＆ `Seria 新宿丸井 Annex 4F`（20:00關）、東京站 `一番街 B1 KIDDY LAND 東京駅店`（10:00–20:30）＆ `八重洲地下街 3COINS ヤエチカ店`（D4 10:00 太太路線）。
