@@ -1181,7 +1181,7 @@ __LEAFLET_JS__
             desc: "馬拉松 EXPO 領物資、2F 哆啦A夢未來百貨、獨角獸鋼彈（15:45 取行李出發）",
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">行李與動線：</span>先將大行李暫寄${pLink("東京電訊港站大型置物櫃", "Tokyo Teleport Station")}（改札內外皆有）轉臨海線 1 站至${pLink("國際展示場站", "Kokusai-Tenjijo Station")}（步 3–7 分）進 ${pLink("Tokyo Big Sight 南展館", "Tokyo Big Sight")} 領物資（週四 10:00–21:00，領物資至 20:30；<strong>務必攜帶實體護照＋報到交換 QR</strong>）。</li>
-              <li><span class="dock-k">順遊與撤離：</span>領完回${pLink("DiverCity", "DiverCity Tokyo Plaza")} 逛 ${pLink("2F 哆啦A夢未來百貨公司", "ドラえもん未来デパート ダイバーシティ東京 プラザ店")}（<strong>平日 11:00–20:00</strong>・2026/12 改裝新裝・東京唯一常設官方店・支援館內免稅）與 2F ${pLink("獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}／7F 鋼彈基地（鄰近另有有明 ${pLink("small worlds EVA 彈射台", "SMALL WORLDS TOKYO")}）。<strong>15:45 準時取行李</strong>步往${pLink("お台場海浜公園站", "Odaiba-kaihinkoen Station")}搭百合海鷗號赴飯店（約 ¥550）。</li>
+              <li><span class="dock-k">順遊與撤離：</span>領完回${pLink("DiverCity", "DiverCity Tokyo Plaza")} 逛 ${pLink("2F 哆啦A夢未來百貨公司", "ドラえもん未来デパート ダイバーシティ東京 プラザ店")}（<strong>平日 11:00–20:00</strong>・2026/12 改裝新裝・東京唯一常設官方店；商場櫃檯若採 PIE VAT / Global Blue 羽田無法領現，須於 App 綁定信用卡）與 2F ${pLink("獨角獸鋼彈", "Unicorn Gundam Statue DiverCity")}／7F 鋼彈基地（鄰近另有有明 ${pLink("small worlds EVA 彈射台", "SMALL WORLDS TOKYO")}）。<strong>15:45 準時取行李</strong>步往${pLink("お台場海浜公園站", "Odaiba-kaihinkoen Station")}搭百合海鷗號赴飯店（約 ¥550）。</li>
               <li><span class="dock-k">計程車備案：</span>若逾 16:00 遇下班尖峰，可直接至 DiverCity 1F 排班站（挑 JPN TAXI 免迎車費，約 <strong>¥5,300–¥5,800</strong>）或以 <strong>GO / Uber</strong> 叫車（約 <strong>¥5,800–¥6,400</strong>，走首都高另加 ETC 約 ¥500–¥700），22–35 分直達飯店（出示地址：<code>東京都台東区柳橋1-2-8 ベルモントホテル</code>）。</li>
             </ul>`,
             lat: 35.6298, lng: 139.7755
@@ -1196,11 +1196,11 @@ __LEAFLET_JS__
           {
             time: "17:05", name: "本鄉 STEP SPORTS", query: "STEP SPORTS TOKYO FLAGSHIP STORE 本郷",
             dockTitleHtml: pLink("本鄉 STEP SPORTS 東京旗艦店", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
-            desc: "搶競速跑鞋、Adizero 短褲與能量膠（店內免稅 0% 費）",
+            desc: "搶競速跑鞋、Adizero 短褲與能量膠（先付含稅＋電子退稅）",
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">交通營業：</span>${pLink("水道橋站", "Suidobashi Station")} A6 出口步 1 分，營業 11:00–20:00；抵日當晚搶黃金尺寸。</li>
               <li><span class="dock-k">採買鎖定：</span>競速跑鞋、日本版 Adizero 後腰 3 口袋短褲 <strong>KU8449（RUN EVO, ¥12,100）</strong>＆<strong>IX8976（コントロール, ¥15,400）</strong>、能量膠（預計賽中拆封食用不辦退稅，多餘液態膠返台須托運）。</li>
-              <li><span class="dock-k">退稅優惠：</span>店內直結免稅（<strong>0% 手續費</strong>，不經退稅公司抽成）＋觀光客 5%–7% 折價券。</li>
+              <li><span class="dock-k">退稅優惠：</span>2026/11 新制結帳先付含稅價＋電子退稅登錄＋觀光客 5%–7% 折價券（看清收據系統 QR；僅 J-TaxRefund / JPrefund 可於羽田機台領現）。</li>
             </ul>`,
             lat: 35.7042, lng: 139.7568
           },
@@ -1220,7 +1220,7 @@ __LEAFLET_JS__
             desc: "Sports Juen(19:30關)、OS Drug(19:45關)、Seria 上野丸井 7F(20:00關)、mont-bell、UNIQLO、多慶屋",
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">衝刺順序 ①（最先關）：</span>${pLink("Sports Juen アメ横館", "スポーツジュエン アメ横館 上野")}（<strong>19:30 關</strong>，買日牌 arena / Mizuno / SWANS 免費 App 9 折＋免稅；旁 ${pLink("BENEX 館", "スポーツジュエン BENEX館 上野")} 3F 可看 Adizero）→ ${pLink("OS Drug 上野店", "OSドラッグ 上野店")}（<strong>19:45 關</strong>，現金含稅常比大店退稅便宜）。</li>
-              <li><span class="dock-k">衝刺順序 ②（文具＋御徒町）：</span>${pLink("Seria 上野丸井 7F", "Seria 上野マルイ店")}（<strong>20:00 關</strong>，日本限定高質感 ¥110 文具手帳與收納，不退稅）→ ${pLink("mont-bell 御徒町", "mont-bell 御徒町")}（PIE VAT 扣約 2.5%–3%）→ ${pLink("UNIQLO 吉池", "UNIQLO Okachimachi Yoshiike")}（21:00 關，J-TaxRefund 抽 10%）→ ${pLink("多慶屋 御徒町", "多慶屋 御徒町")}（22:00+，5–7% 券＋<strong>0% 退稅費</strong>）。20:30 搭 JR 回淺草橋（¥160）。</li>
+              <li><span class="dock-k">衝刺順序 ②（文具＋御徒町）：</span>${pLink("Seria 上野丸井 7F", "Seria 上野マルイ店")}（<strong>20:00 關</strong>，日本限定高質感 ¥110 文具手帳與收納，不退稅）→ ${pLink("mont-bell 御徒町", "mont-bell 御徒町")}（<strong>PIE VAT</strong> 約 2.5%–3%，<strong>羽田不可領現必用 App 綁卡</strong>）→ ${pLink("UNIQLO 吉池", "UNIQLO Okachimachi Yoshiike")}（21:00 關，J-TaxRefund 抽 1–10%）→ ${pLink("多慶屋 御徒町", "多慶屋 御徒町")}（22:00+，J-TaxRefund 5–7% 券＋<strong>線上退卡 0% 費</strong>，或至羽田機台領現）。20:30 搭 JR 回淺草橋（¥160）。</li>
             </ul>`,
             lat: 35.7074, lng: 139.7747
           },
@@ -1268,7 +1268,7 @@ __LEAFLET_JS__
             desc: "350m+450m 全景、東館 2F 橡子共和國、東館 3F 3COINS、1F NK、祇園辻利",
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">登塔策略：</span>官網提前 30 天預購「日時指定券」（省 ¥500/人，套票約 ¥3,000–¥4,800），4F 掃 QR 免排購票直上 350m+450m（電梯預留 5–15 分）。</li>
-              <li><span class="dock-k">Solamachi 垂直動線 (14:00–14:40)：</span>下塔由上往下逛 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")} → ${pLink("東館 3F 3COINS", "3COINS 東京ソラマチ店")}（¥330 日系文具）→ ${pLink("東館 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")}（12 番地・宮崎駿吉卜力官方專賣，<strong>10:00–21:00・Tax-Free 免稅</strong>）→ ${pLink("1F NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")}（¥110 起鄉村雜貨），並順買晴空塔限定外盒（晴空戀巧、Tokyo Banana 限定盒、Sugar Butter Tree 聯名；常態伴手禮留 D5 羽田買免稅 95 折）。</li>
+              <li><span class="dock-k">Solamachi 垂直動線 (14:00–14:40)：</span>下塔由上往下逛 6F ${pLink("祇園辻利抹茶", "祇園辻利 東京スカイツリータウン・ソラマチ店")} → ${pLink("東館 3F 3COINS", "3COINS 東京ソラマチ店")}（¥330 日系文具）→ ${pLink("東館 2F 橡子共和國", "どんぐり共和国 東京スカイツリータウン・ソラマチ店")}（12 番地・宮崎駿吉卜力官方專賣，<strong>10:00–21:00・電子退稅</strong>；商場若屬 PIE VAT / Global Blue 羽田無法領現必綁卡）→ ${pLink("1F NATURAL KITCHEN &", "NATURAL KITCHEN 東京ソラマチ店")}（¥110 起鄉村雜貨），並順買晴空塔限定外盒（晴空戀巧、Tokyo Banana 限定盒、Sugar Butter Tree 聯名；常態伴手禮留 D5 羽田買免稅 95 折）。</li>
             </ul>`,
             lat: 35.7101, lng: 139.8107
           },
@@ -1341,10 +1341,10 @@ __LEAFLET_JS__
             dockTitleHtml: `${pLink("澀谷 RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}・${pLink("原宿運動三店", "PUMA STORE HARAJUKU CAT STREET")}`,
             desc: "PARCO EVA、宮下 adidas、Oakley、PUMA",
             dockDescHtml: `<ul class="dock-bullets">
-              <li><span class="dock-k">① ${pLink("澀谷 PARCO 5F RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}：</span>EVA 官方潮牌。</li>
-              <li><span class="dock-k">② ${pLink("MIYASHITA PARK adidas", "adidas Brand Flagship Store MIYASHITA PARK")}：</span>South 2F 辦館內免稅；找 Adizero <strong>KU8449 (¥12,100) / IX8976 (¥15,400)</strong>。</li>
-              <li><span class="dock-k">③ ${pLink("Oakley Store 原宿", "OAKLEY STORE HARAJUKU")}：</span>看 Sutro / Radar EV / Sphaera（鎖定 <strong>Low Bridge Fit 亞洲版</strong>，約 ¥33,000 退稅價 ¥30,000）或 Meta Vanguard ¥96,580 起 / HSTN ¥77,220 起（注意台灣無保固且 AI 限區英文）。結帳問店內免稅。</li>
-              <li><span class="dock-k">④ ${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")}：</span>Fast-R Nitro Elite 4（¥35,200 退稅 ¥32,000，鞋盒可拆留電子憑單）。</li>
+              <li><span class="dock-k">① ${pLink("澀谷 PARCO 5F RADIO EVA", "RADIO EVA STORE Shibuya PARCO")}：</span>EVA 官方潮牌（PARCO 館內採 JPrefund，可線上退卡或羽田領現）。</li>
+              <li><span class="dock-k">② ${pLink("MIYASHITA PARK adidas", "adidas Brand Flagship Store MIYASHITA PARK")}：</span>South 2F 走 <strong>PIE VAT（羽田無現金機，必用 App 綁卡）</strong>；找 Adizero <strong>KU8449 (¥12,100) / IX8976 (¥15,400)</strong>。</li>
+              <li><span class="dock-k">③ ${pLink("Oakley Store 原宿", "OAKLEY STORE HARAJUKU")}：</span>看 Sutro / Radar EV / Sphaera（鎖定 <strong>Low Bridge Fit 亞洲版</strong>，約 ¥18,000–25,000）或 Meta Vanguard ¥96,580 起 / HSTN ¥77,220 起（台灣無保固且 AI 限區英文）。結帳問先付後退電子登錄（依收據退稅商操作）。</li>
+              <li><span class="dock-k">④ ${pLink("原宿 PUMA", "PUMA STORE HARAJUKU CAT STREET")}：</span>Fast-R 頂級競速跑鞋（¥35,200 退稅 ¥32,000，離境須完整帶出備查；看清收據退稅商 QR）。</li>
             </ul>`,
             lat: 35.6620, lng: 139.6987
           },
@@ -1402,7 +1402,7 @@ __LEAFLET_JS__
             desc: "08:30 寄物截止・09:10 開跑；太太逛一番街 KIDDY LAND、八重洲 3COINS 與大丸", warn: true,
             dockDescHtml: `<ul class="dock-bullets">
               <li><span class="dock-k">跑者時間表：</span>06:00 完食低纖早餐＋配戴 Insta360 GO Ultra（12 分快充艙放腰包）＋帶透明寄物袋＋防寒舊衣；07:00 搭 JR 赴新宿（¥210）；07:40 進${pLink("都廳起點", "Tokyo Metropolitan Government Building")}安檢 → <span class="dock-warn">08:30 寄物截止（嚴禁逾時）</span> → <strong>08:45 起跑區關門</strong> → <strong>09:10 起跑（目標 Sub-330）</strong>。</li>
-              <li><span class="dock-k">太太行程：</span>08:30 起床帶<strong>實體護照＋行動電源</strong>，09:10 出發（¥170）；09:30 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")}（NEWYORK PERFECT CHEESE / Butter Butler）→ 10:00 一番街 B1 ${pLink("KIDDY LAND POP UP SHOP 東京駅店", "KIDDY LAND POP UP SHOP 東京駅店")}（10:00–20:30・支援一番街一括免稅）＆ ${pLink("八重洲地下街 3COINS (ヤエチカ店)", "3COINS ヤエチカ店")} ＆ ${pLink("大丸東京", "Daimaru Tokyo Department Store")}（Global Blue 扣 2.3%，常態伴手禮留 D5 羽田買）；用追蹤 App 掌握配速，12:30 至行幸通迎衝線。</li>
+              <li><span class="dock-k">太太行程：</span>08:30 起床帶<strong>實體護照＋行動電源</strong>，09:10 出發（¥170）；09:30 ${pLink("Gift Palette", "Tokyo Station Tokyo Gift Palette")}（NEWYORK PERFECT CHEESE / Butter Butler）→ 10:00 一番街 B1 ${pLink("KIDDY LAND POP UP SHOP 東京駅店", "KIDDY LAND POP UP SHOP 東京駅店")}（10:00–20:30・支援一番街一括退稅，注意收據退稅商）＆ ${pLink("八重洲地下街 3COINS (ヤエチカ店)", "3COINS ヤエチカ店")} ＆ ${pLink("大丸東京", "Daimaru Tokyo Department Store")}（<strong>Global Blue 抽 2.3% 且羽田無法領現金，務必於 App/網頁綁定信用卡</strong>；常態伴手禮留 D5 羽田買）；用追蹤 App 掌握配速，12:30 至行幸通迎衝線。</li>
             </ul>`,
             lat: 35.6896, lng: 139.6917
           },
@@ -1416,8 +1416,8 @@ __LEAFLET_JS__
           {
             time: "15:35", name: "新橋 Y's Road 三鐵館", query: "Y's Road Shimbashi Triathlon",
             dockTitleHtml: pLink("新橋 Y's Road 三鐵館", "Y's Road Shimbashi Triathlon"),
-            desc: "試穿 226 三鐵褲與北高長程車褲（免稅）",
-            dockDescHtml: `淺草線直達新橋（¥220），週日營業 11:00–19:00。於 ${pLink("Y's Road 新橋店", "Y's Road Shimbashi Triathlon")} 試穿比較：<strong>226 三鐵褲</strong>（2XU Aero 9" 約 ¥19,580 排水強壓縮 / HUUB 日本限定 Long Course 約 ¥14,300）＆<strong>北高神褲</strong>（PEARL iZUMi T230MEGA II 3D-MEGA II 約 ¥15,400），全店免稅＋觀光條碼 5%–8% 券（備護照）。`,
+            desc: "試穿 226 三鐵褲與北高長程車褲（先付含稅電子退稅＋折扣券）",
+            dockDescHtml: `淺草線直達新橋（¥220），週日營業 11:00–19:00。於 ${pLink("Y's Road 新橋店", "Y's Road Shimbashi Triathlon")} 試穿比較：<strong>226 三鐵褲</strong>（2XU Aero 9" 約 ¥19,580 / HUUB 日本限定 Long Course 約 ¥14,300）＆<strong>北高神褲</strong>（PEARL iZUMi T230MEGA II 約 ¥15,400），結帳先付含稅價＋電子退稅＋觀光條碼 5%–8% 券（看清收據系統，若非 J-TaxRefund / JPrefund 須先綁卡）。`,
             lat: 35.6664, lng: 139.7575
           },
           {
@@ -1476,8 +1476,8 @@ __LEAFLET_JS__
             dockTitleHtml: pLink("羽田 T3 3F 退稅機＆寄行李", "Haneda Airport Terminal 3"),
             desc: "必先刷自助退稅機取綠燈再去托運", warn: true,
             dockDescHtml: `<ul class="dock-bullets">
-              <li><span class="dock-k">① 先驗退稅（關鍵）：</span>十點離峰先至 ${pLink("羽田 T3 出發大廳 3F", "Haneda Airport Terminal 3")} 側邊退稅確認自助機（24H 約 13 台）刷護照取得<strong>綠燈</strong>（亮紅燈由旁人工海關查驗；<span class="dock-warn">未刷機先託運將喪失全額退稅資格</span>）。</li>
-              <li><span class="dock-k">② 暫寄行李：</span>大行李暫寄 3F 大型寄物櫃（¥600–¥800）或 JAL ABC 櫃檯，兩手空空吃早午餐。</li>
+              <li><span class="dock-k">① 先驗退稅（關鍵）：</span>十點離峰先至 ${pLink("羽田 T3 出發大廳 3F", "Haneda Airport Terminal 3")} 側邊退稅確認自助機（24H 約 13 台）或指定 Wi-Fi 連 VJW 刷護照取得<strong>綠燈</strong>（亮紅燈由旁人工海關查驗；<span class="dock-warn">未刷機先託運將喪失全額退稅資格</span>）。</li>
+              <li><span class="dock-k">② 暫寄行李＆領現分流：</span>大行李暫寄 3F 寄物櫃（¥600–¥800）後輕鬆吃早午餐；進管制區僅 <strong>J-TaxRefund / JPrefund</strong> 可於「Self Tax Refund」機台領現，<strong>PIE VAT / Global Blue 羽田無法領現必先綁卡</strong>。</li>
             </ul>`,
             lat: 35.5446, lng: 139.7676
           },
@@ -1505,9 +1505,9 @@ __LEAFLET_JS__
     // 依內容高度由短至長分列排序，使同列三張卡片高度齊平、減少空白浪費
     const SHOPPING_ITEMS = [
       // Row 1：精簡短卡（3 張等高）
-      { item: "mont-bell 輕量防風外套／雨衣", price: "¥13,200 → 退稅 ¥12,000", time: "D1 3/4 19:45–20:15",
+      { item: "mont-bell 輕量防風外套／雨衣", price: "¥13,200 → 退稅 ¥12,000", time: "D1 3/4 19:45–20:30",
         shops: pLink("mont-bell 御徒町", "mont-bell 御徒町"),
-        note: "僅部分門市可退且走 PIE VAT（約扣 2.5%–3%，須裝 App），主要靠日本本體訂價便宜；離境須完整帶出備查。" },
+        note: "僅部分門市可退且走 PIE VAT（扣 2.5%–3%，羽田無現金機必用 App 綁卡），主要靠日本低訂價；離境須完整帶出備查。" },
       { item: "STEP SPORTS 能量膠・鹽錠・BCAA", price: "約 ¥3,000（賽用不退稅）", time: "D1 3/4 17:05–17:45",
         shops: pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷"),
         note: "正賽期間即拆封食用故直接結含稅價不退稅；未用完之液態能量膠返台須放托運行李。" },
@@ -1517,10 +1517,10 @@ __LEAFLET_JS__
       // Row 2：中短卡（3 張等高）
       { item: "UNIQLO 超極暖發熱衣＆防風衣", price: "¥8,800 → 退稅 ¥8,000", time: "D1 3/4 19:45–20:30",
         shops: pLink("UNIQLO 吉池本店", "UNIQLO Okachimachi Yoshiike"),
-        note: "營業至 21:00；2026/11 新制實測 UNIQLO/GU 約被扣 1%–10% 不等手續費，仍依賴日本低訂價勝出。" },
+        note: "營業至 21:00；2026/11 實測 J-TaxRefund 扣 1%–10% 手續費，可選線上退卡或羽田機台領現，靠日本低訂價勝出。" },
       { item: "一保堂抹茶＆東京車站限定銘菓", price: "¥4,400 → 退稅 ¥4,000", time: "D4 3/7 上午 / D5 3/8 TIAT 提貨",
         shops: `${pLink("一保堂丸之內", "一保堂茶舗 東京丸の内店")} / ${pLink("大丸東京", "Daimaru Tokyo Department Store")} / 羽田 TIAT`,
-        note: "大丸退稅抽 2.3% 手續費，僅買限定款；N.Y.C.SAND / ROYCE' / YOKU MOKU 等留 D5 羽田 TIAT 事前預約免稅再 95 折。" },
+        note: "大丸採 Global Blue 抽 2%–2.3% 且羽田無法領現必先綁卡；N.Y.C.SAND / ROYCE' 等留 D5 TIAT 預約免稅再 95 折。" },
       { item: "常備藥妝・合利他命・EVE・貼布", price: "¥5,500 → 退稅 ¥5,000", time: "D1 3/4 19:30–19:45 / D4 3/7 17:15",
         shops: `${pLink("OS Drug 上野店", "OSドラッグ 上野店")} / ${pLink("多慶屋", "多慶屋 御徒町")} / ${pLink("唐吉秋葉原", "ドン・キホーテ 秋葉原店")}`,
         note: "OS Drug(19:45關) 現金含稅常更便宜；滿額大宗選多慶屋或唐吉用 5–7% 動態券＋0% 退稅手續費。消耗品離境前不可拆封！" },
@@ -1547,7 +1547,7 @@ __LEAFLET_JS__
       // Row 5：最長卡配對（3 張全滿等高）
       { item: "adidas Adizero 壓縮短褲 (KU8449 / IX8976)", price: "¥12,100–¥15,400 → 退稅約 NT$2,946（券後約 NT$2,800）", time: "D1 3/4 17:05 / D3 3/6 12:15 & 18:25",
         shops: `${pLink("本鄉 STEP SPORTS", "STEP SPORTS TOKYO FLAGSHIP STORE 本郷")} / ${pLink("宮下 adidas", "adidas Brand Flagship Store MIYASHITA PARK")} / ${pLink("新宿 Alpen", "Alpen TOKYO Shinjuku")}`,
-        note: "均具後腰 3 口袋：RUN EVO (KU8449 ¥12,100 含拉鍊袋)、コントロール (IX8976 ¥15,400 RHEON 抑振、台灣未賣)。STEP SPORTS 店內 0% 費免稅＋5–7% 券最優。" },
+        note: "均具後腰 3 口袋：RUN EVO (KU8449 ¥12,100 含拉鍊袋)、コントロール (IX8976 ¥15,400 RHEON 抑振、台灣未賣)。STEP SPORTS 先付含稅電子登錄＋5–7% 券；MIYASHITA PARK 走 PIE VAT 羽田無法領現必綁卡。" },
       { item: "CFexpress 4.0 Type A 記憶卡 / 讀卡機（比價備選）", price: "NX-SA1PRO 參考 ¥13,990 → 退稅約 NT$2,676", time: "D3 17:40 Map Camera / D4 17:15 秋葉原",
         shops: `${pLink("新宿 Map Camera", "マップカメラ 本館 新宿")} / ${pLink("BicCamera 新宿東口", "BicCamera Shinjuku East Store")} / ${pLink("BicCamera AKIBA", "BicCamera AKIBA Akihabara")}`,
         note: "已備齊 70-200 GM II；MRW-G2 留作純 SD 機。D3 餐畢 17:40 先逛 Map Camera（19:00 關・注意『ネット限定』門市無現貨且退稅抽費）；0% 手續費＋中文店員可往東口或 AKIBA BicCamera 比價；Lexar GOLD 4.0 512GB 台灣公司貨更穩。" },
@@ -1657,9 +1657,9 @@ __LEAFLET_JS__
             <h3>日本 2026/11「先付後退」新制＆林氏璧實測五大守則 <span class="g-tag warn">D5 先刷綠燈再託運</span></h3>
             <ul class="g-list">
               <li><strong>規則 1｜已取消分類與上限：</strong>取消一般品/消耗品分類及 50 萬上限，同日同店未稅滿 ¥5,000 先付含稅全額並登錄護照（90 天內須帶出境）。</li>
-              <li><strong>規則 2｜羽田 T3 先掃紅綠燈再託運（連坐制）：</strong>D5 10:15 託運前先到 T3 3F 自助機（或連指定 Wi-Fi 用 VJW）刷護照取得<strong>綠燈</strong>！單張收據缺任一件即整單失效。嫌綁卡麻煩可採林氏璧「佛系退稅法」：留收據過安檢後在管制區機台領現（約扣 1% 費＋捨去零頭）。</li>
-              <li><strong>規則 3｜使用與隨身規定：</strong>服飾／3C 離境時須完整帶出（紅燈抽查若有明顯使用痕跡或缺件仍有風險）；消耗品離境前<strong>嚴禁拆封</strong>；液體託運、記憶卡與相機隨身。</li>
-              <li><strong>規則 4｜實測退稅手續費與資安：</strong><strong>0% 費（須選線上退回信用卡，領現仍扣費）：</strong>唐吉訶德、多慶屋、BicCamera（搭 5–7% 券）、鶴羽藥妝、STEP SPORTS；填卡號建議用低額度或可隨時鎖卡的卡片。<strong>會扣費：</strong>Alpen 約 2%、大丸／Yodobashi Global Blue 約 2%–2.3%、mont-bell PIE VAT 約 2.5%–3%、UNIQLO/GU 實測扣 1%–10%；OS Drug 現金常更便宜。</li>
+              <li><strong>規則 2｜羽田 T3 先掃紅綠燈再託運（連坐制）＆領現公司限制：</strong>D5 10:15 託運前先到 T3 3F 自助機（或連指定 Wi-Fi 用 VJW）刷護照取得<strong>綠燈</strong>！單張收據缺任一件即整單失效。<span class="dock-warn">⚠️ 羽田管制區「Self Tax Refund」機台僅支援 J-TaxRefund / JPrefund 等領現（扣約 1%＋捨零頭）</span>；<strong>PIE VAT</strong>（mont-bell / MIYASHITA PARK）與 <strong>Global Blue</strong>（大丸東京 / Yodobashi）在<strong>羽田 T3 無法領現金</strong>，必事前於 App／網頁綁好信用卡！</li>
+              <li><strong>規則 3｜使用與隨身規定：</strong>服飾／3C 離境時須完整帶出（紅燈抽查若有明顯使用痕跡或缺件仍有風險）；消耗品離境前<strong>嚴禁拆封</strong>；液體託運、記憶卡／相機／易碎 Omius 冷卻塊隨身登機。</li>
+              <li><strong>規則 4｜實測退稅平台＆手續費：</strong><strong>線上退卡 0% 費（機台領現反扣 1%＋捨零頭）：</strong>J-TaxRefund 系之唐吉訶德、多慶屋、BicCamera（搭 5–7% 券）、鶴羽藥妝；STEP SPORTS 先付含稅＋電子登錄搭 5–7% 券（填卡號建議用低額度／可鎖卡）。<strong>必先綁卡／扣費平台：</strong>PIE VAT（2.5%–3%，羽田無現金機：mont-bell / MIYASHITA PARK）、Global Blue（2%–2.3%，羽田無現金機：大丸 / Yodobashi）、Alpen JPrefund 約 2%、UNIQLO/GU 實測扣 1%–10%；OS Drug 現金常更便宜。</li>
               <li><strong>規則 5｜TIAT 95 折＋ROYCE' 保冷袋：</strong>起飛前 14 天–24H 於 <a class="gmap-route" href="https://duty-free-japan.jp/haneda/jp/" target="_blank" rel="noopener">TIAT 事前預約官網</a> 預訂伴手禮，享<strong>免稅再 95 折（0 手續費＋免排 3F 機台）</strong>，過安檢正前方 TIAT CENTRAL 24H 取貨。可自備空保冷袋過安檢，但<strong>保冷劑禁隨身</strong>，須過安檢後在免稅店購買。</li>
             </ul>
           </div>
